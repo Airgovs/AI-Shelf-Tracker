@@ -14,6 +14,7 @@ AI Shelf asks those questions at scale, across markets and languages, and turns 
 - **What to do first**: gaps ranked by size × demand × commercial value
 
 👉 **[See the demo dashboard](https://airgovs.github.io/AI-Shelf-Tracker/)** (fictional brands, synthetic data)
+👉 **[See the Ralph Lauren UK snapshot](https://airgovs.github.io/AI-Shelf-Tracker/ralph-lauren-uk.html)** (real answers from Claude, ChatGPT, Perplexity and Google AI Mode, December 2026)
 
 ![Demo dashboard](docs/demo-dashboard.png)
 

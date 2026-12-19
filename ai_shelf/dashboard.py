@@ -593,7 +593,7 @@ function examples() {
 function footer() {
   const m = R.meta;
   document.getElementById('footer').innerHTML =
-    `<p><b>Method.</b> ${m.capture === 'manual' ? 'Answers were copied by hand from the consumer apps, using a new chat for each question. ' : ''}Each prompt was sent ${m.headline_on_unbranded_only ? 'to every AI assistant; headline figures use only unbranded prompts (questions that do not name ' + esc(T) + '), because naming the brand guarantees a mention' : 'to every AI assistant'}. ` +
+    `<p><b>Method.</b> ${m.capture === 'manual' ? 'Answers were copied by hand from the consumer apps (UK, December 2026); some were collected several to a chat rather than one per new chat, which may favour the brand being asked about. ' : ''}Each prompt was sent ${m.headline_on_unbranded_only ? 'to every AI assistant; headline figures use only unbranded prompts (questions that do not name ' + esc(T) + '), because naming the brand guarantees a mention' : 'to every AI assistant'}. ` +
     `A brand counts as mentioned if any of its configured names appears in the answer. Position is the order of first mention. Tone tagging uses a small, visible word list, not a sentiment model. ` +
     `AI answers vary between runs, so treat differences of a few points as noise.</p>` +
     `<p>Models: ${m.models.map(esc).join(' · ')}<br>Generated ${new Date(m.generated_at).toLocaleString('en-GB')} by AI Shelf.</p>`;
