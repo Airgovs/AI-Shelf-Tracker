@@ -81,6 +81,8 @@ def perception(records: list[dict], cfg: Config, display: dict | None = None) ->
     competitors = [b.name for b in cfg.competitors]
     display = display or {}
     tones, pos, neg, by_ai = Counter(), Counter(), Counter(), []
+    per_provider = Counter(r["provider"] for r in records if r.get("perception_tone"))
+    seen = Counter()
     for r in records:
         pt = r.get("perception_tone")
         if not pt:
@@ -88,8 +90,12 @@ def perception(records: list[dict], cfg: Config, display: dict | None = None) ->
         tones[pt["tone"]] += 1
         pos.update(pt["positive_terms"])
         neg.update(pt["negative_terms"])
+        seen[r["provider"]] += 1
+        name = display.get(r["provider"], r["provider"])
+        if per_provider[r["provider"]] > 1:
+            name += f" · run {seen[r['provider']]}"
         by_ai.append({
-            "provider": display.get(r["provider"], r["provider"]),
+            "provider": name,
             "market": r["market"],
             "tone": pt["tone"],
             "positive_terms": sorted(set(pt["positive_terms"])),

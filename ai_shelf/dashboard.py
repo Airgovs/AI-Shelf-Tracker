@@ -192,8 +192,8 @@ footer { margin-top: 28px; color: var(--text-secondary); font-size: 12.5px; }
 
   <div class="grid g2">
     <section class="card">
-      <h2>Sources and the brand</h2>
-      <p class="sub">Most-cited websites in unbranded answers, and how often the target brand is named when each one is cited</p>
+      <h2>Most-cited websites</h2>
+      <p class="sub">Websites the AIs linked to most often in general shopping answers (questions that don't name the brand)</p>
       <div class="scroll" id="cites"></div>
     </section>
     <section class="card">
@@ -429,13 +429,12 @@ function opps() {
 function cites() {
   const c = R.citations;
   const el = document.getElementById('cites');
-  if (!c.length) { el.innerHTML = '<p class="small">No citations recorded. Turn on web_search in config/providers.yaml.</p>'; return; }
+  if (!c.length) { el.innerHTML = '<p class="small">No links recorded yet. Copy the source links when pasting answers.</p>'; return; }
   const max = Math.max(...c.map(x => x.cited_rate));
-  el.innerHTML = `<table><thead><tr><th>Domain</th><th>Cited in</th><th class="num">${esc(T)} named</th></tr></thead><tbody>` +
-    c.slice(0, 12).map(x => `<tr><td>${esc(x.domain)}${x.own_site_of ? ` <span class="chip">${esc(x.own_site_of)} site</span>` : ''}</td>` +
-      `<td><div class="barcell"><div class="track"><div class="inbar muted" style="width:${(100 * x.cited_rate / max).toFixed(1)}%"></div></div><span>${pct(x.cited_rate)}</span></div></td>` +
-      `<td class="num">${pct(x.target_present_rate)}</td></tr>`).join('') + `</tbody></table>` +
-    `<p class="small">A low "${esc(T)} named" figure means AI cites this source when recommending other brands, which makes it a PR or partnership target.</p>`;
+  el.innerHTML = `<table><thead><tr><th>Website</th><th>Share of answers that linked to it</th></tr></thead><tbody>` +
+    c.slice(0, 12).map(x => `<tr><td>${esc(x.domain)}${x.own_site_of ? ` <span class="chip">${esc(x.own_site_of)}'s own site</span>` : ''}</td>` +
+      `<td><div class="barcell"><div class="track"><div class="inbar muted" style="width:${(100 * x.cited_rate / max).toFixed(1)}%"></div></div><span>${pct(x.cited_rate)}</span></div></td></tr>`).join('') +
+    `</tbody></table>`;
 }
 
 // ---------- perception ----------
