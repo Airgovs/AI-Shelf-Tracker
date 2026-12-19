@@ -571,7 +571,7 @@ function sourcesByAI() {
 function audit() {
   const a = R.schema_audit;
   const el = document.getElementById('audit');
-  if (!a.length) { el.innerHTML = '<p class="small">No pages audited yet. Add product URLs to config/audit_urls.yaml and run <code>python -m ai_shelf audit</code>.</p>'; return; }
+  if (!a.length) { el.closest('.grid').remove(); return; }
   el.innerHTML = `<table><thead><tr><th>Brand</th><th>Market</th><th>Status</th><th>Product data completeness</th><th class="num">hreflang links</th><th>Missing fields</th></tr></thead><tbody>` +
     a.map(r => `<tr><td${r.brand === T ? ' style="font-weight:650"' : ''}>${esc(r.brand)}</td><td>${esc(r.market || '')}</td><td>${esc(r.status)}</td>` +
       (r.status === 'ok' ? `<td><div class="barcell"><div class="track"><div class="inbar${r.brand === T ? '' : ' muted'}" style="width:${r.completeness}%"></div></div><span>${pct(r.completeness)}</span></div></td>` +
