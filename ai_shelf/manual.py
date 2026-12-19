@@ -142,3 +142,33 @@ def save_records(records: list[dict], out_dir: Path) -> Path:
         for r in records:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     return path
+
+
+def write_answer(path: Path, prompt_id: str, answer: str, overwrite: bool = False) -> str:
+    """Put an answer under one question in a paste sheet.
+
+    Returns "saved" or "replaced". Raises ValueError if the question isn't in the
+    sheet, or if it already has an answer and overwrite is False.
+    """
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = None
+    for i, line in enumerate(lines):
+        m = HEADER_RE.match(line.strip())
+        if m and m["pid"].strip() == prompt_id:
+            start = i
+            break
+    if start is None:
+        raise ValueError(f"Question {prompt_id} is not in {path.name}")
+    end = len(lines)
+    for j in range(start + 1, len(lines)):
+        if HEADER_RE.match(lines[j].strip()):
+            end = j
+            break
+    instructions = [l for l in lines[start + 1:end] if l.lstrip().startswith(">>")]
+    existing = "\n".join(l for l in lines[start + 1:end] if not l.lstrip().startswith(">>")).strip()
+    if existing and not overwrite:
+        raise ValueError(f"{prompt_id} already has an answer in {path.name}")
+    block = [lines[start], *instructions, answer.strip(), "", ""]
+    lines[start:end] = block
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return "replaced" if existing else "saved"

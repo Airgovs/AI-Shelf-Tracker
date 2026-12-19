@@ -79,6 +79,12 @@ python -m ai_shelf run
 
 **See it work with fictional demo data:** `python -m ai_shelf demo`, which builds `output/dashboard_demo.html`.
 
+**Use it from Claude (MCP server).** Paste an AI's answer into Claude Desktop or Claude Code and it's filed under the right question; then ask "how is Ralph Lauren doing on Google?" or "rebuild the dashboard". Setup: [docs/mcp.md](docs/mcp.md).
+
+```bash
+claude mcp add ai-shelf -- python -m ai_shelf.mcp_server
+```
+
 **Update the live page:** copy `output/dashboard.html` to `docs/index.html` and push. GitHub Pages serves the `docs/` folder.
 
 **Audit a different brand:** edit `config/brands.yaml` (the target brand, competitors and their name variants) and `config/prompts.yaml`.
@@ -86,12 +92,29 @@ python -m ai_shelf run
 ## Project structure
 
 ```
-ai_shelf/       the tool: collection, paste-in mode, brand and source extraction, metrics, dashboard
+ai_shelf/       the tool: collection, paste-in mode, MCP server, brand and source extraction, metrics, dashboard
 config/         brands, prompts (8 markets), AI providers, scoring settings
 paste/          the answers behind the Ralph Lauren snapshot (run 1 and run 2, per AI)
-docs/           live dashboard (index.html), method, paste-in guide, outreach template
+docs/           live dashboard (index.html), method, paste-in and MCP guides, outreach template
 tests/          pytest suite
 ```
+
+## Related projects
+
+AI visibility tracking (also called GEO, AEO or LLM SEO) is a fast-growing space. Other open-source projects worth knowing:
+
+| Project | What it is | How AI Shelf differs |
+|---|---|---|
+| [Elmo](https://github.com/elmohq/elmo) | Self-hosted platform tracking mentions, citations and descriptions across ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews (MIT) | Far fuller product; AI Shelf is a lightweight, file-based tool built around one case study |
+| [aeo-tracker](https://dev.to/alexisa/free-open-source-aeo-tracker-our-real-score-was-33100-258i) | Node.js CLI calling the official APIs, saving raw responses, with a two-model check on competitor extraction | Similar to AI Shelf's API mode; AI Shelf adds a free copy-and-paste mode for the consumer apps |
+| [GEO/AEO Tracker](https://github.com/danishashko/geo-aeo-tracker) | Local-first dashboard collecting answers through a paid scraping service | AI Shelf needs no paid service |
+| [PromptBeacon](https://pypi.org/project/promptbeacon/) | Python library for GEO tracking | — |
+| [Gego](https://github.com/AI2HU/gego) | GEO tracker in Go with MongoDB (GPL-3.0) | — |
+| [StudioMeyer GEO](https://socket.dev/npm/package/mcp-geo), [DigestSEO GEO MCP](https://github.com/akzar1el/mcp-geo) | Open-source MCP servers for AI visibility checks | AI Shelf's MCP is built around recording and analysing your own answers |
+
+Commercial tools include Profound, Peec AI, Otterly, Semrush's AI Toolkit and Ahrefs Brand Radar.
+
+**Where AI Shelf is different:** a free copy-and-paste mode that captures exactly what shoppers see in the consumer apps (including Google AI Mode) with no keys or scraping; an opportunity score ranking gaps by size, demand and value; a word-list tone method you can read and check; and a worked, documented case study.
 
 ## Limitations
 
