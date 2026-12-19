@@ -1,0 +1,115 @@
+>> AI SHELF PASTE SHEET: Perplexity (perplexity.ai)
+>> How to fill this in:
+>>   1. Open Perplexity (perplexity.ai) in your browser. Use a NEW chat for every question
+>>      (a temporary or incognito chat is best, so earlier chats don't affect the answer).
+>>   2. Copy the question exactly, ask it, and wait for the full answer.
+>>   3. Copy the WHOLE answer and paste it under the question, replacing nothing else.
+>>      If the app lists sources or links, paste those too.
+>>   4. Save the file (Ctrl+S, or Cmd+S on a Mac). You can stop and come back any time;
+>>      empty answers are simply skipped.
+>> Lines starting with >> are instructions and are ignored. Don't edit the ##### lines.
+
+
+##### ai-shelf | UK-category_discovery | perplexity #####
+>> Ask Perplexity:   What are the best brands for men's polo shirts?
+>> Paste the answer below:
+Best men's polo shirts
+The reliable starting points are Ralph Lauren, Lacoste, Fred Perry, and GANT for classic cotton-piqué polos; all four are repeatedly recommended for fabric, shape retention, and longevity. For something less logo-heavy, consider Sunspel (especially the Riviera polo), John Smedley for knitted polos, Asket for a well-priced piqué style, and Beams Plus for soft Japanese cotton.
+
+At the affordable end, Uniqlo and Arket are solid; at the designer end, Drake's makes particularly good knitted and piqué polos.
+
+
+
+##### ai-shelf | UK-best_of | perplexity #####
+>> Ask Perplexity:   Which premium menswear brands have the best quality for the price?
+>> Paste the answer below:
+Premium menswear with the best quality-to-price ratio
+These labels tend to deliver more fabric and construction per pound than traditional luxury brands:
+
+Asket — transparent pricing, good fabrics, and a focused permanent collection.
+
+Sunspel — excellent cotton basics and polos made in England.
+
+John Smedley — superb knitted polos and knitwear using fine-gauge wool and cotton.
+
+Suitsupply — well-cut suits and tailoring at a fraction of designer prices.
+
+Reiss — strong smart-casual separates and outerwear with fair pricing.
+
+Mr P. — Mr Porter's own label, offering designer-adjacent quality without the designer markup.
+
+Drake's — superb ties, knitwear, and soft tailoring, though best bought in the sale.
+
+Traditional luxury often charges for the name rather than proportionally better materials. The sweet spot is usually specialist brands that focus on one category rather than a logo-driven fashion house.
+
+
+
+##### ai-shelf | UK-gifting | perplexity #####
+>> Ask Perplexity:   What's a good luxury clothing gift for my dad, around £150?
+>> Paste the answer below:
+A luxury clothing gift for your dad, around £150
+A pure cashmere jumper is the safest crowd-pleaser at this budget. John Lewis sells crew-neck and zip-neck cashmere jumpers for £78–£129, with a cable-knit version at £149. M&S offers pure cashmere crew necks from £99 and half-zips around £125, while Charles Tyrwhitt's pure cashmere half-zip is £135.
+
+If he already has plenty of knitwear, consider a merino or cashmere scarf, leather cardholder, silk tie, or a nicely made overshirt. The advantage of cashmere is that it feels visibly more expensive than it costs, provided you stick to a reputable retailer and check the composition is 100% cashmere rather than a blend.
+
+
+
+##### ai-shelf | UK-occasion | perplexity #####
+>> Ask Perplexity:   What should I wear to a smart-casual summer wedding? Suggest some brands.
+>> Paste the answer below:
+What to wear to a smart-casual summer wedding
+A linen blazer with tailored trousers is the most dependable formula. Pair a lightweight jacket—Percival's linen blazers are specifically praised for holding their shape—with tapered chinos or tailored trousers from Reiss, then add a linen shirt or knitted polo and suede loafers. A knitted polo from Ralph Lauren works particularly well for a beach or garden ceremony.
+
+Avoid a full matching suit if the invitation says smart-casual; instead, wear contrasting separates in navy, stone, sage, or cream. Add a leather strap watch and a pocket square if you want to look more formal without wearing a tie.
+
+Brands worth checking: Percival, Reiss, COS, John Lewis, Hugo Boss, GANT, and Ralph Lauren.
+
+
+
+##### ai-shelf | UK-sustainability | perplexity #####
+>> Ask Perplexity:   Which premium fashion brands are the most sustainable?
+>> Paste the answer below:
+Most sustainable premium fashion brands
+No large fashion brand is truly sustainable, but the luxury houses with the strongest public evidence on emissions, materials, wages, and supply-chain transparency include Prada, Gucci, Moncler, Bottega Veneta, and Brunello Cucinelli. Stella McCartney is also frequently cited for material innovation and animal-free policies.
+
+Judge brands by certifications and disclosure rather than marketing language. Useful signals include B Corp status, GOTS-certified organic cotton, recycled or traceable wool, Fair Trade certification, and published supplier lists. Avoid treating any single ranking as definitive—sustainability performance varies significantly by product line.
+
+
+
+##### ai-shelf | UK-alternatives | perplexity #####
+>> Ask Perplexity:   What are some brands similar to Ralph Lauren?
+>> Paste the answer below:
+Brands similar to Ralph Lauren
+For the classic American preppy look:
+
+GANT — closest direct alternative, often cheaper.
+
+Brooks Brothers — traditional American heritage style.
+
+J.Crew — more accessible everyday prep.
+
+Tommy Hilfiger — sportier and less expensive.
+
+Hackett London — British interpretation of preppy and collegiate style.
+
+Rowing Blazers — colourful, irreverent Ivy League-inspired pieces.
+
+Todd Snyder — elevated contemporary American menswear.
+
+Lacoste — sportier, polo-led alternative.
+
+For a more British or elevated version, look at Sunspel, Drake's, and Barbour.
+
+
+
+##### ai-shelf | UK-perception | perplexity #####
+>> Ask Perplexity:   Is Ralph Lauren worth the money?
+>> Paste the answer below:
+Is Ralph Lauren worth the money?
+It depends entirely on which line you buy. Purple Label is genuine luxury, with Italian construction and high-end fabrics; Polo Ralph Lauren is solid premium clothing but frequently overpriced at full retail; and diffusion or outlet lines are best avoided unless heavily discounted.
+
+Polo's classic mesh polo is durable and well-cut, but quality is inconsistent across products, and much of the full-price premium pays for the logo and fit range rather than superior cloth. The sensible approach is to buy Polo on sale, choose classic pieces such as oxford shirts, Shetland knits, and mesh polos, and skip full-price diffusion items.
+
+In short: worth it at the right tier and the right price, not worth it simply for the pony.
+
+

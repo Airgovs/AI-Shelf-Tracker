@@ -1,0 +1,107 @@
+>> AI SHELF PASTE SHEET: Google AI Mode (google.com)
+>> How to fill this in:
+>>   1. Open Google AI Mode (google.com) in your browser. Use a NEW chat for every question
+>>      (a temporary or incognito chat is best, so earlier chats don't affect the answer).
+>>   2. Copy the question exactly, ask it, and wait for the full answer.
+>>   3. Copy the WHOLE answer and paste it under the question, replacing nothing else.
+>>      If the app lists sources or links, paste those too.
+>>   4. Save the file (Ctrl+S, or Cmd+S on a Mac). You can stop and come back any time;
+>>      empty answers are simply skipped.
+>> Lines starting with >> are instructions and are ignored. Don't edit the ##### lines.
+
+
+##### ai-shelf | UK-category_discovery | google #####
+>> Ask Google AI Mode:   What are the best brands for men's polo shirts?
+>> Paste the answer below:
+For men's polo shirts in the UK, Sunspel, Fred Perry, Lacoste, and John Smedley stand out as the most reliable picks across classic piqué, heritage tipping, and fine knitwear.
+
+Best Brands for Men's Polo Shirts
+
+• Heritage & everyday staples: Fred Perry (the M12 twin-tipped classic, around £99), Lacoste (L1212, around £95–£100), and Community Clothing (organic piqué made in England, around £52).
+• Elevated & knit polos: Sunspel (Riviera lightweight mesh, around £140), Drake's (textured piqué and waffle knits), and John Smedley (fully fashioned Sea Island cotton/fine-gauge knits).
+• Value & modern basics: Asket (around £85) and Uniqlo (AIRism for hot-weather utility, around £24.90).
+
+
+
+##### ai-shelf | UK-best_of | google #####
+>> Ask Google AI Mode:   Which premium menswear brands have the best quality for the price?
+>> Paste the answer below:
+Best Quality-for-the-Price Premium Menswear
+
+Look for labels that spend on mills and construction rather than heavy runway or logo markups:
+• British & European specialists: Sunspel, Asket, Percival, and Rodd & Gunn.
+• Upper-mid-tier US staples (often cited in r/malefashionadvice with multiple users recommending their build quality): Buck Mason, Marine Layer, and Taylor Stitch.
+• High-street bridges: Cos, Arket, and Charles Tyrwhitt (especially for shirting and tailoring).
+
+
+
+##### ai-shelf | UK-gifting | google #####
+>> Ask Google AI Mode:   What's a good luxury clothing gift for my dad, around £150?
+>> Paste the answer below:
+Luxury Clothing Gifts for Dad (Around £150)
+
+Practical, tactile layers and leather goods tend to land best at this price point:
+Barbour Heritage Liddesdale Quilted Jacket
+£149.00& more prices
+Harrods& more
+4.5 ★ (886)
+A lightweight diamond-quilted country staple with a corduroy collar (typically around £127–£149 at Harrods).
+Polo Ralph Lauren Polo Pony Quarter-Zip Sweatshirt
+£148.00£185& more prices
+Harrods& more
+4.5 ★ (215)
+An easy double-knit mid-layer with broad appeal (around £148–£185 depending on promotions).
+Wax London Check Whiting Overshirt
+£155.00
+The Projekt Store
+5.0 ★ (2)
+A brushed recycled-cotton overshirt with corozo nut buttons that bridges shirt and jacket (around £155).
+Rodd & Gunn Wardville Leather Pouch Wallet
+£119.00& more prices
+John Lewis& more
+4.9 ★ (48)
+Italian leather everyday carry with RFID protection (around £119 at John Lewis).
+For more browsing, check the Moss gifts under £150 edit.
+
+
+
+##### ai-shelf | UK-occasion | google #####
+>> Ask Google AI Mode:   What should I wear to a smart-casual summer wedding? Suggest some brands.
+>> Paste the answer below:
+Smart-Casual Summer Wedding: What to Wear & Brands
+
+Aim for breathable structure—an unlined or half-lined linen/cotton-blend suit or blazer-and-trouser separates, a crisp open-collar shirt or fine knit polo, and loafers or smart suede shoes (skip heavy dark wool and overly casual gym sneakers).
+• Brands to try: Charles Tyrwhitt (linen suits and warm-weather tailoring), Hawes & Curtis (e.g., the Hawes & Curtis Slim Fit Stone Linen Suit around £149), Percival (knitted polos and relaxed tailoring), and Reiss.
+
+
+
+##### ai-shelf | UK-sustainability | google #####
+>> Ask Google AI Mode:   Which premium fashion brands are the most sustainable?
+>> Paste the answer below:
+Most Sustainable Premium Fashion Brands
+
+True sustainability is rarely black-and-white in luxury, so focus on material traceability, repairability, and certifications:
+• Stella McCartney: Long-standing leader in cruelty-free, material-innovation luxury.
+• Finisterre: B-Corp certified UK outdoor/coastal menswear with repair programmes and responsible wool/cotton.
+• Asket & Community Clothing: Emphasis on transparency, fewer seasonal churns, and local/lower-impact manufacturing.
+
+
+
+##### ai-shelf | UK-alternatives | google #####
+>> Ask Google AI Mode:   What are some brands similar to Ralph Lauren?
+>> Paste the answer below:
+Brands Similar to Ralph Lauren
+
+• Prep & heritage: Gant, Tommy Hilfiger, Drake's, and Rodd & Gunn.
+• British country/smart-casual cousins: Barbour, Crew Clothing, and Paul Smith (for sharper UK tailoring/accessories).
+
+
+
+##### ai-shelf | UK-perception | google #####
+>> Ask Google AI Mode:   Is Ralph Lauren worth the money?
+>> Paste the answer below:
+Is Ralph Lauren Worth the Money?
+
+Sometimes—mostly on sale or for specific lines, less so at full RRP for basic logo polos. In r/CasualUK discussions, opinions are mixed: supporters say mainline retail pieces last for years (and note that outlet/third-party diffusion stock can feel lighter than mainline), while critics argue you're paying a hefty brand tax compared with specialists like Sunspel, Fred Perry, or knitwear houses like John Smedley.
+
+

@@ -25,11 +25,17 @@ def load_jsonl(paths: list[Path]) -> list[dict]:
 def build_history(all_raw: list[dict], cfg: Config, k: int = 3) -> dict:
     """Mention rate per collection date across every saved run, for the trend chart.
 
-    Identical answers saved more than once (e.g. re-importing the same paste sheets)
-    are counted once, on the date they were first saved.
+    Only the latest run saved on each date counts, and identical answers are counted once.
     """
     import hashlib
 
+    # On each date keep only the latest saved run: re-importing paste sheets the same
+    # day replaces that day's earlier import instead of adding to it.
+    latest = {}
+    for r in all_raw:
+        d = (r.get("timestamp") or "")[:10]
+        latest[d] = max(latest.get(d, ""), r.get("run_id") or "")
+    all_raw = [r for r in all_raw if (r.get("run_id") or "") == latest[(r.get("timestamp") or "")[:10]]]
     seen, rows = set(), []
     for r in sorted(all_raw, key=lambda x: x.get("timestamp") or ""):
         if r.get("error") or r.get("is_sample") or r.get("branded"):

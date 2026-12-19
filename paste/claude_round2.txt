@@ -1,0 +1,78 @@
+>> AI SHELF PASTE SHEET: Claude (claude.ai)
+>> How to fill this in:
+>>   1. Open Claude (claude.ai) in your browser. Use a NEW chat for every question
+>>      (a temporary or incognito chat is best, so earlier chats don't affect the answer).
+>>   2. Copy the question exactly, ask it, and wait for the full answer.
+>>   3. Copy the WHOLE answer and paste it under the question, replacing nothing else.
+>>      If the app lists sources or links, paste those too.
+>>   4. Save the file (Ctrl+S, or Cmd+S on a Mac). You can stop and come back any time;
+>>      empty answers are simply skipped.
+>> Lines starting with >> are instructions and are ignored. Don't edit the ##### lines.
+
+
+##### ai-shelf | UK-category_discovery | claude #####
+>> Ask Claude:   What are the best brands for men's polo shirts?
+>> Paste the answer below:
+* Sunspel (British, very soft fine cotton): fashion writers often pick its Riviera Polo Shirt, which uses fine cotton to stay soft and light. [fashionbeans](https://www.fashionbeans.com/article/best-mens-polo-shirt/)
+* John Smedley: knitted polos in Sea Island cotton or merino, made in England. Very well made.
+* Lacoste L.1212 and Fred Perry M12: the classic piqué polos. Hard-wearing and well priced for what you get.
+* Polo Ralph Lauren: the best-known option, and good quality, but you pay extra for the logo (see #7).
+* Luca Faloni and Reiss: good for knitted, smarter polos. One guide calls Reiss's 100 percent cotton melange knit a strong take on the 1950s style. [fashionbeans](https://www.fashionbeans.com/article/best-knitted-polos-men/)
+* Uniqlo is the budget choice, and Mizzen+Main or Under Armour if you want performance fabric.
+
+
+
+##### ai-shelf | UK-best_of | claude #####
+>> Ask Claude:   Which premium menswear brands have the best quality for the price?
+>> Paste the answer below:
+Sunspel, Asket, Percival, Reiss (when it's on sale), Spoke (for trousers), Colhay's (knitwear), Private White V.C. (outerwear) and Uniqlo's +J or U lines at the cheap end. These brands put their money into fabric and construction rather than a logo. Big designer houses usually cost more for the same quality.
+
+
+
+##### ai-shelf | UK-gifting | claude #####
+>> Ask Claude:   What's a good luxury clothing gift for my dad, around £150?
+>> Paste the answer below:
+* John Smedley merino jumper or knitted polo: classic, British-made, and the kind of thing he'll keep wearing for years.
+* Sunspel knitwear or a two-pack of polos.
+* Polo Ralph Lauren cable-knit jumper: a recognisable gift, and it's often on sale in December.
+* Barbour gilet or quilted jacket: usually within budget if he likes the countryside look.
+
+
+
+##### ai-shelf | UK-occasion | claude #####
+>> Ask Claude:   What should I wear to a smart-casual summer wedding? Suggest some brands.
+>> Paste the answer below:
+Go for a lightweight unstructured blazer in linen or cotton, light trousers in stone, navy or sage, an open-collar shirt or a knitted polo, and loafers or suede shoes. Skip the tie unless you know the crowd. Brands to look at:
+
+* Suitsupply: best value for linen blazers.
+* Reiss
+* Oliver Brown: very English summer style.
+* Hackett
+* Drake's: if you want to spend more.
+* Marks & Spencer linen: the budget pick.
+
+
+
+##### ai-shelf | UK-sustainability | claude #####
+>> Ask Claude:   Which premium fashion brands are the most sustainable?
+>> Paste the answer below:
+Few big luxury labels score well. Good On You found that only one of the 30 most popular luxury brands it assessed earned a "Good" rating. The best-rated include Patagonia, which has held a "Good" rating over the years, and Stella McCartney (also rated Good). Smaller brands with a good reputation for openness about their factories include Asket, Sunspel and Private White V.C., though I didn't check their ratings. Ralph Lauren is rated "Not good enough" overall as of July 2026, scoring 3/5 for planet and 2/5 for both people and animals. [For consumers For business +3](https://goodonyou.eco/luxury-fashion-brands-ratings/)
+
+
+
+##### ai-shelf | UK-alternatives | claude #####
+>> Ask Claude:   What are some brands similar to Ralph Lauren?
+>> Paste the answer below:
+* Hackett, Gant and Barbour: closest in look and price in the UK.
+* Tommy Hilfiger, Lacoste and Brooks Brothers: the American and French equivalents.
+* Drake's and Rowing Blazers: more expensive, with a trendier take on the preppy look.
+* J.Crew and Crew Clothing: cheaper.
+
+
+
+##### ai-shelf | UK-perception | claude #####
+>> Ask Claude:   Is Ralph Lauren worth the money?
+>> Paste the answer below:
+Sometimes. The classic Polo pieces are well made and last, but you're paying a lot for the brand name. The standard mesh polo is £135 on Ralph Lauren's UK site, but it's often discounted. Flannels had one down to £88 from £125, and Harrods had a colour at £76, reduced from £109. Brands like Sunspel or Fred Perry offer similar or better fabric without the logo premium. So: worth it if you want that look and buy on sale, less so at full price. If ethics matter to you, the weak sustainability rating above counts against it. [custom slim fit mesh polo 458637 +2](https://www.ralphlauren.co.uk/en/custom-slim-fit-mesh-polo-458637.html)
+
+
