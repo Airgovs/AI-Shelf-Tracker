@@ -70,3 +70,15 @@ competitors:
   - name: Suitsupply
     aliases: [Suitsupply, SuitSupply]
     domains: [suitsupply.com]
+  - name: Reiss
+    aliases: [Reiss]
+    domains: [reiss.com]
+  - name: Percival
+    aliases: [Percival]
+    domains: [percivalclo.com]
+  - name: Luca Faloni
+    aliases: [Luca Faloni]
+    domains: [lucafaloni.com]
+  - name: Charles Tyrwhitt
+    aliases: [Charles Tyrwhitt]
+    domains: [charlestyrwhitt.com]

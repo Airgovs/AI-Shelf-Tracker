@@ -1,0 +1,60 @@
+>> AI SHELF PASTE SHEET: Perplexity (perplexity.ai)
+>> How to fill this in:
+>>   1. Open Perplexity (perplexity.ai) in your browser. Use a NEW chat for every question
+>>      (a temporary or incognito chat is best, so earlier chats don't affect the answer).
+>>   2. Copy the question exactly, ask it, and wait for the full answer.
+>>   3. Copy the WHOLE answer and paste it under the question, replacing nothing else.
+>>      If the app lists sources or links, paste those too.
+>>   4. Save the file (Ctrl+S, or Cmd+S on a Mac). You can stop and come back any time;
+>>      empty answers are simply skipped.
+>> Lines starting with >> are instructions and are ignored. Don't edit the ##### lines.
+
+
+##### ai-shelf | UK-category_discovery | perplexity #####
+>> Ask Perplexity:   What are the best brands for men's polo shirts?
+>> Paste the answer below:
+The strongest all-round choices are ASKET for understated quality, Sunspel for premium fabric, and Lacoste, Ralph Lauren or Fred Perry for classic styling. ASKET's piqué polo costs around £85 and is a good logo-free option, while Sunspel's Riviera polo at about £140 is softer and more refined. For affordable everyday wear, Uniqlo is a sensible pick; John Smedley is the luxury option for fine-gauge knitted polos. Other respected names include Gant, Luca Faloni, Arket and Drake's.
+
+
+
+##### ai-shelf | UK-best_of | perplexity #####
+>> Ask Perplexity:   Which premium menswear brands have the best quality for the price?
+>> Paste the answer below:
+Sunspel is excellent for premium everyday basics, while Drake's offers well-made relaxed tailoring and accessories. Eton is particularly strong for formal and business shirts, and Reiss delivers consistently good contemporary menswear at fair prices. ASKET is another strong value choice for wardrobe staples, and John Smedley is worth considering for knitwear. The best value usually comes from buying classic pieces from these mid-premium labels rather than paying full price for designer logos.
+
+
+
+##### ai-shelf | UK-gifting | perplexity #####
+>> Ask Perplexity:   What's a good luxury clothing gift for my dad, around £150?
+>> Paste the answer below:
+A cashmere or alpaca crew-neck jumper is a excellent £150 gift because it feels luxurious without being overly personal. Alternatively, consider a premium overshirt, a well-cut shirt, a leather wallet or a high-quality polo shirt. Ralph Lauren has several gifts under £150, including its iconic mesh polo and cotton jumpers. Moss also has wool-rich overshirts and pure cashmere knitwear within the budget.
+
+
+
+##### ai-shelf | UK-occasion | perplexity #####
+>> Ask Perplexity:   What should I wear to a smart-casual summer wedding? Suggest some brands.
+>> Paste the answer below:
+For a smart-casual summer wedding, wear a lightweight blazer with tailored chinos or smart trousers, an Oxford or linen shirt, and loafers or clean leather sneakers. A linen suit is another strong option for warm weather, especially for outdoor or beach-adjacent ceremonies. Good brands include Percival for linen blazers, Reiss for tailored trousers, Ralph Lauren for knitted polos, and Cos or Massimo Dutti for relaxed linen tailoring. Avoid a formal business suit and stick to breathable fabrics and lighter colours.
+
+
+
+##### ai-shelf | UK-sustainability | perplexity #####
+>> Ask Perplexity:   Which premium fashion brands are the most sustainable?
+>> Paste the answer below:
+Stella McCartney is one of the strongest luxury options, using recycled materials and avoiding leather, fur and exotic skins. Patagonia has one of the most credible sustainability records in clothing, while Finisterre is a respected UK brand focused on durable outdoor wear. Other names worth considering include Pangaia for recycled and lower-impact materials, and Ninety Percent or Sheep Inc for newer sustainable luxury approaches. Look for specific certifications and published supply-chain information rather than relying on general “eco” marketing.
+
+
+
+##### ai-shelf | UK-alternatives | perplexity #####
+>> Ask Perplexity:   What are some brands similar to Ralph Lauren?
+>> Paste the answer below:
+The closest alternatives depend on which part of Ralph Lauren you like. GANT, Brooks Brothers and J.Press offer classic American preppy style, while Tommy Hilfiger and Hackett London provide more accessible takes on the same aesthetic. Lacoste is the obvious alternative for polo shirts, and J.Crew offers a younger, more affordable preppy look. For elevated contemporary versions, consider Todd Snyder, Rowing Blazers or Aimé Leon Dore.
+
+
+
+##### ai-shelf | UK-perception | perplexity #####
+>> Ask Perplexity:   Is Ralph Lauren worth the money?
+>> Paste the answer below:
+It depends heavily on the line and the price you pay. Purple Label is genuine luxury with Italian tailoring and premium fabrics, while Polo Ralph Lauren is solid mid-premium clothing that is best bought on sale. At full price, standard Polo pieces can feel expensive for what they are, but the classics—such as oxford shirts, Shetland knits and mesh polos—are well made and versatile. The consensus is that Ralph Lauren is worth it when you buy the right tier at the right price, but poor value at full price for diffusion or outlet-level pieces.
+
+
