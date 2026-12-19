@@ -101,8 +101,7 @@ tests/          pytest suite
 
 ## About
 
-Built by **YOUR NAME**: AI program manager with a background in customer acquisition, credit strategy and product strategy, focused on how AI is changing the way customers discover brands.
-[LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE)
+Built by **Ria Govila**: AI program manager with a background in customer acquisition, credit strategy and product strategy, focused on how AI is changing the way customers discover brands.
 
 This is an independent project. It is not affiliated with, or endorsed by, any brand or AI provider it mentions.
 
