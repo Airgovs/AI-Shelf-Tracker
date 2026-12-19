@@ -335,12 +335,13 @@ function tiles() {
   const ranked = [...s].sort((a, b) => b.mention_rate - a.mention_rate);
   const rank = ranked.findIndex(r => r.brand === T) + 1;
   const leader = ranked[0];
+  const lead = [...s].sort((a, b) => b.first_mention_rate - a.first_mention_rate)[0];
   const items = [
     ['Mention rate', pct(t.mention_rate), 'of unbranded answers name the brand'],
     ['Rank vs competitors', `#${rank} of ${s.length}`, rank === 1 ? 'most-named brand' : `leader: ${leader.brand} (${pct(leader.mention_rate)})`],
     ['Share of voice', pct(t.share_of_voice), 'of all brand mentions'],
-    ['Named in top 3', pct(t.top3_rate), 'of unbranded answers'],
-    ['Average position', t.avg_position == null ? '–' : f1(t.avg_position), 'when named (1 = first)'],
+    ['Named in top 3', pct(t.top3_rate), `of unbranded answers have ${T} among the first three brands`],
+    ['Named first', pct(t.first_mention_rate), `of unbranded answers list ${T} as the first brand` + (lead && lead.brand !== T ? ` (${lead.brand}: ${pct(lead.first_mention_rate)})` : '')],
   ];
   document.getElementById('tiles').innerHTML = items.map(([l, v, n]) =>
     `<div class="tile"><div class="label">${esc(l)}</div><div class="value">${esc(v)}</div><div class="note">${esc(n)}</div></div>`).join('');
@@ -352,11 +353,11 @@ function brandBars() {
   const cats = rows.map(r => ({
     label: r.brand, bold: r.brand === T, values: [r.mention_rate],
     colors: [r.brand === T ? cssv('--series-1') : cssv('--muted-bar')],
-    tip: `<b>${esc(r.brand)}</b><br>Mention rate: ${pct(r.mention_rate)}<br>Share of voice: ${pct(r.share_of_voice)}<br>Top 3: ${pct(r.top3_rate)}<br>Avg position: ${r.avg_position == null ? '–' : f1(r.avg_position)}`,
+    tip: `<b>${esc(r.brand)}</b><br>Mention rate: ${pct(r.mention_rate)}<br>Share of voice: ${pct(r.share_of_voice)}<br>Top 3: ${pct(r.top3_rate)}<br>Named first: ${pct(r.first_mention_rate)}`,
   }));
   hbars(document.getElementById('brandBars'), cats, [{ name: 'Mention rate', color: cssv('--series-1') }], { aria: 'Mention rate by brand' });
-  document.getElementById('brandTable').innerHTML = `<table><thead><tr><th>Brand</th><th class="num">Mention rate</th><th class="num">Share of voice</th><th class="num">Named first</th><th class="num">Top 3</th><th class="num">Avg position</th></tr></thead><tbody>` +
-    rows.map(r => `<tr><td>${esc(r.brand)}</td><td class="num">${pct(r.mention_rate)}</td><td class="num">${pct(r.share_of_voice)}</td><td class="num">${pct(r.first_mention_rate)}</td><td class="num">${pct(r.top3_rate)}</td><td class="num">${r.avg_position == null ? '–' : f1(r.avg_position)}</td></tr>`).join('') + `</tbody></table>`;
+  document.getElementById('brandTable').innerHTML = `<table><thead><tr><th>Brand</th><th class="num">Mention rate</th><th class="num">Share of voice</th><th class="num">Named first</th><th class="num">In top 3</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(r.brand)}</td><td class="num">${pct(r.mention_rate)}</td><td class="num">${pct(r.share_of_voice)}</td><td class="num">${pct(r.first_mention_rate)}</td><td class="num">${pct(r.top3_rate)}</td></tr>`).join('') + `</tbody></table>`;
 }
 
 // ---------- heatmap ----------
@@ -593,7 +594,7 @@ function footer() {
   const m = R.meta;
   document.getElementById('footer').innerHTML =
     `<p><b>Method.</b> ${m.capture === 'manual' ? 'Answers were copied by hand from the consumer apps (UK, December 2026); some were collected several to a chat rather than one per new chat, which may favour the brand being asked about. ' : ''}Each prompt was sent ${m.headline_on_unbranded_only ? 'to every AI assistant; headline figures use only unbranded prompts (questions that do not name ' + esc(T) + '), because naming the brand guarantees a mention' : 'to every AI assistant'}. ` +
-    `A brand counts as mentioned if any of its configured names appears in the answer. Position is the order of first mention. Tone tagging uses a small, visible word list, not a sentiment model. ` +
+    `A brand counts as mentioned if any of its configured names appears in the answer. "Named first" and "in top 3" are the share of answers where the brand is the first, or among the first three, brands mentioned. Tone tagging uses a small, visible word list, not a sentiment model. ` +
     `AI answers vary between runs, so treat differences of a few points as noise.</p>` +
     `<p>Models: ${m.models.map(esc).join(' · ')}<br>Generated ${new Date(m.generated_at).toLocaleString('en-GB')} by AI Shelf.</p>`;
 }
