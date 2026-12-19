@@ -1,0 +1,31 @@
+# FICTIONAL brands used only for the synthetic demo dataset (`python -m ai_shelf demo`).
+# None of these are real companies, and the demo numbers are generated, not measured.
+# Real runs use config/brands.yaml.
+
+target:
+  name: Ashby & Rowe
+  aliases: [Ashby & Rowe, Ashby and Rowe]
+  domains: [ashbyrowe.example]
+
+competitors:
+  - name: Maison Corvel
+    aliases: [Maison Corvel, Corvel]
+    domains: [corvel.example]
+  - name: Hallam Kent
+    aliases: [Hallam Kent]
+    domains: [hallamkent.example]
+  - name: Ostrelle
+    aliases: [Ostrelle]
+    domains: [ostrelle.example]
+  - name: Vale & Finch
+    aliases: [Vale & Finch, Vale and Finch]
+    domains: [valefinch.example]
+  - name: Northgate Supply
+    aliases: [Northgate Supply, Northgate]
+    domains: [northgate.example]
+  - name: Linden & Moss
+    aliases: [Linden & Moss]
+    domains: [lindenmoss.example]
+  - name: Castellan
+    aliases: [Castellan]
+    domains: [castellan.example]

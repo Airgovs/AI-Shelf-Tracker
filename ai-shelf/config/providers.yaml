@@ -1,0 +1,33 @@
+# AI assistants to query.
+# API keys are read from environment variables (see .env.example), never from this file.
+#
+# Model names change often. Check each provider's docs and update `model` if a call
+# fails with "model not found". Cheaper/faster models are fine for this kind of tracking.
+#
+# web_search: true asks the assistant to search the web before answering, which is
+# closest to what shoppers see in ChatGPT Search, Gemini, Claude and Perplexity,
+# and it returns the sources the AI cited.
+
+openai:
+  enabled: true
+  model: gpt-4.1-mini
+  web_search: true
+  api_key_env: OPENAI_API_KEY
+
+anthropic:
+  enabled: true
+  model: claude-haiku-5-5
+  web_search: true
+  api_key_env: ANTHROPIC_API_KEY
+
+gemini:
+  enabled: true
+  model: gemini-2.5-flash
+  web_search: true
+  api_key_env: GEMINI_API_KEY
+
+perplexity:
+  enabled: true
+  model: sonar
+  web_search: true   # Perplexity always searches; kept for consistency
+  api_key_env: PERPLEXITY_API_KEY

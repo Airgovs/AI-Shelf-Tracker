@@ -1,0 +1,17 @@
+# Pages to check in the structured-data audit (`python -m ai_shelf audit`).
+#
+# Add a few product pages per brand, ideally the same product type for each brand
+# (e.g. a classic men's polo shirt) so the comparison is fair. Paste the URLs from
+# your browser. Category pages and homepages can be added too.
+#
+# The audit reads each site's robots.txt first and skips any page the site asks
+# crawlers not to fetch. It waits between requests and only fetches the pages listed.
+# Some retail sites block automated requests; those pages are reported as "blocked".
+
+pages:
+  # - brand: Ralph Lauren
+  #   market: UK
+  #   url: https://www.ralphlauren.co.uk/en/...paste-a-product-page...
+  # - brand: Lacoste
+  #   market: UK
+  #   url: https://www.lacoste.com/gb/...paste-a-product-page...

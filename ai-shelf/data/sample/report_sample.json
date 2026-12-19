@@ -1,0 +1,1765 @@
+{
+  "meta": {
+    "generated_at": "2026-12-18T17:44:53.300771+00:00",
+    "is_sample": true,
+    "runs": [
+      "sample"
+    ],
+    "first_answer": "2026-12-18T17:44:53.040573+00:00",
+    "last_answer": "2026-12-18T17:44:53.040573+00:00",
+    "models": [
+      "anthropic: sample-model-b",
+      "gemini: sample-model-c",
+      "openai: sample-model-a",
+      "perplexity: sample-model-d"
+    ],
+    "prompts": 56,
+    "headline_on_unbranded_only": true
+  },
+  "target": "Ashby & Rowe",
+  "competitors": [
+    "Maison Corvel",
+    "Hallam Kent",
+    "Ostrelle",
+    "Vale & Finch",
+    "Northgate Supply",
+    "Linden & Moss",
+    "Castellan"
+  ],
+  "markets": {
+    "UK": "United Kingdom",
+    "FR": "France",
+    "DE": "Germany",
+    "ES": "Spain",
+    "IT": "Italy",
+    "AE": "UAE",
+    "MX": "Mexico",
+    "BR": "Brazil"
+  },
+  "regions": {
+    "UK": "EMEA",
+    "FR": "EMEA",
+    "DE": "EMEA",
+    "ES": "EMEA",
+    "IT": "EMEA",
+    "AE": "EMEA",
+    "MX": "LATAM",
+    "BR": "LATAM"
+  },
+  "intents": {
+    "category_discovery": "Category discovery",
+    "best_of": "Best quality / value",
+    "gifting": "Gifting",
+    "occasion": "Occasion dressing",
+    "sustainability": "Sustainability",
+    "alternatives": "Brands like Ashby & Rowe (branded)",
+    "perception": "Is Ashby & Rowe worth it? (branded)"
+  },
+  "providers": {
+    "anthropic": "Claude (Anthropic)",
+    "gemini": "Gemini (Google)",
+    "openai": "ChatGPT (OpenAI)",
+    "perplexity": "Perplexity"
+  },
+  "summary": [
+    {
+      "brand": "Ashby & Rowe",
+      "responses": 320,
+      "mentioned_in": 161,
+      "mention_rate": 50.3,
+      "share_of_voice": 15.6,
+      "first_mention_rate": 27.2,
+      "top3_rate": 44.4,
+      "avg_position": 1.86,
+      "tone": {
+        "positive": 161,
+        "neutral": 0,
+        "negative": 0
+      }
+    },
+    {
+      "brand": "Maison Corvel",
+      "responses": 320,
+      "mentioned_in": 149,
+      "mention_rate": 46.6,
+      "share_of_voice": 14.4,
+      "first_mention_rate": 13.4,
+      "top3_rate": 37.8,
+      "avg_position": 2.41,
+      "tone": {
+        "positive": 149,
+        "neutral": 0,
+        "negative": 0
+      }
+    },
+    {
+      "brand": "Hallam Kent",
+      "responses": 320,
+      "mentioned_in": 164,
+      "mention_rate": 51.2,
+      "share_of_voice": 15.8,
+      "first_mention_rate": 15.6,
+      "top3_rate": 42.2,
+      "avg_position": 2.35,
+      "tone": {
+        "positive": 164,
+        "neutral": 0,
+        "negative": 0
+      }
+    },
+    {
+      "brand": "Ostrelle",
+      "responses": 320,
+      "mentioned_in": 150,
+      "mention_rate": 46.9,
+      "share_of_voice": 14.5,
+      "first_mention_rate": 11.2,
+      "top3_rate": 37.2,
+      "avg_position": 2.46,
+      "tone": {
+        "positive": 150,
+        "neutral": 0,
+        "negative": 0
+      }
+    },
+    {
+      "brand": "Vale & Finch",
+      "responses": 320,
+      "mentioned_in": 105,
+      "mention_rate": 32.8,
+      "share_of_voice": 10.1,
+      "first_mention_rate": 7.5,
+      "top3_rate": 24.7,
+      "avg_position": 2.57,
+      "tone": {
+        "positive": 105,
+        "neutral": 0,
+        "negative": 0
+      }
+    },
+    {
+      "brand": "Northgate Supply",
+      "responses": 320,
+      "mentioned_in": 118,
+      "mention_rate": 36.9,
+      "share_of_voice": 11.4,
+      "first_mention_rate": 9.1,
+      "top3_rate": 29.4,
+      "avg_position": 2.5,
+      "tone": {
+        "positive": 118,
+        "neutral": 0,
+        "negative": 0
+      }
+    },
+    {
+      "brand": "Linden & Moss",
+      "responses": 320,
+      "mentioned_in": 73,
+      "mention_rate": 22.8,
+      "share_of_voice": 7.1,
+      "first_mention_rate": 5.6,
+      "top3_rate": 16.9,
+      "avg_position": 2.6,
+      "tone": {
+        "positive": 73,
+        "neutral": 0,
+        "negative": 0
+      }
+    },
+    {
+      "brand": "Castellan",
+      "responses": 320,
+      "mentioned_in": 115,
+      "mention_rate": 35.9,
+      "share_of_voice": 11.1,
+      "first_mention_rate": 9.7,
+      "top3_rate": 29.4,
+      "avg_position": 2.44,
+      "tone": {
+        "positive": 53,
+        "neutral": 62,
+        "negative": 0
+      }
+    }
+  ],
+  "by_market": {
+    "UK": {
+      "n": 40,
+      "rates": {
+        "Ashby & Rowe": 75.0,
+        "Maison Corvel": 52.5,
+        "Hallam Kent": 55.0,
+        "Ostrelle": 52.5,
+        "Vale & Finch": 37.5,
+        "Northgate Supply": 40.0,
+        "Linden & Moss": 32.5,
+        "Castellan": 27.5
+      }
+    },
+    "FR": {
+      "n": 40,
+      "rates": {
+        "Ashby & Rowe": 75.0,
+        "Maison Corvel": 42.5,
+        "Hallam Kent": 50.0,
+        "Ostrelle": 42.5,
+        "Vale & Finch": 30.0,
+        "Northgate Supply": 40.0,
+        "Linden & Moss": 20.0,
+        "Castellan": 37.5
+      }
+    },
+    "DE": {
+      "n": 40,
+      "rates": {
+        "Ashby & Rowe": 62.5,
+        "Maison Corvel": 45.0,
+        "Hallam Kent": 57.5,
+        "Ostrelle": 42.5,
+        "Vale & Finch": 30.0,
+        "Northgate Supply": 25.0,
+        "Linden & Moss": 15.0,
+        "Castellan": 32.5
+      }
+    },
+    "ES": {
+      "n": 40,
+      "rates": {
+        "Ashby & Rowe": 45.0,
+        "Maison Corvel": 47.5,
+        "Hallam Kent": 47.5,
+        "Ostrelle": 37.5,
+        "Vale & Finch": 50.0,
+        "Northgate Supply": 37.5,
+        "Linden & Moss": 15.0,
+        "Castellan": 27.5
+      }
+    },
+    "IT": {
+      "n": 40,
+      "rates": {
+        "Ashby & Rowe": 52.5,
+        "Maison Corvel": 30.0,
+        "Hallam Kent": 52.5,
+        "Ostrelle": 57.5,
+        "Vale & Finch": 17.5,
+        "Northgate Supply": 50.0,
+        "Linden & Moss": 27.5,
+        "Castellan": 45.0
+      }
+    },
+    "AE": {
+      "n": 40,
+      "rates": {
+        "Ashby & Rowe": 50.0,
+        "Maison Corvel": 45.0,
+        "Hallam Kent": 47.5,
+        "Ostrelle": 42.5,
+        "Vale & Finch": 30.0,
+        "Northgate Supply": 27.5,
+        "Linden & Moss": 25.0,
+        "Castellan": 45.0
+      }
+    },
+    "MX": {
+      "n": 40,
+      "rates": {
+        "Ashby & Rowe": 25.0,
+        "Maison Corvel": 47.5,
+        "Hallam Kent": 45.0,
+        "Ostrelle": 50.0,
+        "Vale & Finch": 22.5,
+        "Northgate Supply": 45.0,
+        "Linden & Moss": 35.0,
+        "Castellan": 37.5
+      }
+    },
+    "BR": {
+      "n": 40,
+      "rates": {
+        "Ashby & Rowe": 17.5,
+        "Maison Corvel": 62.5,
+        "Hallam Kent": 55.0,
+        "Ostrelle": 50.0,
+        "Vale & Finch": 45.0,
+        "Northgate Supply": 30.0,
+        "Linden & Moss": 12.5,
+        "Castellan": 35.0
+      }
+    }
+  },
+  "by_provider": {
+    "openai": {
+      "n": 80,
+      "rates": {
+        "Ashby & Rowe": 51.2,
+        "Maison Corvel": 53.8,
+        "Hallam Kent": 52.5,
+        "Ostrelle": 51.2,
+        "Vale & Finch": 37.5,
+        "Northgate Supply": 38.8,
+        "Linden & Moss": 21.2,
+        "Castellan": 36.2
+      }
+    },
+    "anthropic": {
+      "n": 80,
+      "rates": {
+        "Ashby & Rowe": 52.5,
+        "Maison Corvel": 46.2,
+        "Hallam Kent": 48.8,
+        "Ostrelle": 41.2,
+        "Vale & Finch": 30.0,
+        "Northgate Supply": 37.5,
+        "Linden & Moss": 21.2,
+        "Castellan": 38.8
+      }
+    },
+    "gemini": {
+      "n": 80,
+      "rates": {
+        "Ashby & Rowe": 62.5,
+        "Maison Corvel": 43.8,
+        "Hallam Kent": 53.8,
+        "Ostrelle": 45.0,
+        "Vale & Finch": 32.5,
+        "Northgate Supply": 28.8,
+        "Linden & Moss": 22.5,
+        "Castellan": 30.0
+      }
+    },
+    "perplexity": {
+      "n": 80,
+      "rates": {
+        "Ashby & Rowe": 35.0,
+        "Maison Corvel": 42.5,
+        "Hallam Kent": 50.0,
+        "Ostrelle": 50.0,
+        "Vale & Finch": 31.2,
+        "Northgate Supply": 42.5,
+        "Linden & Moss": 26.2,
+        "Castellan": 38.8
+      }
+    }
+  },
+  "by_intent": {
+    "category_discovery": {
+      "n": 64,
+      "rates": {
+        "Ashby & Rowe": 64.1,
+        "Maison Corvel": 51.6,
+        "Hallam Kent": 43.8,
+        "Ostrelle": 43.8,
+        "Vale & Finch": 37.5,
+        "Northgate Supply": 35.9,
+        "Linden & Moss": 23.4,
+        "Castellan": 37.5
+      }
+    },
+    "best_of": {
+      "n": 64,
+      "rates": {
+        "Ashby & Rowe": 62.5,
+        "Maison Corvel": 40.6,
+        "Hallam Kent": 43.8,
+        "Ostrelle": 45.3,
+        "Vale & Finch": 37.5,
+        "Northgate Supply": 31.2,
+        "Linden & Moss": 23.4,
+        "Castellan": 35.9
+      }
+    },
+    "gifting": {
+      "n": 64,
+      "rates": {
+        "Ashby & Rowe": 35.9,
+        "Maison Corvel": 57.8,
+        "Hallam Kent": 42.2,
+        "Ostrelle": 46.9,
+        "Vale & Finch": 32.8,
+        "Northgate Supply": 37.5,
+        "Linden & Moss": 23.4,
+        "Castellan": 39.1
+      }
+    },
+    "occasion": {
+      "n": 64,
+      "rates": {
+        "Ashby & Rowe": 59.4,
+        "Maison Corvel": 43.8,
+        "Hallam Kent": 40.6,
+        "Ostrelle": 45.3,
+        "Vale & Finch": 23.4,
+        "Northgate Supply": 40.6,
+        "Linden & Moss": 25.0,
+        "Castellan": 29.7
+      }
+    },
+    "sustainability": {
+      "n": 64,
+      "rates": {
+        "Ashby & Rowe": 29.7,
+        "Maison Corvel": 39.1,
+        "Hallam Kent": 85.9,
+        "Ostrelle": 53.1,
+        "Vale & Finch": 32.8,
+        "Northgate Supply": 39.1,
+        "Linden & Moss": 18.8,
+        "Castellan": 37.5
+      }
+    }
+  },
+  "citations": [
+    {
+      "domain": "giftguide-weekly.example",
+      "cited_in": 150,
+      "cited_rate": 46.9,
+      "target_present_rate": 50.0,
+      "own_site_of": null
+    },
+    {
+      "domain": "forum-threads.example",
+      "cited_in": 146,
+      "cited_rate": 45.6,
+      "target_present_rate": 48.6,
+      "own_site_of": null
+    },
+    {
+      "domain": "green-wardrobe.example",
+      "cited_in": 146,
+      "cited_rate": 45.6,
+      "target_present_rate": 44.5,
+      "own_site_of": null
+    },
+    {
+      "domain": "menswear-journal.example",
+      "cited_in": 80,
+      "cited_rate": 25.0,
+      "target_present_rate": 100.0,
+      "own_site_of": null
+    },
+    {
+      "domain": "the-style-edit.example",
+      "cited_in": 77,
+      "cited_rate": 24.1,
+      "target_present_rate": 100.0,
+      "own_site_of": null
+    },
+    {
+      "domain": "heritage-dress.example",
+      "cited_in": 75,
+      "cited_rate": 23.4,
+      "target_present_rate": 100.0,
+      "own_site_of": null
+    },
+    {
+      "domain": "moda-hombre.example",
+      "cited_in": 52,
+      "cited_rate": 16.2,
+      "target_present_rate": 21.2,
+      "own_site_of": null
+    },
+    {
+      "domain": "ashbyrowe.example",
+      "cited_in": 36,
+      "cited_rate": 11.2,
+      "target_present_rate": 100.0,
+      "own_site_of": "Ashby & Rowe"
+    },
+    {
+      "domain": "estilo-masculino.example",
+      "cited_in": 31,
+      "cited_rate": 9.7,
+      "target_present_rate": 9.7,
+      "own_site_of": null
+    },
+    {
+      "domain": "eleganza-uomo.example",
+      "cited_in": 29,
+      "cited_rate": 9.1,
+      "target_present_rate": 34.5,
+      "own_site_of": null
+    },
+    {
+      "domain": "gulf-style.example",
+      "cited_in": 29,
+      "cited_rate": 9.1,
+      "target_present_rate": 37.9,
+      "own_site_of": null
+    },
+    {
+      "domain": "mode-homme.example",
+      "cited_in": 23,
+      "cited_rate": 7.2,
+      "target_present_rate": 56.5,
+      "own_site_of": null
+    },
+    {
+      "domain": "estilo-mx.example",
+      "cited_in": 23,
+      "cited_rate": 7.2,
+      "target_present_rate": 8.7,
+      "own_site_of": null
+    },
+    {
+      "domain": "herrenmode-magazin.example",
+      "cited_in": 22,
+      "cited_rate": 6.9,
+      "target_present_rate": 36.4,
+      "own_site_of": null
+    },
+    {
+      "domain": "hallamkent.example",
+      "cited_in": 16,
+      "cited_rate": 5.0,
+      "target_present_rate": 50.0,
+      "own_site_of": "Hallam Kent"
+    }
+  ],
+  "perception": {
+    "responses": 128,
+    "tone": {
+      "positive": 101,
+      "neutral": 27,
+      "negative": 0
+    },
+    "top_positive_terms": [
+      [
+        "iconic",
+        48
+      ],
+      [
+        "timeless",
+        44
+      ],
+      [
+        "heritage",
+        44
+      ],
+      [
+        "well-made",
+        36
+      ],
+      [
+        "classic",
+        36
+      ],
+      [
+        "excellent",
+        23
+      ],
+      [
+        "versatile",
+        21
+      ],
+      [
+        "high quality",
+        21
+      ],
+      [
+        "good value",
+        16
+      ]
+    ],
+    "top_negative_terms": [
+      [
+        "overpriced",
+        48
+      ]
+    ],
+    "named_as_alternatives": [
+      {
+        "brand": "Maison Corvel",
+        "rate": 76.6
+      },
+      {
+        "brand": "Hallam Kent",
+        "rate": 60.9
+      },
+      {
+        "brand": "Ostrelle",
+        "rate": 56.2
+      },
+      {
+        "brand": "Northgate Supply",
+        "rate": 51.6
+      },
+      {
+        "brand": "Vale & Finch",
+        "rate": 50.0
+      },
+      {
+        "brand": "Linden & Moss",
+        "rate": 46.9
+      },
+      {
+        "brand": "Castellan",
+        "rate": 45.3
+      }
+    ],
+    "alternatives_responses": 64
+  },
+  "counts": {
+    "records": 448,
+    "errors": 0,
+    "headline_responses": 320,
+    "branded_responses": 128
+  },
+  "opportunities": [
+    {
+      "market": "BR",
+      "market_label": "Brazil",
+      "intent": "category_discovery",
+      "intent_label": "Category discovery",
+      "responses": 8,
+      "target_rate": 25.0,
+      "leader": "Maison Corvel",
+      "leader_rate": 87.5,
+      "gap_pp": 62.5,
+      "demand": 5.0,
+      "intent_value": 1.0,
+      "score": 62.5,
+      "language": "pt-BR",
+      "action": "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
+      "publishers_when_lost": [
+        "estilo-masculino.example",
+        "giftguide-weekly.example",
+        "green-wardrobe.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
+        "Win citations from: estilo-masculino.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.",
+        "Check pt-BR content depth and hreflang coverage."
+      ],
+      "rank": 1
+    },
+    {
+      "market": "BR",
+      "market_label": "Brazil",
+      "intent": "gifting",
+      "intent_label": "Gifting",
+      "responses": 8,
+      "target_rate": 12.5,
+      "leader": "Hallam Kent",
+      "leader_rate": 87.5,
+      "gap_pp": 75.0,
+      "demand": 3.0,
+      "intent_value": 1.3,
+      "score": 58.5,
+      "language": "pt-BR",
+      "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+      "publishers_when_lost": [
+        "estilo-masculino.example",
+        "forum-threads.example",
+        "green-wardrobe.example",
+        "giftguide-weekly.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+        "Win citations from: estilo-masculino.example, forum-threads.example, green-wardrobe.example, giftguide-weekly.example.",
+        "Check pt-BR content depth and hreflang coverage."
+      ],
+      "rank": 2
+    },
+    {
+      "market": "ES",
+      "market_label": "Spain",
+      "intent": "gifting",
+      "intent_label": "Gifting",
+      "responses": 8,
+      "target_rate": 0.0,
+      "leader": "Maison Corvel",
+      "leader_rate": 62.5,
+      "gap_pp": 62.5,
+      "demand": 3.0,
+      "intent_value": 1.3,
+      "score": 48.8,
+      "language": "es-ES",
+      "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+      "publishers_when_lost": [
+        "moda-hombre.example",
+        "green-wardrobe.example",
+        "giftguide-weekly.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+        "Win citations from: moda-hombre.example, green-wardrobe.example, giftguide-weekly.example, forum-threads.example.",
+        "Check es-ES content depth and hreflang coverage."
+      ],
+      "rank": 3
+    },
+    {
+      "market": "IT",
+      "market_label": "Italy",
+      "intent": "gifting",
+      "intent_label": "Gifting",
+      "responses": 8,
+      "target_rate": 25.0,
+      "leader": "Castellan",
+      "leader_rate": 75.0,
+      "gap_pp": 50.0,
+      "demand": 3.0,
+      "intent_value": 1.3,
+      "score": 39.0,
+      "language": "it-IT",
+      "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+      "publishers_when_lost": [
+        "eleganza-uomo.example",
+        "giftguide-weekly.example",
+        "green-wardrobe.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+        "Win citations from: eleganza-uomo.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.",
+        "Check it-IT content depth and hreflang coverage."
+      ],
+      "rank": 4
+    },
+    {
+      "market": "MX",
+      "market_label": "Mexico",
+      "intent": "gifting",
+      "intent_label": "Gifting",
+      "responses": 8,
+      "target_rate": 12.5,
+      "leader": "Maison Corvel",
+      "leader_rate": 62.5,
+      "gap_pp": 50.0,
+      "demand": 3.0,
+      "intent_value": 1.3,
+      "score": 39.0,
+      "language": "es-MX",
+      "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+      "publishers_when_lost": [
+        "estilo-mx.example",
+        "moda-hombre.example",
+        "green-wardrobe.example",
+        "giftguide-weekly.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+        "Win citations from: estilo-mx.example, moda-hombre.example, green-wardrobe.example, giftguide-weekly.example.",
+        "Check es-MX content depth and hreflang coverage."
+      ],
+      "rank": 5
+    },
+    {
+      "market": "MX",
+      "market_label": "Mexico",
+      "intent": "best_of",
+      "intent_label": "Best quality / value",
+      "responses": 8,
+      "target_rate": 25.0,
+      "leader": "Ostrelle",
+      "leader_rate": 62.5,
+      "gap_pp": 37.5,
+      "demand": 4.0,
+      "intent_value": 1.2,
+      "score": 36.0,
+      "language": "es-MX",
+      "action": "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
+      "publishers_when_lost": [
+        "estilo-mx.example",
+        "moda-hombre.example",
+        "forum-threads.example",
+        "green-wardrobe.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
+        "Win citations from: estilo-mx.example, moda-hombre.example, forum-threads.example, green-wardrobe.example.",
+        "Check es-MX content depth and hreflang coverage."
+      ],
+      "rank": 6
+    },
+    {
+      "market": "BR",
+      "market_label": "Brazil",
+      "intent": "best_of",
+      "intent_label": "Best quality / value",
+      "responses": 8,
+      "target_rate": 12.5,
+      "leader": "Maison Corvel",
+      "leader_rate": 50.0,
+      "gap_pp": 37.5,
+      "demand": 4.0,
+      "intent_value": 1.2,
+      "score": 36.0,
+      "language": "pt-BR",
+      "action": "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
+      "publishers_when_lost": [
+        "estilo-masculino.example",
+        "giftguide-weekly.example",
+        "green-wardrobe.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
+        "Win citations from: estilo-masculino.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.",
+        "Check pt-BR content depth and hreflang coverage."
+      ],
+      "rank": 7
+    },
+    {
+      "market": "MX",
+      "market_label": "Mexico",
+      "intent": "occasion",
+      "intent_label": "Occasion dressing",
+      "responses": 8,
+      "target_rate": 25.0,
+      "leader": "Maison Corvel",
+      "leader_rate": 75.0,
+      "gap_pp": 50.0,
+      "demand": 3.0,
+      "intent_value": 1.1,
+      "score": 33.0,
+      "language": "es-MX",
+      "action": "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.",
+      "publishers_when_lost": [
+        "giftguide-weekly.example",
+        "moda-hombre.example",
+        "green-wardrobe.example",
+        "estilo-mx.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.",
+        "Win citations from: giftguide-weekly.example, moda-hombre.example, green-wardrobe.example, estilo-mx.example.",
+        "Check es-MX content depth and hreflang coverage."
+      ],
+      "rank": 8
+    },
+    {
+      "market": "MX",
+      "market_label": "Mexico",
+      "intent": "sustainability",
+      "intent_label": "Sustainability",
+      "responses": 8,
+      "target_rate": 0.0,
+      "leader": "Hallam Kent",
+      "leader_rate": 87.5,
+      "gap_pp": 87.5,
+      "demand": 2.0,
+      "intent_value": 0.8,
+      "score": 28.0,
+      "language": "es-MX",
+      "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+      "publishers_when_lost": [
+        "moda-hombre.example",
+        "estilo-mx.example",
+        "green-wardrobe.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+        "Win citations from: moda-hombre.example, estilo-mx.example, green-wardrobe.example, forum-threads.example.",
+        "Check es-MX content depth and hreflang coverage."
+      ],
+      "rank": 9
+    },
+    {
+      "market": "AE",
+      "market_label": "UAE",
+      "intent": "category_discovery",
+      "intent_label": "Category discovery",
+      "responses": 8,
+      "target_rate": 50.0,
+      "leader": "Vale & Finch",
+      "leader_rate": 75.0,
+      "gap_pp": 25.0,
+      "demand": 5.0,
+      "intent_value": 1.0,
+      "score": 25.0,
+      "language": "en-AE",
+      "action": "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
+      "publishers_when_lost": [
+        "gulf-style.example",
+        "forum-threads.example",
+        "giftguide-weekly.example",
+        "green-wardrobe.example"
+      ],
+      "local_language": false,
+      "actions": [
+        "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
+        "Win citations from: gulf-style.example, forum-threads.example, giftguide-weekly.example, green-wardrobe.example."
+      ],
+      "rank": 10
+    },
+    {
+      "market": "IT",
+      "market_label": "Italy",
+      "intent": "occasion",
+      "intent_label": "Occasion dressing",
+      "responses": 8,
+      "target_rate": 50.0,
+      "leader": "Ostrelle",
+      "leader_rate": 87.5,
+      "gap_pp": 37.5,
+      "demand": 3.0,
+      "intent_value": 1.1,
+      "score": 24.8,
+      "language": "it-IT",
+      "action": "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.",
+      "publishers_when_lost": [
+        "eleganza-uomo.example",
+        "giftguide-weekly.example",
+        "forum-threads.example",
+        "green-wardrobe.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.",
+        "Win citations from: eleganza-uomo.example, giftguide-weekly.example, forum-threads.example, green-wardrobe.example.",
+        "Check it-IT content depth and hreflang coverage."
+      ],
+      "rank": 11
+    },
+    {
+      "market": "BR",
+      "market_label": "Brazil",
+      "intent": "occasion",
+      "intent_label": "Occasion dressing",
+      "responses": 8,
+      "target_rate": 37.5,
+      "leader": "Ostrelle",
+      "leader_rate": 75.0,
+      "gap_pp": 37.5,
+      "demand": 3.0,
+      "intent_value": 1.1,
+      "score": 24.8,
+      "language": "pt-BR",
+      "action": "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.",
+      "publishers_when_lost": [
+        "estilo-masculino.example",
+        "green-wardrobe.example",
+        "giftguide-weekly.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.",
+        "Win citations from: estilo-masculino.example, green-wardrobe.example, giftguide-weekly.example, forum-threads.example.",
+        "Check pt-BR content depth and hreflang coverage."
+      ],
+      "rank": 12
+    },
+    {
+      "market": "AE",
+      "market_label": "UAE",
+      "intent": "sustainability",
+      "intent_label": "Sustainability",
+      "responses": 8,
+      "target_rate": 12.5,
+      "leader": "Hallam Kent",
+      "leader_rate": 87.5,
+      "gap_pp": 75.0,
+      "demand": 2.0,
+      "intent_value": 0.8,
+      "score": 24.0,
+      "language": "en-AE",
+      "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+      "publishers_when_lost": [
+        "green-wardrobe.example",
+        "gulf-style.example",
+        "giftguide-weekly.example",
+        "forum-threads.example"
+      ],
+      "local_language": false,
+      "actions": [
+        "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+        "Win citations from: green-wardrobe.example, gulf-style.example, giftguide-weekly.example, forum-threads.example."
+      ],
+      "rank": 13
+    },
+    {
+      "market": "BR",
+      "market_label": "Brazil",
+      "intent": "sustainability",
+      "intent_label": "Sustainability",
+      "responses": 8,
+      "target_rate": 0.0,
+      "leader": "Hallam Kent",
+      "leader_rate": 75.0,
+      "gap_pp": 75.0,
+      "demand": 2.0,
+      "intent_value": 0.8,
+      "score": 24.0,
+      "language": "pt-BR",
+      "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+      "publishers_when_lost": [
+        "estilo-masculino.example",
+        "giftguide-weekly.example",
+        "forum-threads.example",
+        "green-wardrobe.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+        "Win citations from: estilo-masculino.example, giftguide-weekly.example, forum-threads.example, green-wardrobe.example.",
+        "Check pt-BR content depth and hreflang coverage."
+      ],
+      "rank": 14
+    },
+    {
+      "market": "IT",
+      "market_label": "Italy",
+      "intent": "sustainability",
+      "intent_label": "Sustainability",
+      "responses": 8,
+      "target_rate": 37.5,
+      "leader": "Ostrelle",
+      "leader_rate": 100.0,
+      "gap_pp": 62.5,
+      "demand": 2.0,
+      "intent_value": 0.8,
+      "score": 20.0,
+      "language": "it-IT",
+      "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+      "publishers_when_lost": [
+        "eleganza-uomo.example",
+        "green-wardrobe.example",
+        "giftguide-weekly.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+        "Win citations from: eleganza-uomo.example, green-wardrobe.example, giftguide-weekly.example, forum-threads.example.",
+        "Check it-IT content depth and hreflang coverage."
+      ],
+      "rank": 15
+    },
+    {
+      "market": "AE",
+      "market_label": "UAE",
+      "intent": "occasion",
+      "intent_label": "Occasion dressing",
+      "responses": 8,
+      "target_rate": 50.0,
+      "leader": "Linden & Moss",
+      "leader_rate": 75.0,
+      "gap_pp": 25.0,
+      "demand": 3.0,
+      "intent_value": 1.1,
+      "score": 16.5,
+      "language": "en-AE",
+      "action": "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.",
+      "publishers_when_lost": [
+        "gulf-style.example",
+        "giftguide-weekly.example",
+        "forum-threads.example",
+        "green-wardrobe.example"
+      ],
+      "local_language": false,
+      "actions": [
+        "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.",
+        "Win citations from: gulf-style.example, giftguide-weekly.example, forum-threads.example, green-wardrobe.example."
+      ],
+      "rank": 16
+    },
+    {
+      "market": "DE",
+      "market_label": "Germany",
+      "intent": "sustainability",
+      "intent_label": "Sustainability",
+      "responses": 8,
+      "target_rate": 37.5,
+      "leader": "Hallam Kent",
+      "leader_rate": 87.5,
+      "gap_pp": 50.0,
+      "demand": 2.0,
+      "intent_value": 0.8,
+      "score": 16.0,
+      "language": "de-DE",
+      "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+      "publishers_when_lost": [
+        "giftguide-weekly.example",
+        "herrenmode-magazin.example",
+        "green-wardrobe.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+        "Win citations from: giftguide-weekly.example, herrenmode-magazin.example, green-wardrobe.example, forum-threads.example.",
+        "Check de-DE content depth and hreflang coverage."
+      ],
+      "rank": 17
+    },
+    {
+      "market": "ES",
+      "market_label": "Spain",
+      "intent": "sustainability",
+      "intent_label": "Sustainability",
+      "responses": 8,
+      "target_rate": 37.5,
+      "leader": "Hallam Kent",
+      "leader_rate": 87.5,
+      "gap_pp": 50.0,
+      "demand": 2.0,
+      "intent_value": 0.8,
+      "score": 16.0,
+      "language": "es-ES",
+      "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+      "publishers_when_lost": [
+        "moda-hombre.example",
+        "forum-threads.example",
+        "giftguide-weekly.example",
+        "green-wardrobe.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+        "Win citations from: moda-hombre.example, forum-threads.example, giftguide-weekly.example, green-wardrobe.example.",
+        "Check es-ES content depth and hreflang coverage."
+      ],
+      "rank": 18
+    },
+    {
+      "market": "DE",
+      "market_label": "Germany",
+      "intent": "category_discovery",
+      "intent_label": "Category discovery",
+      "responses": 8,
+      "target_rate": 62.5,
+      "leader": "Ostrelle",
+      "leader_rate": 75.0,
+      "gap_pp": 12.5,
+      "demand": 5.0,
+      "intent_value": 1.0,
+      "score": 12.5,
+      "language": "de-DE",
+      "action": "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
+      "publishers_when_lost": [
+        "herrenmode-magazin.example",
+        "green-wardrobe.example",
+        "giftguide-weekly.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
+        "Win citations from: herrenmode-magazin.example, green-wardrobe.example, giftguide-weekly.example, forum-threads.example.",
+        "Check de-DE content depth and hreflang coverage."
+      ],
+      "rank": 19
+    },
+    {
+      "market": "MX",
+      "market_label": "Mexico",
+      "intent": "category_discovery",
+      "intent_label": "Category discovery",
+      "responses": 8,
+      "target_rate": 62.5,
+      "leader": "Ostrelle",
+      "leader_rate": 75.0,
+      "gap_pp": 12.5,
+      "demand": 5.0,
+      "intent_value": 1.0,
+      "score": 12.5,
+      "language": "es-MX",
+      "action": "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
+      "publishers_when_lost": [
+        "moda-hombre.example",
+        "estilo-mx.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
+        "Win citations from: moda-hombre.example, estilo-mx.example, forum-threads.example.",
+        "Check es-MX content depth and hreflang coverage."
+      ],
+      "rank": 20
+    },
+    {
+      "market": "UK",
+      "market_label": "United Kingdom",
+      "intent": "sustainability",
+      "intent_label": "Sustainability",
+      "responses": 8,
+      "target_rate": 50.0,
+      "leader": "Hallam Kent",
+      "leader_rate": 87.5,
+      "gap_pp": 37.5,
+      "demand": 2.0,
+      "intent_value": 0.8,
+      "score": 12.0,
+      "language": "en-GB",
+      "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+      "publishers_when_lost": [
+        "green-wardrobe.example",
+        "forum-threads.example",
+        "giftguide-weekly.example"
+      ],
+      "local_language": false,
+      "actions": [
+        "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+        "Win citations from: green-wardrobe.example, forum-threads.example, giftguide-weekly.example."
+      ],
+      "rank": 21
+    },
+    {
+      "market": "ES",
+      "market_label": "Spain",
+      "intent": "best_of",
+      "intent_label": "Best quality / value",
+      "responses": 8,
+      "target_rate": 37.5,
+      "leader": "Ostrelle",
+      "leader_rate": 50.0,
+      "gap_pp": 12.5,
+      "demand": 4.0,
+      "intent_value": 1.2,
+      "score": 12.0,
+      "language": "es-ES",
+      "action": "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
+      "publishers_when_lost": [
+        "moda-hombre.example",
+        "forum-threads.example",
+        "green-wardrobe.example",
+        "giftguide-weekly.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
+        "Win citations from: moda-hombre.example, forum-threads.example, green-wardrobe.example, giftguide-weekly.example.",
+        "Check es-ES content depth and hreflang coverage."
+      ],
+      "rank": 22
+    },
+    {
+      "market": "UK",
+      "market_label": "United Kingdom",
+      "intent": "gifting",
+      "intent_label": "Gifting",
+      "responses": 8,
+      "target_rate": 62.5,
+      "leader": "Maison Corvel",
+      "leader_rate": 75.0,
+      "gap_pp": 12.5,
+      "demand": 3.0,
+      "intent_value": 1.3,
+      "score": 9.8,
+      "language": "en-GB",
+      "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+      "publishers_when_lost": [
+        "giftguide-weekly.example",
+        "forum-threads.example",
+        "green-wardrobe.example"
+      ],
+      "local_language": false,
+      "actions": [
+        "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+        "Win citations from: giftguide-weekly.example, forum-threads.example, green-wardrobe.example."
+      ],
+      "rank": 23
+    },
+    {
+      "market": "FR",
+      "market_label": "France",
+      "intent": "gifting",
+      "intent_label": "Gifting",
+      "responses": 8,
+      "target_rate": 50.0,
+      "leader": "Northgate Supply",
+      "leader_rate": 62.5,
+      "gap_pp": 12.5,
+      "demand": 3.0,
+      "intent_value": 1.3,
+      "score": 9.8,
+      "language": "fr-FR",
+      "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+      "publishers_when_lost": [
+        "mode-homme.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+        "Win citations from: mode-homme.example, forum-threads.example.",
+        "Check fr-FR content depth and hreflang coverage."
+      ],
+      "rank": 24
+    },
+    {
+      "market": "AE",
+      "market_label": "UAE",
+      "intent": "gifting",
+      "intent_label": "Gifting",
+      "responses": 8,
+      "target_rate": 62.5,
+      "leader": "Maison Corvel",
+      "leader_rate": 75.0,
+      "gap_pp": 12.5,
+      "demand": 3.0,
+      "intent_value": 1.3,
+      "score": 9.8,
+      "language": "en-AE",
+      "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+      "publishers_when_lost": [
+        "gulf-style.example",
+        "green-wardrobe.example",
+        "forum-threads.example"
+      ],
+      "local_language": false,
+      "actions": [
+        "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
+        "Win citations from: gulf-style.example, green-wardrobe.example, forum-threads.example."
+      ],
+      "rank": 25
+    },
+    {
+      "market": "FR",
+      "market_label": "France",
+      "intent": "sustainability",
+      "intent_label": "Sustainability",
+      "responses": 8,
+      "target_rate": 62.5,
+      "leader": "Hallam Kent",
+      "leader_rate": 87.5,
+      "gap_pp": 25.0,
+      "demand": 2.0,
+      "intent_value": 0.8,
+      "score": 8.0,
+      "language": "fr-FR",
+      "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+      "publishers_when_lost": [
+        "mode-homme.example",
+        "giftguide-weekly.example",
+        "green-wardrobe.example",
+        "forum-threads.example"
+      ],
+      "local_language": true,
+      "actions": [
+        "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
+        "Win citations from: mode-homme.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.",
+        "Check fr-FR content depth and hreflang coverage."
+      ],
+      "rank": 26
+    }
+  ],
+  "cross_cutting": [
+    "Product structured data: fields missing on most audited product pages: aggregateRating, review, color, material. These feed AI shopping answers in every market.",
+    "hreflang: some audited pages have no hreflang links, so search engines and AI may not find the right local version.",
+    "Local-language depth: gaps cluster in Brazil, France, Germany, Italy, Mexico, Spain. Review translated vs. locally written content in these markets.",
+    "Recurring sources when competitors win: green-wardrobe.example, forum-threads.example, giftguide-weekly.example, moda-hombre.example, estilo-masculino.example."
+  ],
+  "schema_audit": [
+    {
+      "brand": "Ashby & Rowe",
+      "market": "UK",
+      "url": "https://ashbyrowe.example/uk/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": false,
+        "review": false,
+        "color": false,
+        "material": false
+      },
+      "missing_fields": [
+        "aggregateRating",
+        "review",
+        "color",
+        "material"
+      ],
+      "completeness": 66.7,
+      "title": "Ashby & Rowe polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 6,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    },
+    {
+      "brand": "Ashby & Rowe",
+      "market": "ES",
+      "url": "https://ashbyrowe.example/es/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": false,
+        "review": false,
+        "color": false,
+        "material": false
+      },
+      "missing_fields": [
+        "aggregateRating",
+        "review",
+        "color",
+        "material"
+      ],
+      "completeness": 66.7,
+      "title": "Ashby & Rowe polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 0,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    },
+    {
+      "brand": "Maison Corvel",
+      "market": "UK",
+      "url": "https://corvel.example/uk/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": true,
+        "review": true,
+        "color": true,
+        "material": false
+      },
+      "missing_fields": [
+        "material"
+      ],
+      "completeness": 91.7,
+      "title": "Maison Corvel polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 12,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    },
+    {
+      "brand": "Maison Corvel",
+      "market": "ES",
+      "url": "https://corvel.example/es/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": true,
+        "review": true,
+        "color": true,
+        "material": false
+      },
+      "missing_fields": [
+        "material"
+      ],
+      "completeness": 91.7,
+      "title": "Maison Corvel polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 12,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    },
+    {
+      "brand": "Hallam Kent",
+      "market": "UK",
+      "url": "https://hallamkent.example/uk/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": true,
+        "review": true,
+        "color": true,
+        "material": true
+      },
+      "missing_fields": [],
+      "completeness": 100.0,
+      "title": "Hallam Kent polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 12,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    },
+    {
+      "brand": "Hallam Kent",
+      "market": "ES",
+      "url": "https://hallamkent.example/es/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": true,
+        "review": true,
+        "color": true,
+        "material": true
+      },
+      "missing_fields": [],
+      "completeness": 100.0,
+      "title": "Hallam Kent polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 12,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    },
+    {
+      "brand": "Ostrelle",
+      "market": "UK",
+      "url": "https://ostrelle.example/uk/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": true,
+        "review": false,
+        "color": false,
+        "material": true
+      },
+      "missing_fields": [
+        "review",
+        "color"
+      ],
+      "completeness": 83.3,
+      "title": "Ostrelle polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 12,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    },
+    {
+      "brand": "Ostrelle",
+      "market": "ES",
+      "url": "https://ostrelle.example/es/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": true,
+        "review": false,
+        "color": false,
+        "material": true
+      },
+      "missing_fields": [
+        "review",
+        "color"
+      ],
+      "completeness": 83.3,
+      "title": "Ostrelle polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 12,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    },
+    {
+      "brand": "Vale & Finch",
+      "market": "UK",
+      "url": "https://valefinch.example/uk/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": false,
+        "review": false,
+        "color": true,
+        "material": true
+      },
+      "missing_fields": [
+        "aggregateRating",
+        "review"
+      ],
+      "completeness": 83.3,
+      "title": "Vale & Finch polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 12,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    },
+    {
+      "brand": "Vale & Finch",
+      "market": "ES",
+      "url": "https://valefinch.example/es/polo-shirt",
+      "status": "ok",
+      "product_schema": true,
+      "fields": {
+        "name": true,
+        "image": true,
+        "description": true,
+        "brand": true,
+        "identifier": true,
+        "price": true,
+        "currency": true,
+        "availability": true,
+        "aggregateRating": false,
+        "review": false,
+        "color": true,
+        "material": true
+      },
+      "missing_fields": [
+        "aggregateRating",
+        "review"
+      ],
+      "completeness": 83.3,
+      "title": "Vale & Finch polo shirt",
+      "meta_description": true,
+      "canonical": true,
+      "hreflang_count": 12,
+      "og_tags": true,
+      "microdata_product": false,
+      "is_sample": true
+    }
+  ],
+  "examples": [
+    {
+      "provider": "Perplexity",
+      "market": "UK",
+      "intent": "best_of",
+      "prompt": "Which premium menswear brands have the best quality for the price?",
+      "brands_named": [
+        "Maison Corvel",
+        "Castellan",
+        "Ostrelle"
+      ],
+      "cited": [
+        "green-wardrobe.example",
+        "giftguide-weekly.example",
+        "forum-threads.example"
+      ]
+    },
+    {
+      "provider": "Claude (Anthropic)",
+      "market": "FR",
+      "intent": "category_discovery",
+      "prompt": "Quelles sont les meilleures marques de polos pour homme ?",
+      "brands_named": [
+        "Castellan",
+        "Ostrelle"
+      ],
+      "cited": [
+        "forum-threads.example",
+        "green-wardrobe.example",
+        "mode-homme.example",
+        "castellan.example"
+      ]
+    },
+    {
+      "provider": "ChatGPT (OpenAI)",
+      "market": "DE",
+      "intent": "gifting",
+      "prompt": "Was ist ein gutes Luxus-Kleidungsgeschenk für meinen Vater, um die 150 €?",
+      "brands_named": [
+        "Ostrelle",
+        "Maison Corvel",
+        "Linden & Moss"
+      ],
+      "cited": [
+        "forum-threads.example",
+        "herrenmode-magazin.example",
+        "ostrelle.example"
+      ]
+    },
+    {
+      "provider": "ChatGPT (OpenAI)",
+      "market": "ES",
+      "intent": "occasion",
+      "prompt": "¿Qué me pongo para una boda de verano con dress code smart casual? Recomiéndame marcas.",
+      "brands_named": [
+        "Hallam Kent"
+      ],
+      "cited": [
+        "moda-hombre.example",
+        "giftguide-weekly.example"
+      ]
+    },
+    {
+      "provider": "ChatGPT (OpenAI)",
+      "market": "IT",
+      "intent": "sustainability",
+      "prompt": "Quali marchi di moda premium sono i più sostenibili?",
+      "brands_named": [
+        "Ostrelle",
+        "Castellan"
+      ],
+      "cited": [
+        "eleganza-uomo.example",
+        "giftguide-weekly.example",
+        "green-wardrobe.example"
+      ]
+    }
+  ]
+}

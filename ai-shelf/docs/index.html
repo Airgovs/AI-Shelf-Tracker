@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Shelf: Ashby &amp; Rowe (demo data)</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --muted-bar: #c2c2c2;
+  --pos: #257de0; --neu: #c2c2c2; --neg: #ec4647;
+  --banner-bg: #fff4d6; --banner-ink: #5c4300;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --muted-bar: #474747;
+    --pos: #338ced; --neu: #474747; --neg: #eb6263;
+    --banner-bg: #3a2f10; --banner-ink: #f5dc9a;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --muted-bar: #474747;
+  --pos: #338ced; --neu: #474747; --neg: #eb6263;
+  --banner-bg: #3a2f10; --banner-ink: #f5dc9a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 17px; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); margin: 0; }
+.meta { color: var(--text-secondary); font-size: 12.5px; margin-top: 8px; }
+.banner { background: var(--banner-bg); color: var(--banner-ink); border-radius: 8px; padding: 10px 14px;
+  margin: 18px 0 0; font-size: 13.5px; }
+.banner strong { font-weight: 650; }
+button.theme { background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.grid { display: grid; gap: 16px; margin-top: 16px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 860px) { .g2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px 18px 14px; min-width: 0; }
+.card .sub { font-size: 13px; margin-bottom: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 18px; }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .label { color: var(--text-secondary); font-size: 12.5px; }
+.tile .value { font-size: 28px; font-weight: 650; margin-top: 2px; letter-spacing: -0.01em; }
+.tile .note { color: var(--text-secondary); font-size: 12px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+svg text { font-family: inherit; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--text-secondary); font-weight: 500; font-size: 12px; padding: 6px 8px;
+  border-bottom: 1px solid var(--axis); white-space: nowrap; }
+td { padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; font-variant-numeric: tabular-nums; }
+td.num, th.num { text-align: right; }
+.heat td.cell { text-align: center; font-weight: 500; min-width: 54px; border: 2px solid var(--surface-1); border-radius: 4px; cursor: default; }
+.heat th.col { text-align: center; }
+.heat tr.target td:first-child { font-weight: 650; }
+.heat td:first-child, .nw { white-space: nowrap; }
+.scroll { overflow-x: auto; }
+.inbar { height: 8px; border-radius: 0 4px 4px 0; background: var(--series-1); min-width: 2px; }
+.inbar.muted { background: var(--muted-bar); }
+.barcell { display: flex; align-items: center; gap: 8px; }
+.barcell .track { flex: 1; min-width: 60px; }
+ul.actions { margin: 0; padding-left: 18px; }
+ul.actions li { margin-bottom: 3px; }
+.chip { display: inline-block; font-size: 11.5px; padding: 1px 7px; margin: 1px 3px 1px 0; border-radius: 10px;
+  border: 1px solid var(--border); color: var(--text-secondary); }
+.stack { display: flex; height: 22px; gap: 2px; margin: 8px 0 6px; }
+.stack div { height: 100%; }
+.stack div:first-child { border-radius: 4px 0 0 4px; }
+.stack div:last-child { border-radius: 0 4px 4px 0; }
+.terms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.terms h3, .card h3 { font-size: 13px; margin: 8px 0 4px; color: var(--text-secondary); font-weight: 500; }
+details { margin-top: 8px; font-size: 13px; }
+summary { cursor: pointer; color: var(--text-secondary); }
+.example { border-top: 1px solid var(--grid); padding: 10px 0; }
+.example .q { font-weight: 550; }
+.small { font-size: 12.5px; color: var(--text-secondary); }
+footer { margin-top: 28px; color: var(--text-secondary); font-size: 12.5px; }
+#tip { position: fixed; z-index: 10; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px; padding: 8px 10px;
+  font-size: 12.5px; max-width: 280px; }
+#tip b { font-weight: 650; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title"></h1>
+      <p class="sub" id="subtitle"></p>
+      <div class="meta" id="meta"></div>
+    </div>
+    <button class="theme" id="themeBtn" type="button">Toggle dark mode</button>
+  </header>
+  <div id="banner"></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid g2">
+    <section class="card">
+      <h2>Who AI recommends</h2>
+      <p class="sub">Share of unbranded shopper questions where each brand is named</p>
+      <div id="brandBars"></div>
+      <details><summary>Data table</summary><div class="scroll" id="brandTable"></div></details>
+    </section>
+    <section class="card">
+      <h2>Visibility by market</h2>
+      <p class="sub">Mention rate (%) by brand and market. Stronger blue means named more often.</p>
+      <div class="scroll" id="heat"></div>
+    </section>
+  </div>
+
+  <div class="grid g2">
+    <section class="card">
+      <h2>By AI assistant</h2>
+      <p class="sub" id="provSub"></p>
+      <div class="legend" id="provLegend"></div>
+      <div id="provBars"></div>
+    </section>
+    <section class="card">
+      <h2>By shopper intent</h2>
+      <p class="sub" id="intentSub"></p>
+      <div class="legend" id="intentLegend"></div>
+      <div id="intentBars"></div>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Prioritised opportunities</h2>
+      <p class="sub">Market and intent combinations where competitors are named more often, ranked by gap × demand × commercial value</p>
+      <div class="scroll" id="opps"></div>
+    </section>
+  </div>
+
+  <div class="grid g2">
+    <section class="card">
+      <h2>Sources AI cites</h2>
+      <p class="sub">Most-cited domains in unbranded answers, and how often the target brand is named when each one is cited</p>
+      <div class="scroll" id="cites"></div>
+    </section>
+    <section class="card">
+      <h2>How AI describes the brand</h2>
+      <p class="sub" id="percSub"></p>
+      <div id="perception"></div>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Structured data audit</h2>
+      <p class="sub">schema.org Product fields found on audited product pages. AI shopping answers rely on this data.</p>
+      <div class="scroll" id="audit"></div>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Example answers where the brand was missing</h2>
+      <p class="sub">Unbranded questions where competitors were named but the target was not</p>
+      <div id="examples"></div>
+    </section>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+<div id="tip" hidden></div>
+</div>
+
+<script id="report-data" type="application/json">{"meta": {"generated_at": "2026-12-18T17:44:53.300771+00:00", "is_sample": true, "runs": ["sample"], "first_answer": "2026-12-18T17:44:53.040573+00:00", "last_answer": "2026-12-18T17:44:53.040573+00:00", "models": ["anthropic: sample-model-b", "gemini: sample-model-c", "openai: sample-model-a", "perplexity: sample-model-d"], "prompts": 56, "headline_on_unbranded_only": true}, "target": "Ashby & Rowe", "competitors": ["Maison Corvel", "Hallam Kent", "Ostrelle", "Vale & Finch", "Northgate Supply", "Linden & Moss", "Castellan"], "markets": {"UK": "United Kingdom", "FR": "France", "DE": "Germany", "ES": "Spain", "IT": "Italy", "AE": "UAE", "MX": "Mexico", "BR": "Brazil"}, "regions": {"UK": "EMEA", "FR": "EMEA", "DE": "EMEA", "ES": "EMEA", "IT": "EMEA", "AE": "EMEA", "MX": "LATAM", "BR": "LATAM"}, "intents": {"category_discovery": "Category discovery", "best_of": "Best quality / value", "gifting": "Gifting", "occasion": "Occasion dressing", "sustainability": "Sustainability", "alternatives": "Brands like Ashby & Rowe (branded)", "perception": "Is Ashby & Rowe worth it? (branded)"}, "providers": {"anthropic": "Claude (Anthropic)", "gemini": "Gemini (Google)", "openai": "ChatGPT (OpenAI)", "perplexity": "Perplexity"}, "summary": [{"brand": "Ashby & Rowe", "responses": 320, "mentioned_in": 161, "mention_rate": 50.3, "share_of_voice": 15.6, "first_mention_rate": 27.2, "top3_rate": 44.4, "avg_position": 1.86, "tone": {"positive": 161, "neutral": 0, "negative": 0}}, {"brand": "Maison Corvel", "responses": 320, "mentioned_in": 149, "mention_rate": 46.6, "share_of_voice": 14.4, "first_mention_rate": 13.4, "top3_rate": 37.8, "avg_position": 2.41, "tone": {"positive": 149, "neutral": 0, "negative": 0}}, {"brand": "Hallam Kent", "responses": 320, "mentioned_in": 164, "mention_rate": 51.2, "share_of_voice": 15.8, "first_mention_rate": 15.6, "top3_rate": 42.2, "avg_position": 2.35, "tone": {"positive": 164, "neutral": 0, "negative": 0}}, {"brand": "Ostrelle", "responses": 320, "mentioned_in": 150, "mention_rate": 46.9, "share_of_voice": 14.5, "first_mention_rate": 11.2, "top3_rate": 37.2, "avg_position": 2.46, "tone": {"positive": 150, "neutral": 0, "negative": 0}}, {"brand": "Vale & Finch", "responses": 320, "mentioned_in": 105, "mention_rate": 32.8, "share_of_voice": 10.1, "first_mention_rate": 7.5, "top3_rate": 24.7, "avg_position": 2.57, "tone": {"positive": 105, "neutral": 0, "negative": 0}}, {"brand": "Northgate Supply", "responses": 320, "mentioned_in": 118, "mention_rate": 36.9, "share_of_voice": 11.4, "first_mention_rate": 9.1, "top3_rate": 29.4, "avg_position": 2.5, "tone": {"positive": 118, "neutral": 0, "negative": 0}}, {"brand": "Linden & Moss", "responses": 320, "mentioned_in": 73, "mention_rate": 22.8, "share_of_voice": 7.1, "first_mention_rate": 5.6, "top3_rate": 16.9, "avg_position": 2.6, "tone": {"positive": 73, "neutral": 0, "negative": 0}}, {"brand": "Castellan", "responses": 320, "mentioned_in": 115, "mention_rate": 35.9, "share_of_voice": 11.1, "first_mention_rate": 9.7, "top3_rate": 29.4, "avg_position": 2.44, "tone": {"positive": 53, "neutral": 62, "negative": 0}}], "by_market": {"UK": {"n": 40, "rates": {"Ashby & Rowe": 75.0, "Maison Corvel": 52.5, "Hallam Kent": 55.0, "Ostrelle": 52.5, "Vale & Finch": 37.5, "Northgate Supply": 40.0, "Linden & Moss": 32.5, "Castellan": 27.5}}, "FR": {"n": 40, "rates": {"Ashby & Rowe": 75.0, "Maison Corvel": 42.5, "Hallam Kent": 50.0, "Ostrelle": 42.5, "Vale & Finch": 30.0, "Northgate Supply": 40.0, "Linden & Moss": 20.0, "Castellan": 37.5}}, "DE": {"n": 40, "rates": {"Ashby & Rowe": 62.5, "Maison Corvel": 45.0, "Hallam Kent": 57.5, "Ostrelle": 42.5, "Vale & Finch": 30.0, "Northgate Supply": 25.0, "Linden & Moss": 15.0, "Castellan": 32.5}}, "ES": {"n": 40, "rates": {"Ashby & Rowe": 45.0, "Maison Corvel": 47.5, "Hallam Kent": 47.5, "Ostrelle": 37.5, "Vale & Finch": 50.0, "Northgate Supply": 37.5, "Linden & Moss": 15.0, "Castellan": 27.5}}, "IT": {"n": 40, "rates": {"Ashby & Rowe": 52.5, "Maison Corvel": 30.0, "Hallam Kent": 52.5, "Ostrelle": 57.5, "Vale & Finch": 17.5, "Northgate Supply": 50.0, "Linden & Moss": 27.5, "Castellan": 45.0}}, "AE": {"n": 40, "rates": {"Ashby & Rowe": 50.0, "Maison Corvel": 45.0, "Hallam Kent": 47.5, "Ostrelle": 42.5, "Vale & Finch": 30.0, "Northgate Supply": 27.5, "Linden & Moss": 25.0, "Castellan": 45.0}}, "MX": {"n": 40, "rates": {"Ashby & Rowe": 25.0, "Maison Corvel": 47.5, "Hallam Kent": 45.0, "Ostrelle": 50.0, "Vale & Finch": 22.5, "Northgate Supply": 45.0, "Linden & Moss": 35.0, "Castellan": 37.5}}, "BR": {"n": 40, "rates": {"Ashby & Rowe": 17.5, "Maison Corvel": 62.5, "Hallam Kent": 55.0, "Ostrelle": 50.0, "Vale & Finch": 45.0, "Northgate Supply": 30.0, "Linden & Moss": 12.5, "Castellan": 35.0}}}, "by_provider": {"openai": {"n": 80, "rates": {"Ashby & Rowe": 51.2, "Maison Corvel": 53.8, "Hallam Kent": 52.5, "Ostrelle": 51.2, "Vale & Finch": 37.5, "Northgate Supply": 38.8, "Linden & Moss": 21.2, "Castellan": 36.2}}, "anthropic": {"n": 80, "rates": {"Ashby & Rowe": 52.5, "Maison Corvel": 46.2, "Hallam Kent": 48.8, "Ostrelle": 41.2, "Vale & Finch": 30.0, "Northgate Supply": 37.5, "Linden & Moss": 21.2, "Castellan": 38.8}}, "gemini": {"n": 80, "rates": {"Ashby & Rowe": 62.5, "Maison Corvel": 43.8, "Hallam Kent": 53.8, "Ostrelle": 45.0, "Vale & Finch": 32.5, "Northgate Supply": 28.8, "Linden & Moss": 22.5, "Castellan": 30.0}}, "perplexity": {"n": 80, "rates": {"Ashby & Rowe": 35.0, "Maison Corvel": 42.5, "Hallam Kent": 50.0, "Ostrelle": 50.0, "Vale & Finch": 31.2, "Northgate Supply": 42.5, "Linden & Moss": 26.2, "Castellan": 38.8}}}, "by_intent": {"category_discovery": {"n": 64, "rates": {"Ashby & Rowe": 64.1, "Maison Corvel": 51.6, "Hallam Kent": 43.8, "Ostrelle": 43.8, "Vale & Finch": 37.5, "Northgate Supply": 35.9, "Linden & Moss": 23.4, "Castellan": 37.5}}, "best_of": {"n": 64, "rates": {"Ashby & Rowe": 62.5, "Maison Corvel": 40.6, "Hallam Kent": 43.8, "Ostrelle": 45.3, "Vale & Finch": 37.5, "Northgate Supply": 31.2, "Linden & Moss": 23.4, "Castellan": 35.9}}, "gifting": {"n": 64, "rates": {"Ashby & Rowe": 35.9, "Maison Corvel": 57.8, "Hallam Kent": 42.2, "Ostrelle": 46.9, "Vale & Finch": 32.8, "Northgate Supply": 37.5, "Linden & Moss": 23.4, "Castellan": 39.1}}, "occasion": {"n": 64, "rates": {"Ashby & Rowe": 59.4, "Maison Corvel": 43.8, "Hallam Kent": 40.6, "Ostrelle": 45.3, "Vale & Finch": 23.4, "Northgate Supply": 40.6, "Linden & Moss": 25.0, "Castellan": 29.7}}, "sustainability": {"n": 64, "rates": {"Ashby & Rowe": 29.7, "Maison Corvel": 39.1, "Hallam Kent": 85.9, "Ostrelle": 53.1, "Vale & Finch": 32.8, "Northgate Supply": 39.1, "Linden & Moss": 18.8, "Castellan": 37.5}}}, "citations": [{"domain": "giftguide-weekly.example", "cited_in": 150, "cited_rate": 46.9, "target_present_rate": 50.0, "own_site_of": null}, {"domain": "forum-threads.example", "cited_in": 146, "cited_rate": 45.6, "target_present_rate": 48.6, "own_site_of": null}, {"domain": "green-wardrobe.example", "cited_in": 146, "cited_rate": 45.6, "target_present_rate": 44.5, "own_site_of": null}, {"domain": "menswear-journal.example", "cited_in": 80, "cited_rate": 25.0, "target_present_rate": 100.0, "own_site_of": null}, {"domain": "the-style-edit.example", "cited_in": 77, "cited_rate": 24.1, "target_present_rate": 100.0, "own_site_of": null}, {"domain": "heritage-dress.example", "cited_in": 75, "cited_rate": 23.4, "target_present_rate": 100.0, "own_site_of": null}, {"domain": "moda-hombre.example", "cited_in": 52, "cited_rate": 16.2, "target_present_rate": 21.2, "own_site_of": null}, {"domain": "ashbyrowe.example", "cited_in": 36, "cited_rate": 11.2, "target_present_rate": 100.0, "own_site_of": "Ashby & Rowe"}, {"domain": "estilo-masculino.example", "cited_in": 31, "cited_rate": 9.7, "target_present_rate": 9.7, "own_site_of": null}, {"domain": "eleganza-uomo.example", "cited_in": 29, "cited_rate": 9.1, "target_present_rate": 34.5, "own_site_of": null}, {"domain": "gulf-style.example", "cited_in": 29, "cited_rate": 9.1, "target_present_rate": 37.9, "own_site_of": null}, {"domain": "mode-homme.example", "cited_in": 23, "cited_rate": 7.2, "target_present_rate": 56.5, "own_site_of": null}, {"domain": "estilo-mx.example", "cited_in": 23, "cited_rate": 7.2, "target_present_rate": 8.7, "own_site_of": null}, {"domain": "herrenmode-magazin.example", "cited_in": 22, "cited_rate": 6.9, "target_present_rate": 36.4, "own_site_of": null}, {"domain": "hallamkent.example", "cited_in": 16, "cited_rate": 5.0, "target_present_rate": 50.0, "own_site_of": "Hallam Kent"}], "perception": {"responses": 128, "tone": {"positive": 101, "neutral": 27, "negative": 0}, "top_positive_terms": [["iconic", 48], ["timeless", 44], ["heritage", 44], ["well-made", 36], ["classic", 36], ["excellent", 23], ["versatile", 21], ["high quality", 21], ["good value", 16]], "top_negative_terms": [["overpriced", 48]], "named_as_alternatives": [{"brand": "Maison Corvel", "rate": 76.6}, {"brand": "Hallam Kent", "rate": 60.9}, {"brand": "Ostrelle", "rate": 56.2}, {"brand": "Northgate Supply", "rate": 51.6}, {"brand": "Vale & Finch", "rate": 50.0}, {"brand": "Linden & Moss", "rate": 46.9}, {"brand": "Castellan", "rate": 45.3}], "alternatives_responses": 64}, "counts": {"records": 448, "errors": 0, "headline_responses": 320, "branded_responses": 128}, "opportunities": [{"market": "BR", "market_label": "Brazil", "intent": "category_discovery", "intent_label": "Category discovery", "responses": 8, "target_rate": 25.0, "leader": "Maison Corvel", "leader_rate": 87.5, "gap_pp": 62.5, "demand": 5.0, "intent_value": 1.0, "score": 62.5, "language": "pt-BR", "action": "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.", "publishers_when_lost": ["estilo-masculino.example", "giftguide-weekly.example", "green-wardrobe.example", "forum-threads.example"], "local_language": true, "actions": ["Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.", "Win citations from: estilo-masculino.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.", "Check pt-BR content depth and hreflang coverage."], "rank": 1}, {"market": "BR", "market_label": "Brazil", "intent": "gifting", "intent_label": "Gifting", "responses": 8, "target_rate": 12.5, "leader": "Hallam Kent", "leader_rate": 87.5, "gap_pp": 75.0, "demand": 3.0, "intent_value": 1.3, "score": 58.5, "language": "pt-BR", "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "publishers_when_lost": ["estilo-masculino.example", "forum-threads.example", "green-wardrobe.example", "giftguide-weekly.example"], "local_language": true, "actions": ["Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "Win citations from: estilo-masculino.example, forum-threads.example, green-wardrobe.example, giftguide-weekly.example.", "Check pt-BR content depth and hreflang coverage."], "rank": 2}, {"market": "ES", "market_label": "Spain", "intent": "gifting", "intent_label": "Gifting", "responses": 8, "target_rate": 0.0, "leader": "Maison Corvel", "leader_rate": 62.5, "gap_pp": 62.5, "demand": 3.0, "intent_value": 1.3, "score": 48.8, "language": "es-ES", "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "publishers_when_lost": ["moda-hombre.example", "green-wardrobe.example", "giftguide-weekly.example", "forum-threads.example"], "local_language": true, "actions": ["Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "Win citations from: moda-hombre.example, green-wardrobe.example, giftguide-weekly.example, forum-threads.example.", "Check es-ES content depth and hreflang coverage."], "rank": 3}, {"market": "IT", "market_label": "Italy", "intent": "gifting", "intent_label": "Gifting", "responses": 8, "target_rate": 25.0, "leader": "Castellan", "leader_rate": 75.0, "gap_pp": 50.0, "demand": 3.0, "intent_value": 1.3, "score": 39.0, "language": "it-IT", "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "publishers_when_lost": ["eleganza-uomo.example", "giftguide-weekly.example", "green-wardrobe.example", "forum-threads.example"], "local_language": true, "actions": ["Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "Win citations from: eleganza-uomo.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.", "Check it-IT content depth and hreflang coverage."], "rank": 4}, {"market": "MX", "market_label": "Mexico", "intent": "gifting", "intent_label": "Gifting", "responses": 8, "target_rate": 12.5, "leader": "Maison Corvel", "leader_rate": 62.5, "gap_pp": 50.0, "demand": 3.0, "intent_value": 1.3, "score": 39.0, "language": "es-MX", "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "publishers_when_lost": ["estilo-mx.example", "moda-hombre.example", "green-wardrobe.example", "giftguide-weekly.example"], "local_language": true, "actions": ["Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "Win citations from: estilo-mx.example, moda-hombre.example, green-wardrobe.example, giftguide-weekly.example.", "Check es-MX content depth and hreflang coverage."], "rank": 5}, {"market": "MX", "market_label": "Mexico", "intent": "best_of", "intent_label": "Best quality / value", "responses": 8, "target_rate": 25.0, "leader": "Ostrelle", "leader_rate": 62.5, "gap_pp": 37.5, "demand": 4.0, "intent_value": 1.2, "score": 36.0, "language": "es-MX", "action": "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.", "publishers_when_lost": ["estilo-mx.example", "moda-hombre.example", "forum-threads.example", "green-wardrobe.example"], "local_language": true, "actions": ["Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.", "Win citations from: estilo-mx.example, moda-hombre.example, forum-threads.example, green-wardrobe.example.", "Check es-MX content depth and hreflang coverage."], "rank": 6}, {"market": "BR", "market_label": "Brazil", "intent": "best_of", "intent_label": "Best quality / value", "responses": 8, "target_rate": 12.5, "leader": "Maison Corvel", "leader_rate": 50.0, "gap_pp": 37.5, "demand": 4.0, "intent_value": 1.2, "score": 36.0, "language": "pt-BR", "action": "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.", "publishers_when_lost": ["estilo-masculino.example", "giftguide-weekly.example", "green-wardrobe.example", "forum-threads.example"], "local_language": true, "actions": ["Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.", "Win citations from: estilo-masculino.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.", "Check pt-BR content depth and hreflang coverage."], "rank": 7}, {"market": "MX", "market_label": "Mexico", "intent": "occasion", "intent_label": "Occasion dressing", "responses": 8, "target_rate": 25.0, "leader": "Maison Corvel", "leader_rate": 75.0, "gap_pp": 50.0, "demand": 3.0, "intent_value": 1.1, "score": 33.0, "language": "es-MX", "action": "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.", "publishers_when_lost": ["giftguide-weekly.example", "moda-hombre.example", "green-wardrobe.example", "estilo-mx.example"], "local_language": true, "actions": ["Publish occasion and style guides (weddings, events) with shoppable looks in the local language.", "Win citations from: giftguide-weekly.example, moda-hombre.example, green-wardrobe.example, estilo-mx.example.", "Check es-MX content depth and hreflang coverage."], "rank": 8}, {"market": "MX", "market_label": "Mexico", "intent": "sustainability", "intent_label": "Sustainability", "responses": 8, "target_rate": 0.0, "leader": "Hallam Kent", "leader_rate": 87.5, "gap_pp": 87.5, "demand": 2.0, "intent_value": 0.8, "score": 28.0, "language": "es-MX", "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "publishers_when_lost": ["moda-hombre.example", "estilo-mx.example", "green-wardrobe.example", "forum-threads.example"], "local_language": true, "actions": ["Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "Win citations from: moda-hombre.example, estilo-mx.example, green-wardrobe.example, forum-threads.example.", "Check es-MX content depth and hreflang coverage."], "rank": 9}, {"market": "AE", "market_label": "UAE", "intent": "category_discovery", "intent_label": "Category discovery", "responses": 8, "target_rate": 50.0, "leader": "Vale & Finch", "leader_rate": 75.0, "gap_pp": 25.0, "demand": 5.0, "intent_value": 1.0, "score": 25.0, "language": "en-AE", "action": "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.", "publishers_when_lost": ["gulf-style.example", "forum-threads.example", "giftguide-weekly.example", "green-wardrobe.example"], "local_language": false, "actions": ["Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.", "Win citations from: gulf-style.example, forum-threads.example, giftguide-weekly.example, green-wardrobe.example."], "rank": 10}, {"market": "IT", "market_label": "Italy", "intent": "occasion", "intent_label": "Occasion dressing", "responses": 8, "target_rate": 50.0, "leader": "Ostrelle", "leader_rate": 87.5, "gap_pp": 37.5, "demand": 3.0, "intent_value": 1.1, "score": 24.8, "language": "it-IT", "action": "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.", "publishers_when_lost": ["eleganza-uomo.example", "giftguide-weekly.example", "forum-threads.example", "green-wardrobe.example"], "local_language": true, "actions": ["Publish occasion and style guides (weddings, events) with shoppable looks in the local language.", "Win citations from: eleganza-uomo.example, giftguide-weekly.example, forum-threads.example, green-wardrobe.example.", "Check it-IT content depth and hreflang coverage."], "rank": 11}, {"market": "BR", "market_label": "Brazil", "intent": "occasion", "intent_label": "Occasion dressing", "responses": 8, "target_rate": 37.5, "leader": "Ostrelle", "leader_rate": 75.0, "gap_pp": 37.5, "demand": 3.0, "intent_value": 1.1, "score": 24.8, "language": "pt-BR", "action": "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.", "publishers_when_lost": ["estilo-masculino.example", "green-wardrobe.example", "giftguide-weekly.example", "forum-threads.example"], "local_language": true, "actions": ["Publish occasion and style guides (weddings, events) with shoppable looks in the local language.", "Win citations from: estilo-masculino.example, green-wardrobe.example, giftguide-weekly.example, forum-threads.example.", "Check pt-BR content depth and hreflang coverage."], "rank": 12}, {"market": "AE", "market_label": "UAE", "intent": "sustainability", "intent_label": "Sustainability", "responses": 8, "target_rate": 12.5, "leader": "Hallam Kent", "leader_rate": 87.5, "gap_pp": 75.0, "demand": 2.0, "intent_value": 0.8, "score": 24.0, "language": "en-AE", "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "publishers_when_lost": ["green-wardrobe.example", "gulf-style.example", "giftguide-weekly.example", "forum-threads.example"], "local_language": false, "actions": ["Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "Win citations from: green-wardrobe.example, gulf-style.example, giftguide-weekly.example, forum-threads.example."], "rank": 13}, {"market": "BR", "market_label": "Brazil", "intent": "sustainability", "intent_label": "Sustainability", "responses": 8, "target_rate": 0.0, "leader": "Hallam Kent", "leader_rate": 75.0, "gap_pp": 75.0, "demand": 2.0, "intent_value": 0.8, "score": 24.0, "language": "pt-BR", "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "publishers_when_lost": ["estilo-masculino.example", "giftguide-weekly.example", "forum-threads.example", "green-wardrobe.example"], "local_language": true, "actions": ["Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "Win citations from: estilo-masculino.example, giftguide-weekly.example, forum-threads.example, green-wardrobe.example.", "Check pt-BR content depth and hreflang coverage."], "rank": 14}, {"market": "IT", "market_label": "Italy", "intent": "sustainability", "intent_label": "Sustainability", "responses": 8, "target_rate": 37.5, "leader": "Ostrelle", "leader_rate": 100.0, "gap_pp": 62.5, "demand": 2.0, "intent_value": 0.8, "score": 20.0, "language": "it-IT", "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "publishers_when_lost": ["eleganza-uomo.example", "green-wardrobe.example", "giftguide-weekly.example", "forum-threads.example"], "local_language": true, "actions": ["Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "Win citations from: eleganza-uomo.example, green-wardrobe.example, giftguide-weekly.example, forum-threads.example.", "Check it-IT content depth and hreflang coverage."], "rank": 15}, {"market": "AE", "market_label": "UAE", "intent": "occasion", "intent_label": "Occasion dressing", "responses": 8, "target_rate": 50.0, "leader": "Linden & Moss", "leader_rate": 75.0, "gap_pp": 25.0, "demand": 3.0, "intent_value": 1.1, "score": 16.5, "language": "en-AE", "action": "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.", "publishers_when_lost": ["gulf-style.example", "giftguide-weekly.example", "forum-threads.example", "green-wardrobe.example"], "local_language": false, "actions": ["Publish occasion and style guides (weddings, events) with shoppable looks in the local language.", "Win citations from: gulf-style.example, giftguide-weekly.example, forum-threads.example, green-wardrobe.example."], "rank": 16}, {"market": "DE", "market_label": "Germany", "intent": "sustainability", "intent_label": "Sustainability", "responses": 8, "target_rate": 37.5, "leader": "Hallam Kent", "leader_rate": 87.5, "gap_pp": 50.0, "demand": 2.0, "intent_value": 0.8, "score": 16.0, "language": "de-DE", "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "publishers_when_lost": ["giftguide-weekly.example", "herrenmode-magazin.example", "green-wardrobe.example", "forum-threads.example"], "local_language": true, "actions": ["Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "Win citations from: giftguide-weekly.example, herrenmode-magazin.example, green-wardrobe.example, forum-threads.example.", "Check de-DE content depth and hreflang coverage."], "rank": 17}, {"market": "ES", "market_label": "Spain", "intent": "sustainability", "intent_label": "Sustainability", "responses": 8, "target_rate": 37.5, "leader": "Hallam Kent", "leader_rate": 87.5, "gap_pp": 50.0, "demand": 2.0, "intent_value": 0.8, "score": 16.0, "language": "es-ES", "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "publishers_when_lost": ["moda-hombre.example", "forum-threads.example", "giftguide-weekly.example", "green-wardrobe.example"], "local_language": true, "actions": ["Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "Win citations from: moda-hombre.example, forum-threads.example, giftguide-weekly.example, green-wardrobe.example.", "Check es-ES content depth and hreflang coverage."], "rank": 18}, {"market": "DE", "market_label": "Germany", "intent": "category_discovery", "intent_label": "Category discovery", "responses": 8, "target_rate": 62.5, "leader": "Ostrelle", "leader_rate": 75.0, "gap_pp": 12.5, "demand": 5.0, "intent_value": 1.0, "score": 12.5, "language": "de-DE", "action": "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.", "publishers_when_lost": ["herrenmode-magazin.example", "green-wardrobe.example", "giftguide-weekly.example", "forum-threads.example"], "local_language": true, "actions": ["Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.", "Win citations from: herrenmode-magazin.example, green-wardrobe.example, giftguide-weekly.example, forum-threads.example.", "Check de-DE content depth and hreflang coverage."], "rank": 19}, {"market": "MX", "market_label": "Mexico", "intent": "category_discovery", "intent_label": "Category discovery", "responses": 8, "target_rate": 62.5, "leader": "Ostrelle", "leader_rate": 75.0, "gap_pp": 12.5, "demand": 5.0, "intent_value": 1.0, "score": 12.5, "language": "es-MX", "action": "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.", "publishers_when_lost": ["moda-hombre.example", "estilo-mx.example", "forum-threads.example"], "local_language": true, "actions": ["Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.", "Win citations from: moda-hombre.example, estilo-mx.example, forum-threads.example.", "Check es-MX content depth and hreflang coverage."], "rank": 20}, {"market": "UK", "market_label": "United Kingdom", "intent": "sustainability", "intent_label": "Sustainability", "responses": 8, "target_rate": 50.0, "leader": "Hallam Kent", "leader_rate": 87.5, "gap_pp": 37.5, "demand": 2.0, "intent_value": 0.8, "score": 12.0, "language": "en-GB", "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "publishers_when_lost": ["green-wardrobe.example", "forum-threads.example", "giftguide-weekly.example"], "local_language": false, "actions": ["Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "Win citations from: green-wardrobe.example, forum-threads.example, giftguide-weekly.example."], "rank": 21}, {"market": "ES", "market_label": "Spain", "intent": "best_of", "intent_label": "Best quality / value", "responses": 8, "target_rate": 37.5, "leader": "Ostrelle", "leader_rate": 50.0, "gap_pp": 12.5, "demand": 4.0, "intent_value": 1.2, "score": 12.0, "language": "es-ES", "action": "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.", "publishers_when_lost": ["moda-hombre.example", "forum-threads.example", "green-wardrobe.example", "giftguide-weekly.example"], "local_language": true, "actions": ["Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.", "Win citations from: moda-hombre.example, forum-threads.example, green-wardrobe.example, giftguide-weekly.example.", "Check es-ES content depth and hreflang coverage."], "rank": 22}, {"market": "UK", "market_label": "United Kingdom", "intent": "gifting", "intent_label": "Gifting", "responses": 8, "target_rate": 62.5, "leader": "Maison Corvel", "leader_rate": 75.0, "gap_pp": 12.5, "demand": 3.0, "intent_value": 1.3, "score": 9.8, "language": "en-GB", "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "publishers_when_lost": ["giftguide-weekly.example", "forum-threads.example", "green-wardrobe.example"], "local_language": false, "actions": ["Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "Win citations from: giftguide-weekly.example, forum-threads.example, green-wardrobe.example."], "rank": 23}, {"market": "FR", "market_label": "France", "intent": "gifting", "intent_label": "Gifting", "responses": 8, "target_rate": 50.0, "leader": "Northgate Supply", "leader_rate": 62.5, "gap_pp": 12.5, "demand": 3.0, "intent_value": 1.3, "score": 9.8, "language": "fr-FR", "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "publishers_when_lost": ["mode-homme.example", "forum-threads.example"], "local_language": true, "actions": ["Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "Win citations from: mode-homme.example, forum-threads.example.", "Check fr-FR content depth and hreflang coverage."], "rank": 24}, {"market": "AE", "market_label": "UAE", "intent": "gifting", "intent_label": "Gifting", "responses": 8, "target_rate": 62.5, "leader": "Maison Corvel", "leader_rate": 75.0, "gap_pp": 12.5, "demand": 3.0, "intent_value": 1.3, "score": 9.8, "language": "en-AE", "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "publishers_when_lost": ["gulf-style.example", "green-wardrobe.example", "forum-threads.example"], "local_language": false, "actions": ["Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.", "Win citations from: gulf-style.example, green-wardrobe.example, forum-threads.example."], "rank": 25}, {"market": "FR", "market_label": "France", "intent": "sustainability", "intent_label": "Sustainability", "responses": 8, "target_rate": 62.5, "leader": "Hallam Kent", "leader_rate": 87.5, "gap_pp": 25.0, "demand": 2.0, "intent_value": 0.8, "score": 8.0, "language": "fr-FR", "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "publishers_when_lost": ["mode-homme.example", "giftguide-weekly.example", "green-wardrobe.example", "forum-threads.example"], "local_language": true, "actions": ["Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.", "Win citations from: mode-homme.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.", "Check fr-FR content depth and hreflang coverage."], "rank": 26}], "cross_cutting": ["Product structured data: fields missing on most audited product pages: aggregateRating, review, color, material. These feed AI shopping answers in every market.", "hreflang: some audited pages have no hreflang links, so search engines and AI may not find the right local version.", "Local-language depth: gaps cluster in Brazil, France, Germany, Italy, Mexico, Spain. Review translated vs. locally written content in these markets.", "Recurring sources when competitors win: green-wardrobe.example, forum-threads.example, giftguide-weekly.example, moda-hombre.example, estilo-masculino.example."], "schema_audit": [{"brand": "Ashby & Rowe", "market": "UK", "url": "https://ashbyrowe.example/uk/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": false, "review": false, "color": false, "material": false}, "missing_fields": ["aggregateRating", "review", "color", "material"], "completeness": 66.7, "title": "Ashby & Rowe polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 6, "og_tags": true, "microdata_product": false, "is_sample": true}, {"brand": "Ashby & Rowe", "market": "ES", "url": "https://ashbyrowe.example/es/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": false, "review": false, "color": false, "material": false}, "missing_fields": ["aggregateRating", "review", "color", "material"], "completeness": 66.7, "title": "Ashby & Rowe polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 0, "og_tags": true, "microdata_product": false, "is_sample": true}, {"brand": "Maison Corvel", "market": "UK", "url": "https://corvel.example/uk/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": true, "review": true, "color": true, "material": false}, "missing_fields": ["material"], "completeness": 91.7, "title": "Maison Corvel polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 12, "og_tags": true, "microdata_product": false, "is_sample": true}, {"brand": "Maison Corvel", "market": "ES", "url": "https://corvel.example/es/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": true, "review": true, "color": true, "material": false}, "missing_fields": ["material"], "completeness": 91.7, "title": "Maison Corvel polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 12, "og_tags": true, "microdata_product": false, "is_sample": true}, {"brand": "Hallam Kent", "market": "UK", "url": "https://hallamkent.example/uk/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": true, "review": true, "color": true, "material": true}, "missing_fields": [], "completeness": 100.0, "title": "Hallam Kent polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 12, "og_tags": true, "microdata_product": false, "is_sample": true}, {"brand": "Hallam Kent", "market": "ES", "url": "https://hallamkent.example/es/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": true, "review": true, "color": true, "material": true}, "missing_fields": [], "completeness": 100.0, "title": "Hallam Kent polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 12, "og_tags": true, "microdata_product": false, "is_sample": true}, {"brand": "Ostrelle", "market": "UK", "url": "https://ostrelle.example/uk/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": true, "review": false, "color": false, "material": true}, "missing_fields": ["review", "color"], "completeness": 83.3, "title": "Ostrelle polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 12, "og_tags": true, "microdata_product": false, "is_sample": true}, {"brand": "Ostrelle", "market": "ES", "url": "https://ostrelle.example/es/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": true, "review": false, "color": false, "material": true}, "missing_fields": ["review", "color"], "completeness": 83.3, "title": "Ostrelle polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 12, "og_tags": true, "microdata_product": false, "is_sample": true}, {"brand": "Vale & Finch", "market": "UK", "url": "https://valefinch.example/uk/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": false, "review": false, "color": true, "material": true}, "missing_fields": ["aggregateRating", "review"], "completeness": 83.3, "title": "Vale & Finch polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 12, "og_tags": true, "microdata_product": false, "is_sample": true}, {"brand": "Vale & Finch", "market": "ES", "url": "https://valefinch.example/es/polo-shirt", "status": "ok", "product_schema": true, "fields": {"name": true, "image": true, "description": true, "brand": true, "identifier": true, "price": true, "currency": true, "availability": true, "aggregateRating": false, "review": false, "color": true, "material": true}, "missing_fields": ["aggregateRating", "review"], "completeness": 83.3, "title": "Vale & Finch polo shirt", "meta_description": true, "canonical": true, "hreflang_count": 12, "og_tags": true, "microdata_product": false, "is_sample": true}], "examples": [{"provider": "Perplexity", "market": "UK", "intent": "best_of", "prompt": "Which premium menswear brands have the best quality for the price?", "brands_named": ["Maison Corvel", "Castellan", "Ostrelle"], "cited": ["green-wardrobe.example", "giftguide-weekly.example", "forum-threads.example"]}, {"provider": "Claude (Anthropic)", "market": "FR", "intent": "category_discovery", "prompt": "Quelles sont les meilleures marques de polos pour homme ?", "brands_named": ["Castellan", "Ostrelle"], "cited": ["forum-threads.example", "green-wardrobe.example", "mode-homme.example", "castellan.example"]}, {"provider": "ChatGPT (OpenAI)", "market": "DE", "intent": "gifting", "prompt": "Was ist ein gutes Luxus-Kleidungsgeschenk für meinen Vater, um die 150 €?", "brands_named": ["Ostrelle", "Maison Corvel", "Linden & Moss"], "cited": ["forum-threads.example", "herrenmode-magazin.example", "ostrelle.example"]}, {"provider": "ChatGPT (OpenAI)", "market": "ES", "intent": "occasion", "prompt": "¿Qué me pongo para una boda de verano con dress code smart casual? Recomiéndame marcas.", "brands_named": ["Hallam Kent"], "cited": ["moda-hombre.example", "giftguide-weekly.example"]}, {"provider": "ChatGPT (OpenAI)", "market": "IT", "intent": "sustainability", "prompt": "Quali marchi di moda premium sono i più sostenibili?", "brands_named": ["Ostrelle", "Castellan"], "cited": ["eleganza-uomo.example", "giftguide-weekly.example", "green-wardrobe.example"]}]}</script>
+<script>
+(function () {
+const R = JSON.parse(document.getElementById('report-data').textContent);
+const T = R.target;
+const NS = 'http://www.w3.org/2000/svg';
+const root = document.querySelector('.viz-root');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1 = v => v == null ? '–' : (Math.round(v * 10) / 10).toLocaleString('en-GB');
+const pct = v => v == null ? '–' : f1(v) + '%';
+const cssv = n => getComputedStyle(root).getPropertyValue(n).trim();
+const isDark = () => {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+};
+
+// ---------- tooltip ----------
+const tip = document.getElementById('tip');
+function showTip(e, h) { tip.innerHTML = h; tip.hidden = false; moveTip(e); }
+function moveTip(e) {
+  const pad = 14; const r = tip.getBoundingClientRect();
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - pad;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function hideTip() { tip.hidden = true; }
+function bindTip(node, h) {
+  node.addEventListener('mouseenter', e => showTip(e, h));
+  node.addEventListener('mousemove', moveTip);
+  node.addEventListener('mouseleave', hideTip);
+}
+
+function svgEl(tag, attrs, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function barPath(x0, y, w, h) {
+  const r = Math.max(0, Math.min(4, w / 2, h / 2));
+  const x1 = x0 + w;
+  return `M${x0},${y} H${x1 - r} Q${x1},${y} ${x1},${y + r} V${y + h - r} Q${x1},${y + h} ${x1 - r},${y + h} H${x0} Z`;
+}
+
+// ---------- horizontal bars (one or two series) ----------
+function hbars(container, cats, series, opts = {}) {
+  container.innerHTML = '';
+  const W = Math.max(320, container.clientWidth);
+  const labelW = Math.min(opts.labelW || 150, W * 0.38);
+  const valueW = 46, barH = 14, gap = 2;
+  const groupH = series.length * barH + (series.length - 1) * gap;
+  const rowH = groupH + (series.length > 1 ? 16 : 12);
+  const top = 4, axisH = 22;
+  const H = top + cats.length * rowH + axisH;
+  const plotW = W - labelW - valueW;
+  const max = opts.max || 100;
+  const x = v => labelW + (v / max) * plotW;
+  const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img',
+    'aria-label': opts.aria || 'Bar chart' }, container);
+  const ticks = [0, 25, 50, 75, 100].filter(t => t <= max);
+  ticks.forEach(t => {
+    svgEl('line', { x1: x(t), x2: x(t), y1: top, y2: H - axisH, stroke: t === 0 ? cssv('--axis') : cssv('--grid'), 'stroke-width': 1 }, svg);
+    const tx = svgEl('text', { x: x(t), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: cssv('--text-secondary') }, svg);
+    tx.textContent = t + '%';
+  });
+  cats.forEach((c, i) => {
+    const y0 = top + i * rowH + (rowH - groupH) / 2;
+    const lab = svgEl('text', { x: labelW - 10, y: y0 + groupH / 2 + 4, 'text-anchor': 'end', 'font-size': 12.5,
+      fill: cssv('--text-primary'), 'font-weight': c.bold ? 650 : 400 }, svg);
+    lab.textContent = c.label.length > 24 ? c.label.slice(0, 23) + '…' : c.label;
+    series.forEach((s, j) => {
+      const v = c.values[j] || 0;
+      const y = y0 + j * (barH + gap);
+      const color = (c.colors && c.colors[j]) || s.color;
+      svgEl('path', { d: barPath(x(0), y, Math.max(1, x(v) - x(0)), barH), fill: color }, svg);
+      const vt = svgEl('text', { x: x(v) + 6, y: y + barH - 3, 'font-size': 11.5, fill: cssv('--text-secondary') }, svg);
+      vt.textContent = pct(v);
+    });
+    const hit = svgEl('rect', { x: 0, y: top + i * rowH, width: W, height: rowH, fill: 'transparent' }, svg);
+    if (c.tip) bindTip(hit, c.tip);
+  });
+}
+
+function legend(el, series) {
+  el.innerHTML = series.map(s => `<span><i class="sw" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('');
+}
+
+// ---------- header ----------
+function header() {
+  document.getElementById('title').textContent = `AI Shelf: ${T}`;
+  document.getElementById('subtitle').textContent = `How ${T} shows up when shoppers ask AI assistants for advice`;
+  const m = R.meta, c = R.counts;
+  const date = m.last_answer ? new Date(m.last_answer).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  document.getElementById('meta').textContent =
+    `${c.headline_responses + c.branded_responses} answers · ${m.prompts} prompts · ${Object.keys(R.markets).length} markets · ` +
+    `${Object.keys(R.providers).length} AI assistants · competitors: ${R.competitors.length}` + (date ? ` · collected ${date}` : '') +
+    (c.errors ? ` · ${c.errors} failed calls excluded` : '');
+  if (m.is_sample) {
+    document.getElementById('banner').innerHTML = `<div class="banner"><strong>Demo data.</strong> Fictional brands and synthetic answers, generated to show how the tool works. These numbers are not a measurement of any real brand. Run <code>python -m ai_shelf run</code> with your API keys for real results.</div>`;
+  }
+}
+
+// ---------- KPI tiles ----------
+function tiles() {
+  const s = R.summary;
+  const t = s.find(r => r.brand === T);
+  const ranked = [...s].sort((a, b) => b.mention_rate - a.mention_rate);
+  const rank = ranked.findIndex(r => r.brand === T) + 1;
+  const leader = ranked[0];
+  const items = [
+    ['Mention rate', pct(t.mention_rate), 'of unbranded answers name the brand'],
+    ['Rank vs competitors', `#${rank} of ${s.length}`, rank === 1 ? 'most-named brand' : `leader: ${leader.brand} (${pct(leader.mention_rate)})`],
+    ['Share of voice', pct(t.share_of_voice), 'of all brand mentions'],
+    ['Named in top 3', pct(t.top3_rate), 'of unbranded answers'],
+    ['Average position', t.avg_position == null ? '–' : f1(t.avg_position), 'when named (1 = first)'],
+  ];
+  document.getElementById('tiles').innerHTML = items.map(([l, v, n]) =>
+    `<div class="tile"><div class="label">${esc(l)}</div><div class="value">${esc(v)}</div><div class="note">${esc(n)}</div></div>`).join('');
+}
+
+// ---------- brand bars ----------
+function brandBars() {
+  const rows = [...R.summary].sort((a, b) => b.mention_rate - a.mention_rate);
+  const cats = rows.map(r => ({
+    label: r.brand, bold: r.brand === T, values: [r.mention_rate],
+    colors: [r.brand === T ? cssv('--series-1') : cssv('--muted-bar')],
+    tip: `<b>${esc(r.brand)}</b><br>Mention rate: ${pct(r.mention_rate)}<br>Share of voice: ${pct(r.share_of_voice)}<br>Top 3: ${pct(r.top3_rate)}<br>Avg position: ${r.avg_position == null ? '–' : f1(r.avg_position)}`,
+  }));
+  hbars(document.getElementById('brandBars'), cats, [{ name: 'Mention rate', color: cssv('--series-1') }], { aria: 'Mention rate by brand' });
+  document.getElementById('brandTable').innerHTML = `<table><thead><tr><th>Brand</th><th class="num">Mention rate</th><th class="num">Share of voice</th><th class="num">Named first</th><th class="num">Top 3</th><th class="num">Avg position</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(r.brand)}</td><td class="num">${pct(r.mention_rate)}</td><td class="num">${pct(r.share_of_voice)}</td><td class="num">${pct(r.first_mention_rate)}</td><td class="num">${pct(r.top3_rate)}</td><td class="num">${r.avg_position == null ? '–' : f1(r.avg_position)}</td></tr>`).join('') + `</tbody></table>`;
+}
+
+// ---------- heatmap ----------
+const RAMP = ['#cce3fd','#b6d5f8','#9dc8f7','#84b9f3','#6aabf1','#519ced','#338ced','#257de0','#2370cd','#1b64be','#1757ac','#0f4a96','#0e3d7e'];
+function heatColor(v) {
+  const ramp = isDark() ? [...RAMP].reverse() : RAMP;
+  const i = Math.min(ramp.length - 1, Math.floor((v / 100) * ramp.length));
+  const ink = isDark() ? (i >= 6 ? '#0b0b0b' : '#efefef') : (i >= 6 ? '#ffffff' : '#191919');
+  return [ramp[i], ink];
+}
+function heat() {
+  const markets = Object.keys(R.markets).filter(m => R.by_market[m]);
+  const brands = [...R.summary].sort((a, b) => b.mention_rate - a.mention_rate).map(r => r.brand);
+  let h = `<table class="heat"><thead><tr><th>Brand</th>` + markets.map(m => `<th class="col" title="${esc(R.markets[m])}">${esc(m)}</th>`).join('') + `</tr></thead><tbody>`;
+  brands.forEach(b => {
+    h += `<tr class="${b === T ? 'target' : ''}"><td>${esc(b)}</td>`;
+    markets.forEach(m => {
+      const v = R.by_market[m].rates[b] || 0; const [bg, ink] = heatColor(v);
+      h += `<td class="cell" data-b="${esc(b)}" data-m="${esc(m)}" style="background:${bg};color:${ink}">${Math.round(v)}</td>`;
+    });
+    h += `</tr>`;
+  });
+  h += `</tbody></table><div class="small" style="margin-top:6px">n = answers per market: ` + markets.map(m => `${esc(m)} ${R.by_market[m].n}`).join(' · ') + `</div>`;
+  const el = document.getElementById('heat'); el.innerHTML = h;
+  el.querySelectorAll('td.cell').forEach(td => {
+    const b = td.dataset.b, m = td.dataset.m;
+    bindTip(td, `<b>${esc(b)}</b> in ${esc(R.markets[m])}<br>Named in ${pct(R.by_market[m].rates[b])} of ${R.by_market[m].n} answers`);
+  });
+}
+
+// ---------- target vs best competitor ----------
+function vsBest(group, labels, elId, legendId, subId, what) {
+  const keys = Object.keys(group);
+  const s1 = { name: T, color: cssv('--series-1') };
+  const s2 = { name: 'Most-named competitor', color: cssv('--series-2') };
+  const cats = keys.map(k => {
+    const rates = group[k].rates;
+    const comp = Object.entries(rates).filter(([b]) => b !== T).sort((a, b) => b[1] - a[1])[0] || ['–', 0];
+    return {
+      label: labels[k] || k, values: [rates[T] || 0, comp[1]],
+      tip: `<b>${esc(labels[k] || k)}</b><br>${esc(T)}: ${pct(rates[T])}<br>${esc(comp[0])}: ${pct(comp[1])}<br><span class="small">${group[k].n} answers</span>`,
+    };
+  });
+  legend(document.getElementById(legendId), [s1, s2]);
+  document.getElementById(subId).textContent = `Mention rate for ${T} against the most-named competitor in each ${what}`;
+  hbars(document.getElementById(elId), cats, [s1, s2], { labelW: 170, aria: `Mention rate by ${what}` });
+}
+
+// ---------- opportunities ----------
+function opps() {
+  const o = R.opportunities;
+  const el = document.getElementById('opps');
+  if (!o.length) { el.innerHTML = `<p class="small">No gaps above the threshold. ${esc(T)} is named at least as often as competitors everywhere.</p>`; return; }
+  const max = Math.max(...o.map(x => x.score));
+  let h = '';
+  if ((R.cross_cutting || []).length) {
+    h += `<h3>Applies across markets</h3><ul class="actions" style="margin-bottom:12px">` + R.cross_cutting.map(c => `<li>${esc(c)}</li>`).join('') + `</ul>`;
+  }
+  h += `<table><thead><tr><th class="num">#</th><th>Market</th><th>Intent</th><th class="num">${esc(T)}</th><th>Leader</th><th class="num">Gap</th><th>Priority</th><th>What to do</th></tr></thead><tbody>` +
+    o.slice(0, 10).map(x => `<tr><td class="num">${x.rank}</td><td class="nw">${esc(x.market_label)}</td><td>${esc(x.intent_label)}</td>` +
+      `<td class="num">${pct(x.target_rate)}</td><td>${esc(x.leader)} <span class="small nw">${pct(x.leader_rate)}</span></td>` +
+      `<td class="num nw">${f1(x.gap_pp)} pts</td>` +
+      `<td><div class="barcell" style="min-width:110px"><div class="track"><div class="inbar" style="width:${(100 * x.score / max).toFixed(1)}%"></div></div><span>${f1(x.score)}</span></div></td>` +
+      `<td>${esc(x.action)}` + (x.publishers_when_lost.length ? `<div style="margin-top:4px"><span class="small">Sources cited when competitors win:</span> ${x.publishers_when_lost.map(d => `<span class="chip">${esc(d)}</span>`).join('')}</div>` : '') + `</td></tr>`).join('') +
+    `</tbody></table>` + (o.length > 10 ? `<p class="small">Showing top 10 of ${o.length}. Full list in report.json.</p>` : '');
+  el.innerHTML = h;
+}
+
+// ---------- citations ----------
+function cites() {
+  const c = R.citations;
+  const el = document.getElementById('cites');
+  if (!c.length) { el.innerHTML = '<p class="small">No citations recorded. Turn on web_search in config/providers.yaml.</p>'; return; }
+  const max = Math.max(...c.map(x => x.cited_rate));
+  el.innerHTML = `<table><thead><tr><th>Domain</th><th>Cited in</th><th class="num">${esc(T)} named</th></tr></thead><tbody>` +
+    c.slice(0, 12).map(x => `<tr><td>${esc(x.domain)}${x.own_site_of ? ` <span class="chip">${esc(x.own_site_of)} site</span>` : ''}</td>` +
+      `<td><div class="barcell"><div class="track"><div class="inbar muted" style="width:${(100 * x.cited_rate / max).toFixed(1)}%"></div></div><span>${pct(x.cited_rate)}</span></div></td>` +
+      `<td class="num">${pct(x.target_present_rate)}</td></tr>`).join('') + `</tbody></table>` +
+    `<p class="small">A low "${esc(T)} named" figure means AI cites this source when recommending other brands, which makes it a PR or partnership target.</p>`;
+}
+
+// ---------- perception ----------
+function perception() {
+  const p = R.perception;
+  const el = document.getElementById('perception');
+  document.getElementById('percSub').textContent = `Tone of the sentences that mention ${T}, across ${p.responses} branded answers ("Is ${T} worth it?", "brands like ${T}")`;
+  if (!p.responses) { el.innerHTML = '<p class="small">No branded prompts in this run.</p>'; return; }
+  const tot = p.tone.positive + p.tone.neutral + p.tone.negative || 1;
+  const parts = [['Positive', p.tone.positive, '--pos'], ['Neutral', p.tone.neutral, '--neu'], ['Negative', p.tone.negative, '--neg']];
+  let h = `<div class="stack" role="img" aria-label="Tone breakdown">` + parts.filter(x => x[1]).map(([n, v, c]) =>
+    `<div style="width:${(100 * v / tot).toFixed(1)}%;background:var(${c})" title="${n}: ${v}"></div>`).join('') + `</div>`;
+  h += `<div class="legend">` + parts.map(([n, v, c]) => `<span><i class="sw" style="background:var(${c})"></i>${n} ${pct(100 * v / tot)}</span>`).join('') + `</div>`;
+  const list = arr => arr.length ? arr.map(([t, n]) => `<span class="chip">${esc(t)} · ${n}</span>`).join('') : '<span class="small">none</span>';
+  h += `<div class="terms"><div><h3>Positive words used</h3>${list(p.top_positive_terms)}</div><div><h3>Negative words used</h3>${list(p.top_negative_terms)}</div></div>`;
+  h += `<p class="small">Tone is counted per answer: an answer counts as negative only when its negative words outnumber its positive ones, so a word like "overpriced" can appear while negative tone stays low.</p>`;
+  if (p.named_as_alternatives.length) {
+    h += `<h3>Named as alternatives to ${esc(T)}</h3>` + p.named_as_alternatives.slice(0, 6).map(a => `<span class="chip">${esc(a.brand)} · ${pct(a.rate)}</span>`).join('');
+  }
+  el.innerHTML = h;
+}
+
+// ---------- audit ----------
+function audit() {
+  const a = R.schema_audit;
+  const el = document.getElementById('audit');
+  if (!a.length) { el.innerHTML = '<p class="small">No pages audited yet. Add product URLs to config/audit_urls.yaml and run <code>python -m ai_shelf audit</code>.</p>'; return; }
+  el.innerHTML = `<table><thead><tr><th>Brand</th><th>Market</th><th>Status</th><th>Product data completeness</th><th class="num">hreflang links</th><th>Missing fields</th></tr></thead><tbody>` +
+    a.map(r => `<tr><td${r.brand === T ? ' style="font-weight:650"' : ''}>${esc(r.brand)}</td><td>${esc(r.market || '')}</td><td>${esc(r.status)}</td>` +
+      (r.status === 'ok' ? `<td><div class="barcell"><div class="track"><div class="inbar${r.brand === T ? '' : ' muted'}" style="width:${r.completeness}%"></div></div><span>${pct(r.completeness)}</span></div></td>` +
+        `<td class="num">${r.hreflang_count}</td><td>${(r.missing_fields || []).map(f => `<span class="chip">${esc(f)}</span>`).join('') || '<span class="small">none</span>'}</td>`
+        : `<td colspan="3" class="small">not checked</td>`) + `</tr>`).join('') + `</tbody></table>`;
+}
+
+// ---------- examples ----------
+function examples() {
+  const ex = R.examples;
+  const el = document.getElementById('examples');
+  if (!ex.length) { el.innerHTML = '<p class="small">None found.</p>'; return; }
+  el.innerHTML = ex.map(e => `<div class="example"><div class="q">“${esc(e.prompt)}”</div>` +
+    `<div class="small">${esc(e.provider)} · ${esc(R.markets[e.market] || e.market)} · ${esc(R.intents[e.intent] || e.intent)}</div>` +
+    `<div style="margin-top:4px">Named: ${e.brands_named.map(b => `<span class="chip">${esc(b)}</span>`).join('')}</div>` +
+    (e.cited.length ? `<div class="small" style="margin-top:2px">Cited: ${e.cited.map(esc).join(', ')}</div>` : '') + `</div>`).join('');
+}
+
+function footer() {
+  const m = R.meta;
+  document.getElementById('footer').innerHTML =
+    `<p><b>Method.</b> Each prompt was sent ${m.headline_on_unbranded_only ? 'to every AI assistant; headline figures use only unbranded prompts (questions that do not name ' + esc(T) + '), because naming the brand guarantees a mention' : 'to every AI assistant'}. ` +
+    `A brand counts as mentioned if any of its configured names appears in the answer. Position is the order of first mention. Tone tagging uses a small, visible word list, not a sentiment model. ` +
+    `AI answers vary between runs, so treat differences of a few points as noise.</p>` +
+    `<p>Models: ${m.models.map(esc).join(' · ')}<br>Generated ${new Date(m.generated_at).toLocaleString('en-GB')} by AI Shelf.</p>`;
+}
+
+function renderCharts() {
+  brandBars(); heat();
+  vsBest(R.by_provider, R.providers, 'provBars', 'provLegend', 'provSub', 'AI assistant');
+  vsBest(R.by_intent, R.intents, 'intentBars', 'intentLegend', 'intentSub', 'intent');
+}
+header(); tiles(); renderCharts(); opps(); cites(); perception(); audit(); examples(); footer();
+
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderCharts, 120); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderCharts);
+document.getElementById('themeBtn').addEventListener('click', () => {
+  document.documentElement.dataset.theme = isDark() ? 'light' : 'dark';
+  renderCharts();
+});
+})();
+</script>
+</body>
+</html>

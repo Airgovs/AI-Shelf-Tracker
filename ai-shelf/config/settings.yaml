@@ -1,0 +1,44 @@
+# Run settings
+
+# How many times each prompt is sent to each AI. AI answers vary from run to run,
+# so 2-3 repeats gives a much more reliable picture than 1.
+repeats: 2
+
+# Seconds to wait between API calls (be polite to rate limits).
+delay_seconds: 1.0
+
+# Headline metrics are calculated on UNBRANDED prompts only (prompts that do not
+# name the target brand). Branded prompts naturally mention the brand, so they
+# would inflate visibility. Branded prompts are reported separately as "perception".
+headline_on_unbranded_only: true
+
+# Default demand score (1-5) per intent, used when a prompt has no `demand` value.
+# Replace with real search-volume data from a keyword tool when you have it.
+intent_demand:
+  category_discovery: 5
+  best_of: 4
+  gifting: 3
+  occasion: 3
+  sustainability: 2
+  alternatives: 3
+  perception: 3
+
+# Relative commercial value per intent (how close the shopper is to buying).
+intent_value:
+  category_discovery: 1.0
+  best_of: 1.2
+  gifting: 1.3
+  occasion: 1.1
+  sustainability: 0.8
+  alternatives: 1.2
+  perception: 1.0
+
+# Opportunity scoring: only clusters where the target trails the best competitor
+# by at least this many percentage points are flagged.
+min_gap_pp: 10
+
+# Structured-data audit
+audit:
+  user_agent: "AI-Shelf-Audit/1.0 (+https://github.com/YOUR-USERNAME/ai-shelf)"
+  delay_seconds: 3.0
+  timeout_seconds: 20

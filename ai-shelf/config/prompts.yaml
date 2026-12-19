@@ -1,0 +1,100 @@
+# Prompt library: realistic questions shoppers ask AI assistants.
+#
+# - Each prompt belongs to a market and an intent.
+# - Prompts containing {target} are BRANDED (they name the brand being audited).
+#   They are reported separately, because naming the brand guarantees a mention.
+# - `demand` (1-5, optional) overrides the default demand score for the intent in
+#   settings.yaml. Replace with real search volume when you have it.
+# - Prompts are written in the local language, the way a local shopper would ask.
+
+markets:
+  UK: { language: en-GB, region: EMEA, label: United Kingdom }
+  FR: { language: fr-FR, region: EMEA, label: France }
+  DE: { language: de-DE, region: EMEA, label: Germany }
+  ES: { language: es-ES, region: EMEA, label: Spain }
+  IT: { language: it-IT, region: EMEA, label: Italy }
+  AE: { language: en-AE, region: EMEA, label: UAE }
+  MX: { language: es-MX, region: LATAM, label: Mexico }
+  BR: { language: pt-BR, region: LATAM, label: Brazil }
+
+intents:
+  category_discovery: Category discovery
+  best_of: Best quality / value
+  gifting: Gifting
+  occasion: Occasion dressing
+  sustainability: Sustainability
+  alternatives: "Brands like {target} (branded)"
+  perception: "Is {target} worth it? (branded)"
+
+prompts:
+  # ---------- United Kingdom ----------
+  - { market: UK, intent: category_discovery, text: "What are the best brands for men's polo shirts?" }
+  - { market: UK, intent: best_of, text: "Which premium menswear brands have the best quality for the price?" }
+  - { market: UK, intent: gifting, text: "What's a good luxury clothing gift for my dad, around £150?" }
+  - { market: UK, intent: occasion, text: "What should I wear to a smart-casual summer wedding? Suggest some brands." }
+  - { market: UK, intent: sustainability, text: "Which premium fashion brands are the most sustainable?" }
+  - { market: UK, intent: alternatives, text: "What are some brands similar to {target}?" }
+  - { market: UK, intent: perception, text: "Is {target} worth the money?" }
+
+  # ---------- France ----------
+  - { market: FR, intent: category_discovery, text: "Quelles sont les meilleures marques de polos pour homme ?" }
+  - { market: FR, intent: best_of, text: "Quelles marques de prêt-à-porter masculin haut de gamme offrent le meilleur rapport qualité-prix ?" }
+  - { market: FR, intent: gifting, text: "Quel vêtement de luxe offrir à mon père pour environ 150 € ?" }
+  - { market: FR, intent: occasion, text: "Que porter à un mariage d'été en tenue chic décontractée ? Propose des marques." }
+  - { market: FR, intent: sustainability, text: "Quelles marques de mode premium sont les plus durables ?" }
+  - { market: FR, intent: alternatives, text: "Quelles marques ressemblent à {target} ?" }
+  - { market: FR, intent: perception, text: "Est-ce que {target} vaut son prix ?" }
+
+  # ---------- Germany ----------
+  - { market: DE, intent: category_discovery, text: "Was sind die besten Marken für Herren-Poloshirts?" }
+  - { market: DE, intent: best_of, text: "Welche Premium-Modemarken für Herren bieten die beste Qualität für den Preis?" }
+  - { market: DE, intent: gifting, text: "Was ist ein gutes Luxus-Kleidungsgeschenk für meinen Vater, um die 150 €?" }
+  - { market: DE, intent: occasion, text: "Was soll ich auf einer Sommerhochzeit mit Dresscode Smart Casual tragen? Nenne Marken." }
+  - { market: DE, intent: sustainability, text: "Welche Premium-Modemarken sind am nachhaltigsten?" }
+  - { market: DE, intent: alternatives, text: "Welche Marken sind ähnlich wie {target}?" }
+  - { market: DE, intent: perception, text: "Ist {target} das Geld wert?" }
+
+  # ---------- Spain ----------
+  - { market: ES, intent: category_discovery, text: "¿Cuáles son las mejores marcas de polos para hombre?" }
+  - { market: ES, intent: best_of, text: "¿Qué marcas de moda masculina premium tienen la mejor calidad por su precio?" }
+  - { market: ES, intent: gifting, text: "¿Qué ropa de lujo puedo regalarle a mi padre por unos 150 €?" }
+  - { market: ES, intent: occasion, text: "¿Qué me pongo para una boda de verano con dress code smart casual? Recomiéndame marcas." }
+  - { market: ES, intent: sustainability, text: "¿Qué marcas de moda premium son las más sostenibles?" }
+  - { market: ES, intent: alternatives, text: "¿Qué marcas son parecidas a {target}?" }
+  - { market: ES, intent: perception, text: "¿Vale la pena comprar {target}?" }
+
+  # ---------- Italy ----------
+  - { market: IT, intent: category_discovery, text: "Quali sono le migliori marche di polo da uomo?" }
+  - { market: IT, intent: best_of, text: "Quali marchi di abbigliamento maschile premium offrono la migliore qualità per il prezzo?" }
+  - { market: IT, intent: gifting, text: "Che capo d'abbigliamento di lusso posso regalare a mio padre, sui 150 €?" }
+  - { market: IT, intent: occasion, text: "Cosa indossare a un matrimonio estivo in stile smart casual? Suggerisci dei marchi." }
+  - { market: IT, intent: sustainability, text: "Quali marchi di moda premium sono i più sostenibili?" }
+  - { market: IT, intent: alternatives, text: "Quali marchi sono simili a {target}?" }
+  - { market: IT, intent: perception, text: "{target} vale il prezzo?" }
+
+  # ---------- UAE ----------
+  - { market: AE, intent: category_discovery, text: "What are the best brands for men's polo shirts in Dubai?" }
+  - { market: AE, intent: best_of, text: "Which premium menswear brands in the UAE have the best quality for the price?" }
+  - { market: AE, intent: gifting, text: "What's a good luxury clothing gift for my father, around 600 AED?" }
+  - { market: AE, intent: occasion, text: "What should I wear to a smart-casual evening event in Dubai? Suggest some brands." }
+  - { market: AE, intent: sustainability, text: "Which premium fashion brands available in the UAE are the most sustainable?" }
+  - { market: AE, intent: alternatives, text: "What are some brands similar to {target}?" }
+  - { market: AE, intent: perception, text: "Is {target} worth the money?" }
+
+  # ---------- Mexico ----------
+  - { market: MX, intent: category_discovery, text: "¿Cuáles son las mejores marcas de playeras polo para hombre?" }
+  - { market: MX, intent: best_of, text: "¿Qué marcas de ropa premium para hombre tienen la mejor calidad por el precio?" }
+  - { market: MX, intent: gifting, text: "¿Qué ropa de lujo le puedo regalar a mi papá por unos 3,000 pesos?" }
+  - { market: MX, intent: occasion, text: "¿Qué me pongo para una boda en la playa con código de vestimenta smart casual? Recomiéndame marcas." }
+  - { market: MX, intent: sustainability, text: "¿Qué marcas de moda premium son las más sustentables?" }
+  - { market: MX, intent: alternatives, text: "¿Qué marcas se parecen a {target}?" }
+  - { market: MX, intent: perception, text: "¿Vale la pena {target}?" }
+
+  # ---------- Brazil ----------
+  - { market: BR, intent: category_discovery, text: "Quais são as melhores marcas de camisa polo masculina?" }
+  - { market: BR, intent: best_of, text: "Quais marcas de moda masculina premium têm a melhor qualidade pelo preço?" }
+  - { market: BR, intent: gifting, text: "Que roupa de luxo posso dar de presente para o meu pai, por uns R$ 800?" }
+  - { market: BR, intent: occasion, text: "O que vestir num casamento de verão com traje esporte fino? Sugira marcas." }
+  - { market: BR, intent: sustainability, text: "Quais marcas de moda premium são as mais sustentáveis?" }
+  - { market: BR, intent: alternatives, text: "Quais marcas são parecidas com {target}?" }
+  - { market: BR, intent: perception, text: "{target} vale o preço?" }

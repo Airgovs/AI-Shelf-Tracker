@@ -1,0 +1,53 @@
+# Brands to track.
+# - The `target` brand is the one you are auditing (the "client").
+# - `competitors` are benchmarked against it.
+# - `aliases` are the strings counted as a mention. Matching is case-insensitive and
+#   on word boundaries unless `case_sensitive: true` is set on that alias.
+#   Avoid ambiguous aliases (e.g. "Polo" alone would also match "polo shirt").
+# - `domains` are the brand's own sites. They are used to spot when an AI cites the
+#   brand's own pages, and as the default list for the structured-data audit.
+
+target:
+  name: Ralph Lauren
+  aliases:
+    - Ralph Lauren
+    - Polo Ralph Lauren
+    - Lauren Ralph Lauren
+  domains:
+    - ralphlauren.com
+    - ralphlauren.co.uk
+    - ralphlauren.fr
+    - ralphlauren.de
+    - ralphlauren.es
+    - ralphlauren.it
+
+competitors:
+  - name: Tommy Hilfiger
+    aliases: [Tommy Hilfiger]
+    domains: [tommy.com, uk.tommy.com]
+  - name: Lacoste
+    aliases: [Lacoste]
+    domains: [lacoste.com]
+  - name: Burberry
+    aliases: [Burberry]
+    domains: [burberry.com]
+  - name: Hugo Boss
+    aliases:
+      - Hugo Boss
+      - { text: BOSS, case_sensitive: true }
+    domains: [hugoboss.com]
+  - name: Barbour
+    aliases: [Barbour]
+    domains: [barbour.com]
+  - name: GANT
+    # case-sensitive, because "gant" is also the French word for glove
+    aliases:
+      - { text: GANT, case_sensitive: true }
+      - { text: Gant, case_sensitive: true }
+    domains: [gant.com, gant.co.uk]
+  - name: Hackett
+    aliases: [Hackett London, Hackett]
+    domains: [hackett.com]
+  - name: Fred Perry
+    aliases: [Fred Perry]
+    domains: [fredperry.com]
