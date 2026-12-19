@@ -13,7 +13,7 @@ AI Shelf asks those questions at scale, across markets and languages, and turns 
 - **Whether product pages give AI the structured data it needs** (schema.org Product audit)
 - **What to do first**: gaps ranked by size × demand × commercial value
 
-👉 **[See the demo dashboard](https://YOUR-USERNAME.github.io/ai-shelf/)** (fictional brands, synthetic data)
+👉 **[See the demo dashboard](https://airgovs.github.io/AI-Shelf-Tracker/)** (fictional brands, synthetic data)
 
 ![Demo dashboard](docs/demo-dashboard.png)
 
@@ -24,8 +24,8 @@ AI Shelf asks those questions at scale, across markets and languages, and turns 
 ## Quick start
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ai-shelf.git
-cd ai-shelf
+git clone https://github.com/Airgovs/AI-Shelf-Tracker.git
+cd AI-Shelf-Tracker
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
@@ -45,6 +45,16 @@ python -m ai_shelf run                        # full run: collect + analyse + da
 ```
 
 A full run with the default settings is 56 prompts × 4 AI assistants × 2 repeats = **448 API calls**. With small, cheap models this usually costs a few pounds; check each provider's current pricing before running. Use `--markets` and `--providers` to run a subset.
+
+### Free mode: copy and paste from the AI apps (no API keys)
+
+```bash
+python -m ai_shelf paste-sheet     # creates paste/claude.txt, chatgpt.txt, gemini.txt, perplexity.txt (UK questions)
+# open each file, ask each question in that app (new chat each time), paste the answer under it, save
+python -m ai_shelf import-paste    # builds the dashboard from whatever you've pasted so far
+```
+
+These are the exact answers shoppers see in the apps. See [docs/free_paste_mode.md](docs/free_paste_mode.md).
 
 ### Add the structured-data audit
 

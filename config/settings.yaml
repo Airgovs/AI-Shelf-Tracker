@@ -39,6 +39,6 @@ min_gap_pp: 10
 
 # Structured-data audit
 audit:
-  user_agent: "AI-Shelf-Audit/1.0 (+https://github.com/YOUR-USERNAME/ai-shelf)"
+  user_agent: "AI-Shelf-Audit/1.0 (+https://github.com/Airgovs/AI-Shelf-Tracker)"
   delay_seconds: 3.0
   timeout_seconds: 20

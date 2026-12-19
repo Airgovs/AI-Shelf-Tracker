@@ -5,6 +5,7 @@
 data/raw/*.jsonl
 data/processed/*.json
 output/*.html
+paste/*.txt
 
 # python
 __pycache__/

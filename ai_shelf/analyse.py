@@ -34,6 +34,7 @@ def build_report(raw: list[dict], cfg: Config, schema_audit: list[dict] | None =
         "meta": {
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "is_sample": is_sample,
+            "capture": "manual" if any(r.get("capture") == "manual" for r in raw) else "api",
             "runs": sorted({r["run_id"] for r in raw}),
             "first_answer": timestamps[0] if timestamps else None,
             "last_answer": timestamps[-1] if timestamps else None,
