@@ -75,3 +75,7 @@ The crawler is deliberately polite: it checks `robots.txt`, sends an identifying
 - **Variance.** Treat differences of a few percentage points as noise, especially in small cells (one market × one intent × one assistant).
 - **Snapshot.** Results reflect the models and web at the time of the run. Re-run monthly to see trends.
 - **Correlation, not causation.** A missing schema field or a publisher gap is a likely cause worth testing, not proof.
+
+## 9. How the Ralph Lauren UK snapshot was collected
+
+The published snapshot uses the free paste-in mode rather than the APIs: the 7 UK questions were asked in the consumer apps of Claude, ChatGPT, Perplexity and Google AI Mode, and the answers (with any source links shown) were copied into `paste/`. This was done twice (run 1 and run 2), giving 56 answers. In both runs, each app received all seven questions in a single conversation rather than one question per new chat, which may favour the brand being asked about; treat the results as directional. In ChatGPT's run 1, source links were requested after the answers rather than captured with them.

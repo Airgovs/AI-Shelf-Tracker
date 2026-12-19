@@ -8,11 +8,11 @@ No API keys or credit needed. You ask the questions in the normal apps (Claude, 
 python -m ai_shelf paste-sheet
 ```
 
-This creates one file per app in the `paste/` folder: `claude.txt`, `chatgpt.txt`, `gemini.txt` and `perplexity.txt`. Each has the 7 UK questions.
+This creates one file per app in the `paste/` folder: `claude.txt`, `chatgpt.txt`, `gemini.txt`, `perplexity.txt` and `google.txt` (Google AI Mode). Each has the 7 UK questions. Rename finished sheets to keep runs apart, e.g. `claude_run3.txt`; every `.txt` file in `paste/` is included.
 
 Options:
 - More markets: `python -m ai_shelf paste-sheet --markets UK,ES,MX` (or `--markets all` for all 56 questions)
-- Fewer apps: `python -m ai_shelf paste-sheet --apps claude,chatgpt`
+- Fewer apps: `python -m ai_shelf paste-sheet --apps claude,chatgpt,google`
 - Start again: add `--force` (this replaces sheets that already have answers)
 
 ## 2. Fill them in
@@ -42,4 +42,4 @@ It shows how many answers it found in each file, then builds `output/dashboard.h
 - **Repeat if you can.** Answers change between attempts. Asking the key questions twice gives a more reliable picture.
 - **Small samples are directional.** 7 questions × 4 apps is a snapshot, not a statistic; say so when you share it.
 
-The `paste/` files are excluded from git by default. Commit them only if you're happy to publish the copied answers.
+New `paste/` files are excluded from git by default. Add them with `git add -f` only if you're happy to publish the copied answers (this repository publishes its own UK runs).

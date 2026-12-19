@@ -5,6 +5,7 @@
 data/raw/*.jsonl
 data/processed/*.json
 output/*.html
+data/sample/
 paste/*.txt
 
 # python
