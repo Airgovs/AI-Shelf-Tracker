@@ -121,6 +121,8 @@ def _post(url: str, headers: dict, body: dict, timeout: int = 120, retries: int 
             last_err = f"HTTP {resp.status_code}: {resp.text[:300]}"
             if resp.status_code not in (429, 500, 502, 503, 504, 529):
                 break  # not worth retrying (bad key, bad model name, bad request)
+            if "insufficient_quota" in resp.text or "credit" in resp.text.lower():
+                break  # out of credit: retrying won't help
         time.sleep(2 ** attempt * 2)
     raise ProviderError(last_err or "unknown error")
 

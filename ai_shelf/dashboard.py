@@ -286,8 +286,9 @@ function header() {
   const m = R.meta, c = R.counts;
   const date = m.last_answer ? new Date(m.last_answer).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
   document.getElementById('meta').textContent =
-    `${c.headline_responses + c.branded_responses} answers · ${m.prompts} prompts · ${Object.keys(R.markets).length} markets · ` +
+    `${c.headline_responses + c.branded_responses} answers · ${m.prompts} prompts · ${Object.keys(R.by_market).length} market${Object.keys(R.by_market).length === 1 ? '' : 's'} · ` +
     `${Object.keys(R.providers).length} AI assistants · competitors: ${R.competitors.length}` + (date ? ` · collected ${date}` : '') +
+    (m.capture === 'manual' ? ' · answers copied from the consumer apps' : '') +
     (c.errors ? ` · ${c.errors} failed calls excluded` : '');
   if (m.is_sample) {
     document.getElementById('banner').innerHTML = `<div class="banner"><strong>Demo data.</strong> Fictional brands and synthetic answers, generated to show how the tool works. These numbers are not a measurement of any real brand. Run <code>python -m ai_shelf run</code> with your API keys for real results.</div>`;
@@ -450,7 +451,7 @@ function examples() {
 function footer() {
   const m = R.meta;
   document.getElementById('footer').innerHTML =
-    `<p><b>Method.</b> Each prompt was sent ${m.headline_on_unbranded_only ? 'to every AI assistant; headline figures use only unbranded prompts (questions that do not name ' + esc(T) + '), because naming the brand guarantees a mention' : 'to every AI assistant'}. ` +
+    `<p><b>Method.</b> ${m.capture === 'manual' ? 'Answers were copied by hand from the consumer apps, using a new chat for each question. ' : ''}Each prompt was sent ${m.headline_on_unbranded_only ? 'to every AI assistant; headline figures use only unbranded prompts (questions that do not name ' + esc(T) + '), because naming the brand guarantees a mention' : 'to every AI assistant'}. ` +
     `A brand counts as mentioned if any of its configured names appears in the answer. Position is the order of first mention. Tone tagging uses a small, visible word list, not a sentiment model. ` +
     `AI answers vary between runs, so treat differences of a few points as noise.</p>` +
     `<p>Models: ${m.models.map(esc).join(' · ')}<br>Generated ${new Date(m.generated_at).toLocaleString('en-GB')} by AI Shelf.</p>`;

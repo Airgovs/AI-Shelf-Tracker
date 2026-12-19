@@ -6,6 +6,10 @@
     python -m ai_shelf audit                # structured-data audit of URLs in config/audit_urls.yaml
     python -m ai_shelf analyse              # rebuild the report from saved answers
     python -m ai_shelf dashboard --publish  # render the dashboard and copy it to docs/ for GitHub Pages
+
+Free mode (no API keys): copy and paste answers from the AI apps
+    python -m ai_shelf paste-sheet          # create paste/claude.txt, chatgpt.txt, gemini.txt, perplexity.txt
+    python -m ai_shelf import-paste         # read the filled-in sheets and build the dashboard
 """
 
 from __future__ import annotations
@@ -21,6 +25,7 @@ from .audit import audit_pages
 from .collect import collect
 from .config import CONFIG_DIR, ROOT, _load_yaml, load_config
 from .dashboard import render_dashboard
+from .manual import import_sheets, make_sheets, save_records
 from .sample import generate_sample, sample_audit
 
 RAW = ROOT / "data" / "raw"
@@ -28,6 +33,7 @@ PROCESSED = ROOT / "data" / "processed"
 SAMPLE = ROOT / "data" / "sample"
 OUTPUT = ROOT / "output"
 DOCS = ROOT / "docs"
+PASTE = ROOT / "paste"
 
 
 def _split(v: str | None) -> list[str] | None:
@@ -112,6 +118,38 @@ def cmd_dashboard(args) -> None:
         print(f"Published: {DOCS / 'index.html'} (serve with GitHub Pages from /docs)")
 
 
+def cmd_paste_sheet(args) -> None:
+    cfg = load_config()
+    markets = None if (args.markets or "").lower() == "all" else (_split(args.markets) or ["UK"])
+    written = make_sheets(cfg, PASTE, markets=markets, assistants=_split(args.apps), force=args.force)
+    n = len([p for p in cfg.prompts if not markets or p.market in markets])
+    for path in written:
+        print(f"Created {path.relative_to(ROOT)}  ({n} questions)")
+    if written:
+        print("\nOpen each file, ask each question in that app (new chat each time), paste the answer"
+              " under it and save.\nThen run: python -m ai_shelf import-paste")
+
+
+def cmd_import_paste(args) -> None:
+    cfg = load_config()
+    if not PASTE.exists():
+        sys.exit("No paste/ folder yet. Run `python -m ai_shelf paste-sheet` first.")
+    records, stats = import_sheets(cfg, PASTE)
+    for name, st in stats.items():
+        line = f"  {name:<16} {st['answered']} answered, {st['empty']} still empty"
+        if st["unrecognised"]:
+            line += f", {st['unrecognised']} unrecognised blocks (check the ##### lines weren't edited)"
+        print(line)
+    if not records:
+        sys.exit("No answers found yet. Paste at least one answer into a file in paste/ and save it.")
+    path = save_records(records, RAW)
+    print(f"Saved {len(records)} answers to {path.relative_to(ROOT)}")
+    args.input, args.all = [str(path)], False
+    cmd_analyse(args)
+    args.report = None
+    cmd_dashboard(args)
+
+
 def cmd_run(args) -> None:
     path = cmd_collect(args)
     if not path:
@@ -146,6 +184,16 @@ def main(argv: list[str] | None = None) -> None:
         if name == "run":
             p.add_argument("--publish", action="store_true", help="Copy the dashboard to docs/index.html")
         p.set_defaults(func=func)
+
+    p = sub.add_parser("paste-sheet", help="Free mode: create fill-in sheets to paste answers from the AI apps")
+    p.add_argument("--markets", help="Comma-separated market codes, or 'all' (default: UK)")
+    p.add_argument("--apps", help="Comma-separated: claude,chatgpt,gemini,perplexity (default: all four)")
+    p.add_argument("--force", action="store_true", help="Replace sheets that already contain answers")
+    p.set_defaults(func=cmd_paste_sheet)
+
+    p = sub.add_parser("import-paste", help="Free mode: read the filled-in sheets and build the dashboard")
+    p.add_argument("--publish", action="store_true", help="Copy the dashboard to docs/index.html")
+    p.set_defaults(func=cmd_import_paste)
 
     p = sub.add_parser("audit", help="Structured-data audit of pages in config/audit_urls.yaml")
     p.set_defaults(func=cmd_audit)

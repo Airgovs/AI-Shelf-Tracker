@@ -78,7 +78,7 @@ def collect(cfg: Config, out_dir: Path, markets: list[str] | None = None,
                     fh.write(json.dumps(record, ensure_ascii=False) + "\n")
                     fh.flush()
                     done += 1
-                    status = "error" if record["error"] else "ok"
+                    status = ("error: " + record["error"][:120]) if record["error"] else "ok"
                     print(f"[{done}/{total}] {prompt.id:<28} {DISPLAY_NAMES[name]:<20} {status}")
                     time.sleep(delay)
 
