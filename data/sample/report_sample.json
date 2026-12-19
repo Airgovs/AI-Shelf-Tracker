@@ -1,12 +1,12 @@
 {
   "meta": {
-    "generated_at": "2026-12-18T17:44:53.300771+00:00",
+    "generated_at": "2026-12-19T18:27:24.319373+00:00",
     "is_sample": true,
     "runs": [
       "sample"
     ],
-    "first_answer": "2026-12-18T17:44:53.040573+00:00",
-    "last_answer": "2026-12-18T17:44:53.040573+00:00",
+    "first_answer": "2026-12-19T18:27:23.359674+00:00",
+    "last_answer": "2026-12-19T18:27:23.359674+00:00",
     "models": [
       "anthropic: sample-model-b",
       "gemini: sample-model-c",
@@ -625,13 +625,13 @@
       "publishers_when_lost": [
         "estilo-masculino.example",
         "giftguide-weekly.example",
-        "green-wardrobe.example",
-        "forum-threads.example"
+        "forum-threads.example",
+        "green-wardrobe.example"
       ],
       "local_language": true,
       "actions": [
         "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
-        "Win citations from: estilo-masculino.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.",
+        "Win citations from: estilo-masculino.example, giftguide-weekly.example, forum-threads.example, green-wardrobe.example.",
         "Check pt-BR content depth and hreflang coverage."
       ],
       "rank": 1
@@ -769,14 +769,14 @@
       "action": "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
       "publishers_when_lost": [
         "estilo-mx.example",
-        "moda-hombre.example",
         "forum-threads.example",
+        "moda-hombre.example",
         "green-wardrobe.example"
       ],
       "local_language": true,
       "actions": [
         "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
-        "Win citations from: estilo-mx.example, moda-hombre.example, forum-threads.example, green-wardrobe.example.",
+        "Win citations from: estilo-mx.example, forum-threads.example, moda-hombre.example, green-wardrobe.example.",
         "Check es-MX content depth and hreflang coverage."
       ],
       "rank": 6
@@ -943,13 +943,13 @@
       "publishers_when_lost": [
         "estilo-masculino.example",
         "green-wardrobe.example",
-        "giftguide-weekly.example",
-        "forum-threads.example"
+        "forum-threads.example",
+        "giftguide-weekly.example"
       ],
       "local_language": true,
       "actions": [
         "Publish occasion and style guides (weddings, events) with shoppable looks in the local language.",
-        "Win citations from: estilo-masculino.example, green-wardrobe.example, giftguide-weekly.example, forum-threads.example.",
+        "Win citations from: estilo-masculino.example, green-wardrobe.example, forum-threads.example, giftguide-weekly.example.",
         "Check pt-BR content depth and hreflang coverage."
       ],
       "rank": 12
@@ -1115,13 +1115,13 @@
       "publishers_when_lost": [
         "moda-hombre.example",
         "forum-threads.example",
-        "giftguide-weekly.example",
-        "green-wardrobe.example"
+        "green-wardrobe.example",
+        "giftguide-weekly.example"
       ],
       "local_language": true,
       "actions": [
         "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
-        "Win citations from: moda-hombre.example, forum-threads.example, giftguide-weekly.example, green-wardrobe.example.",
+        "Win citations from: moda-hombre.example, forum-threads.example, green-wardrobe.example, giftguide-weekly.example.",
         "Check es-ES content depth and hreflang coverage."
       ],
       "rank": 18
@@ -1172,13 +1172,13 @@
       "action": "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
       "publishers_when_lost": [
         "moda-hombre.example",
-        "estilo-mx.example",
-        "forum-threads.example"
+        "forum-threads.example",
+        "estilo-mx.example"
       ],
       "local_language": true,
       "actions": [
         "Deepen local-language category and product content; get products into the 'best brands' round-ups AI cites.",
-        "Win citations from: moda-hombre.example, estilo-mx.example, forum-threads.example.",
+        "Win citations from: moda-hombre.example, forum-threads.example, estilo-mx.example.",
         "Check es-MX content depth and hreflang coverage."
       ],
       "rank": 20
@@ -1199,14 +1199,14 @@
       "language": "en-GB",
       "action": "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
       "publishers_when_lost": [
-        "green-wardrobe.example",
         "forum-threads.example",
+        "green-wardrobe.example",
         "giftguide-weekly.example"
       ],
       "local_language": false,
       "actions": [
         "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
-        "Win citations from: green-wardrobe.example, forum-threads.example, giftguide-weekly.example."
+        "Win citations from: forum-threads.example, green-wardrobe.example, giftguide-weekly.example."
       ],
       "rank": 21
     },
@@ -1226,15 +1226,15 @@
       "language": "es-ES",
       "action": "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
       "publishers_when_lost": [
-        "moda-hombre.example",
         "forum-threads.example",
+        "moda-hombre.example",
         "green-wardrobe.example",
         "giftguide-weekly.example"
       ],
       "local_language": true,
       "actions": [
         "Publish proof of quality (materials, construction, durability) and earn placement in independent reviews.",
-        "Win citations from: moda-hombre.example, forum-threads.example, green-wardrobe.example, giftguide-weekly.example.",
+        "Win citations from: forum-threads.example, moda-hombre.example, green-wardrobe.example, giftguide-weekly.example.",
         "Check es-ES content depth and hreflang coverage."
       ],
       "rank": 22
@@ -1255,14 +1255,14 @@
       "language": "en-GB",
       "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
       "publishers_when_lost": [
-        "giftguide-weekly.example",
         "forum-threads.example",
+        "giftguide-weekly.example",
         "green-wardrobe.example"
       ],
       "local_language": false,
       "actions": [
         "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
-        "Win citations from: giftguide-weekly.example, forum-threads.example, green-wardrobe.example."
+        "Win citations from: forum-threads.example, giftguide-weekly.example, green-wardrobe.example."
       ],
       "rank": 23
     },
@@ -1282,13 +1282,13 @@
       "language": "fr-FR",
       "action": "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
       "publishers_when_lost": [
-        "mode-homme.example",
-        "forum-threads.example"
+        "forum-threads.example",
+        "mode-homme.example"
       ],
       "local_language": true,
       "actions": [
         "Build local-language, price-banded gift guides and pitch gift-guide publishers before key gifting dates.",
-        "Win citations from: mode-homme.example, forum-threads.example.",
+        "Win citations from: forum-threads.example, mode-homme.example.",
         "Check fr-FR content depth and hreflang coverage."
       ],
       "rank": 24
@@ -1338,13 +1338,13 @@
       "publishers_when_lost": [
         "mode-homme.example",
         "giftguide-weekly.example",
-        "green-wardrobe.example",
-        "forum-threads.example"
+        "forum-threads.example",
+        "green-wardrobe.example"
       ],
       "local_language": true,
       "actions": [
         "Document materials, certifications and commitments clearly on-site; AI repeats what is specific and verifiable.",
-        "Win citations from: mode-homme.example, giftguide-weekly.example, green-wardrobe.example, forum-threads.example.",
+        "Win citations from: mode-homme.example, giftguide-weekly.example, forum-threads.example, green-wardrobe.example.",
         "Check fr-FR content depth and hreflang coverage."
       ],
       "rank": 26
@@ -1354,7 +1354,7 @@
     "Product structured data: fields missing on most audited product pages: aggregateRating, review, color, material. These feed AI shopping answers in every market.",
     "hreflang: some audited pages have no hreflang links, so search engines and AI may not find the right local version.",
     "Local-language depth: gaps cluster in Brazil, France, Germany, Italy, Mexico, Spain. Review translated vs. locally written content in these markets.",
-    "Recurring sources when competitors win: green-wardrobe.example, forum-threads.example, giftguide-weekly.example, moda-hombre.example, estilo-masculino.example."
+    "Recurring sources when competitors win: forum-threads.example, green-wardrobe.example, giftguide-weekly.example, moda-hombre.example, estilo-masculino.example."
   ],
   "schema_audit": [
     {

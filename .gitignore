@@ -1,0 +1,13 @@
+# secrets
+.env
+
+# real run outputs (keep them out of a public repo unless you choose to publish them)
+data/raw/*.jsonl
+data/processed/*.json
+output/*.html
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
