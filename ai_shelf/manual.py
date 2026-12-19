@@ -1,6 +1,6 @@
 """Free paste-in mode: ask the questions in the normal AI apps, paste the answers in.
 
-    python -m ai_shelf paste-sheet          # creates paste/claude.txt, paste/chatgpt.txt, ...
+    python -m ai_shelf paste-sheet          # creates paste/claude.txt, chatgpt.txt, gemini.txt, perplexity.txt, google.txt
     (open each file, ask each question in that app, paste the answer under it, save)
     python -m ai_shelf import-paste         # reads the files and builds the dashboard
 
@@ -22,6 +22,7 @@ ASSISTANTS = {
     "chatgpt": ("openai", "ChatGPT (chatgpt.com)"),
     "gemini": ("gemini", "Gemini (gemini.google.com)"),
     "perplexity": ("perplexity", "Perplexity (perplexity.ai)"),
+    "google": ("google_ai", "Google AI Mode (google.com)"),
 }
 
 HEADER_RE = re.compile(r"^#####\s*ai-shelf\s*\|\s*(?P<pid>[^|]+?)\s*\|\s*(?P<app>[^|#]+?)\s*#####\s*$")

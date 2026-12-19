@@ -193,6 +193,7 @@ DISPLAY_NAMES = {
     "anthropic": "Claude (Anthropic)",
     "gemini": "Gemini (Google)",
     "perplexity": "Perplexity",
+    "google_ai": "Google AI Mode",
 }
 
 

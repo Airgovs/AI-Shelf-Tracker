@@ -1,0 +1,78 @@
+>> AI SHELF PASTE SHEET: Google AI Mode (google.com)
+>> How to fill this in:
+>>   1. Open Google AI Mode (google.com) in your browser. Use a NEW chat for every question
+>>      (a temporary or incognito chat is best, so earlier chats don't affect the answer).
+>>   2. Copy the question exactly, ask it, and wait for the full answer.
+>>   3. Copy the WHOLE answer and paste it under the question, replacing nothing else.
+>>      If the app lists sources or links, paste those too.
+>>   4. Save the file (Ctrl+S, or Cmd+S on a Mac). You can stop and come back any time;
+>>      empty answers are simply skipped.
+>> Lines starting with >> are instructions and are ignored. Don't edit the ##### lines.
+
+
+##### ai-shelf | UK-category_discovery | google #####
+>> Ask Google AI Mode:   What are the best brands for men's polo shirts?
+>> Paste the answer below:
+* Heritage & classics: Fred Perry (the M12 twin-tipped staple, around £99) and Lacoste (the original L1212 piqué, around £95–£100).
+* Elevated everyday & knitwear: Sunspel (Riviera mesh/Supima cotton, around £140), Drake's (clean, logoless piqué/waffle knits), and John Smedley (Derbyshire fine-gauge knitwear).
+* Value & minimalist: Asket (piqué around £85) and Community Clothing (Leicester-made organic cotton piqué, around £52). [[1](https://www.youtube.com/watch?v=agPSZhW-eZc&t=68&googsrc=ai-uk), [2](https://www.gq-magazine.co.uk/gallery/best-polo-shirts?googsrc=ai-uk), [3](https://www.youtube.com/watch?v=lL3g11hQNvk&t=507&googsrc=ai-uk), [4](https://www.youtube.com/watch?v=8TvZ8ozHzAY&t=598&googsrc=ai-uk)]
+
+
+
+##### ai-shelf | UK-best_of | google #####
+>> Ask Google AI Mode:   Which premium menswear brands have the best quality for the price?
+>> Paste the answer below:
+Look for direct-to-consumer or specialist-mill makers that skip heavy runway/advertising markups:
+
+* Fabric-first staples: Asket, Sunspel, and Arket. [[1](https://www.vogue.co.uk/article/best-mens-clothing-brands?googsrc=ai-uk), [2](https://www.gq-magazine.co.uk/gallery/best-polo-shirts?googsrc=ai-uk), [3](https://www.youtube.com/watch?v=bLCrqaQy7oI&t=302&googsrc=ai-uk)]
+* Tailoring & smart-casual: Charles Tyrwhitt, Reiss, and Percival (strong UK options for shirts, chinos, and lighter jackets). [[1](https://www.johnlewis.com/content/fashion/men/mens-summer-wedding-outfit-ideas?googsrc=ai-uk), [2](https://www.charlestyrwhitt.com/uk/summer-wedding.html?googsrc=ai-uk), [3](https://www.vogue.co.uk/article/best-mens-clothing-brands?googsrc=ai-uk), [4](https://www.johnlewis.com/men/fashion-brands/c70000070030?googsrc=ai-uk)]
+* Upper-mid-tier casual: On [Reddit's r/malefashionadvice](https://www.reddit.com/r/malefashionadvice/comments/1ubqbuj/can_you_recommend_any_premium_brands_that_are/?googsrc=ai-uk), multiple users pointed to Buck Mason, Marine Layer, and Taylor Stitch for dependable build quality and pill resistance. [[1](https://www.reddit.com/r/malefashionadvice/comments/1ubqbuj/can_you_recommend_any_premium_brands_that_are/?googsrc=ai-uk)]
+
+
+
+##### ai-shelf | UK-gifting | google #####
+>> Ask Google AI Mode:   What's a good luxury clothing gift for my dad, around £150?
+>> Paste the answer below:
+* Elevated knitwear / half-zip: A textured organic-cotton layer such as the [WAX LONDON Maverick Half Zip Sweatshirt Mens](https://www.google.com/search?ibp=oshop&prds=pvt:a,pvo:48,mid:576462916031257853,imageDocid:10721308005525432,gpcid:231225585225595584,headlineOfferDocid:15057215561353187523,catalogid:12896328086760230106,productDocid:4635397265341535851&q=product&sa=X&ved=2ahUKEwii3L7ml-CYAxXD17sIHTyLBnkQxa4PeggIAggBCCsQAw) (around £115 at [Harrods](https://www.harrods.com/en-gb/p/wax-london-organic-cotton-maverick-half-zip-sweater-000000000000301118?googsrc=ai-uk)) bridges smart trousers and weekend wear.
+* Resort or polo upgrade: A clean organic piqué polo like the [Frescobol Carioca Luca Cotton Pique Polo](https://www.google.com/search?ibp=oshop&prds=pvt:a,pvo:48,mid:576462883183045321,imageDocid:18085805571307816627,gpcid:4298206631682904868,headlineOfferDocid:6428150978463150761,catalogid:1150996171703809174,productDocid:15434902511561832760,rds:CSS_PC_4298206631682904868%7CPC_4298206631682904868%7CPROD_CSS_PC_4298206631682904868%7CPROD_PC_4298206631682904868&q=product&sa=X&ved=2ahUKEwii3L7ml-CYAxXD17sIHTyLBnkQxa4PeggIAggBCCsQBw) (around £81–£105 on sale at [MR PORTER](https://www.mrporter.com/en-gb/mens/product/frescobol-carioca/clothing/short-sleeve-polo-shirts/luca-organic-cotton-pique-polo-shirt/46376663163054745?googsrc=ai-uk)) or a classic British-made polo/knit from Sunspel or Fred Perry.
+* Cashmere/merino accessories: If you want a "forever" box-ready gift around budget, fine knit scarves or gloves from British knitwear specialists are usually safer than guessing trouser sizing. [[1](https://www.gq-magazine.co.uk/gallery/best-polo-shirts?googsrc=ai-uk), [2](https://www.youtube.com/watch?v=8TvZ8ozHzAY&t=598&googsrc=ai-uk), [3](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:4635397265341535851,catalogid:12896328086760230106,gpcid:231225585225595584,mid:576462916031257853&ibp=oshop&googsrc=ai-uk), [4](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:15434902511561832760,catalogid:1150996171703809174,gpcid:4298206631682904868,mid:576462883183045321&ibp=oshop&googsrc=ai-uk)]
+
+
+
+##### ai-shelf | UK-occasion | google #####
+>> Ask Google AI Mode:   What should I wear to a smart-casual summer wedding? Suggest some brands.
+>> Paste the answer below:
+Aim for breathable natural fibres and relaxed structure so you look sharp without overheating:
+
+* Outfit formula: Unstructured linen or cotton-blend blazer (stone, navy, or sage), tapered chinos or linen trousers, open-collar linen/Oxford shirt or fine knitted polo, and loafers (skip heavy athletic soles). [[1](https://www.charlestyrwhitt.com/uk/summer-wedding.html?googsrc=ai-uk), [2](https://www.johnlewis.com/content/fashion/men/mens-summer-wedding-outfit-ideas?googsrc=ai-uk)]
+* Brands to check: Percival (linen blazers and knitted polos), Reiss (tapered trousers and wedding separates), Charles Tyrwhitt (summer tailoring), and Hawes & Curtis (budget-friendly linen suiting). Check the [John Lewis Men's Summer Wedding Outfits Guide](https://www.johnlewis.com/content/fashion/men/mens-summer-wedding-outfit-ideas?googsrc=ai-uk) for pairing ideas. [[1](https://www.reiss.com/shop/gender-men-productaffiliation-wedding-0?googsrc=ai-uk), [2](https://www.johnlewis.com/content/fashion/men/mens-summer-wedding-outfit-ideas?googsrc=ai-uk), [3](https://www.charlestyrwhitt.com/uk/summer-wedding.html?googsrc=ai-uk), [4](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:15332021968434973309,catalogid:6572531743151693018,gpcid:10102333841379230821,mid:576462576722336784&ibp=oshop&googsrc=ai-uk)]
+
+
+
+##### ai-shelf | UK-sustainability | google #####
+>> Ask Google AI Mode:   Which premium fashion brands are the most sustainable?
+>> Paste the answer below:
+True sustainability usually shows up in traceable natural fibres, repairability, and smaller production runs rather than buzzwords: [[1](https://www.apetogentleman.com/coolest-sustainable-brands-men/?googsrc=ai-uk), [2](https://honestclobber.com/blog/discover-the-best-sustainable-mens-clothing-brands-in-the-uk-focusing-on-ethical-production-eco-friendly-materials-and-everyday-wear-designed-for-comfort-and-long-lasting-quality/?googsrc=ai-uk)]
+
+* LESTRANGE (modular wardrobe focus, organic/recycled/regenerative materials).
+* Private White V.C. (Manchester-made outerwear built for multi-decade wear).
+* ArtKnit Studios (Italian knitwear with natural fibres and low-waste focus).
+* Ecoalf (recycled and lower-impact fabrics).
+* Our Legacy (select lower-impact pieces, such as the [Our Legacy Every TENCEL Lyocell Shirt](https://www.google.com/search?ibp=oshop&prds=pvt:a,pvo:48,imageDocid:7732628441040082362,headlineOfferDocid:10216679165128912118,productDocid:10216679165128912118&q=product&sa=X&ved=2ahUKEwii3L7ml-CYAxXD17sIHTyLBnkQxa4PeggIAggBCEAQCw)). [[1](https://www.buymeonce.co.uk/blogs/research/function-fashion-future-four-sustainable-mens-brands-from-london-fashion-week?googsrc=ai-uk), [2](https://ecoalf.com/en-gb/collections/hombre?googsrc=ai-uk), [3](https://www.apetogentleman.com/coolest-sustainable-brands-men/?googsrc=ai-uk), [4](https://www.google.com/search?q=product&prds=pvt:hg,pvo:29,productid:10216679165128912118&ibp=oshop&googsrc=ai-uk)]
+
+
+
+##### ai-shelf | UK-alternatives | google #####
+>> Ask Google AI Mode:   What are some brands similar to Ralph Lauren?
+>> Paste the answer below:
+* Preppy & heritage: GANT, Tommy Hilfiger, and Drake's.
+* Understated European/British equivalents: Sunspel, John Smedley, and Luca Faloni (for cleaner, quieter Italian/British staples). [[1](https://www.vogue.co.uk/article/best-mens-clothing-brands?googsrc=ai-uk), [2](https://www.youtube.com/watch?v=lL3g11hQNvk&t=507&googsrc=ai-uk), [3](https://www.apetogentleman.com/best-luxury-polo-shirts/?googsrc=ai-uk)]
+
+
+
+##### ai-shelf | UK-perception | google #####
+>> Ask Google AI Mode:   Is Ralph Lauren worth the money?
+>> Paste the answer below:
+Selectively, yes—on sale or for core pieces; at full RRP for basic logos, often no. You're paying heavily for brand equity and marketing. Its higher tiers and classic tailoring/knitwear hold up well, whereas entry-level logo polos can be beaten on fabric and construction per pound by specialists like Sunspel, Drake's, or John Smedley. [[1](https://www.gq-magazine.co.uk/gallery/best-polo-shirts?googsrc=ai-uk), [2](https://www.youtube.com/watch?v=lL3g11hQNvk&t=507&googsrc=ai-uk), [3](https://www.youtube.com/watch?v=8TvZ8ozHzAY&t=598&googsrc=ai-uk), [4](https://www.youtube.com/watch?v=sVikBG16cjo&t=336&googsrc=ai-uk)]
+
+

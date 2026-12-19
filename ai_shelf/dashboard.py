@@ -18,7 +18,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
   --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
   --series-1: #257de0; --series-2: #f47230; --muted-bar: #c2c2c2;
-  --pos: #257de0; --neu: #c2c2c2; --neg: #ec4647;
+  --pos: #257de0; --neu: #c2c2c2; --neg: #ec4647; --mix: #8a8a8a;
+  --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac;
   --banner-bg: #fff4d6; --banner-ink: #5c4300;
 }
 @media (prefers-color-scheme: dark) {
@@ -27,7 +28,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
     --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
     --series-1: #338ced; --series-2: #e76624; --muted-bar: #474747;
-    --pos: #338ced; --neu: #474747; --neg: #eb6263;
+    --pos: #338ced; --neu: #474747; --neg: #eb6263; --mix: #8a8a8a;
+    --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
     --banner-bg: #3a2f10; --banner-ink: #f5dc9a;
   }
 }
@@ -36,7 +38,8 @@ TEMPLATE = r"""<!DOCTYPE html>
   --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
   --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
   --series-1: #338ced; --series-2: #e76624; --muted-bar: #474747;
-  --pos: #338ced; --neu: #474747; --neg: #eb6263;
+  --pos: #338ced; --neu: #474747; --neg: #eb6263; --mix: #8a8a8a;
+  --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
   --banner-bg: #3a2f10; --banner-ink: #f5dc9a;
 }
 * { box-sizing: border-box; }
@@ -99,6 +102,13 @@ summary { cursor: pointer; color: var(--text-secondary); }
 .example .q { font-weight: 550; }
 .small { font-size: 12.5px; color: var(--text-secondary); }
 footer { margin-top: 28px; color: var(--text-secondary); font-size: 12.5px; }
+.sovrow { margin: 10px 0 14px; }
+.sovlab { font-size: 13px; margin-bottom: 2px; }
+.stack .seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; overflow: hidden; white-space: nowrap; }
+.src td.cell { text-align: center; min-width: 64px; border: 2px solid var(--surface-1); border-radius: 4px; }
+.src th.col { text-align: center; white-space: normal; min-width: 70px; }
+.method { background: var(--page); border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 13px; }
+.method p { margin: 4px 0; }
 #tip { position: fixed; z-index: 10; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
   border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px; padding: 8px 10px;
   font-size: 12.5px; max-width: 280px; }
@@ -149,6 +159,29 @@ footer { margin-top: 28px; color: var(--text-secondary); font-size: 12.5px; }
     </section>
   </div>
 
+  <div class="grid g2">
+    <section class="card">
+      <h2>Share of voice by AI assistant</h2>
+      <p class="sub">How each AI splits its brand mentions in unbranded answers</p>
+      <div class="legend" id="sovLegend"></div>
+      <div id="sovAI"></div>
+    </section>
+    <section class="card">
+      <h2>Trend over time</h2>
+      <p class="sub">Mention rate by collection date, unbranded answers</p>
+      <div class="legend" id="trendLegend"></div>
+      <div id="trend"></div>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Sources each AI cites</h2>
+      <p class="sub">Number of answers from each AI that link to each website (all questions). This shows which publishers and retailers each AI trusts.</p>
+      <div class="scroll" id="srcAI"></div>
+    </section>
+  </div>
+
   <div class="grid">
     <section class="card">
       <h2>Prioritised opportunities</h2>
@@ -159,8 +192,8 @@ footer { margin-top: 28px; color: var(--text-secondary); font-size: 12.5px; }
 
   <div class="grid g2">
     <section class="card">
-      <h2>Sources AI cites</h2>
-      <p class="sub">Most-cited domains in unbranded answers, and how often the target brand is named when each one is cited</p>
+      <h2>Sources and the brand</h2>
+      <p class="sub">Most-cited websites in unbranded answers, and how often the target brand is named when each one is cited</p>
       <div class="scroll" id="cites"></div>
     </section>
     <section class="card">
@@ -406,22 +439,131 @@ function cites() {
 }
 
 // ---------- perception ----------
+const TONES = [['Positive', 'positive', '--pos'], ['Mixed', 'mixed', '--mix'], ['Neutral', 'neutral', '--neu'], ['Negative', 'negative', '--neg']];
 function perception() {
   const p = R.perception;
   const el = document.getElementById('perception');
-  document.getElementById('percSub').textContent = `Tone of the sentences that mention ${T}, across ${p.responses} branded answers ("Is ${T} worth it?", "brands like ${T}")`;
-  if (!p.responses) { el.innerHTML = '<p class="small">No branded prompts in this run.</p>'; return; }
-  const tot = p.tone.positive + p.tone.neutral + p.tone.negative || 1;
-  const parts = [['Positive', p.tone.positive, '--pos'], ['Neutral', p.tone.neutral, '--neu'], ['Negative', p.tone.negative, '--neg']];
-  let h = `<div class="stack" role="img" aria-label="Tone breakdown">` + parts.filter(x => x[1]).map(([n, v, c]) =>
-    `<div style="width:${(100 * v / tot).toFixed(1)}%;background:var(${c})" title="${n}: ${v}"></div>`).join('') + `</div>`;
-  h += `<div class="legend">` + parts.map(([n, v, c]) => `<span><i class="sw" style="background:var(${c})"></i>${n} ${pct(100 * v / tot)}</span>`).join('') + `</div>`;
-  const list = arr => arr.length ? arr.map(([t, n]) => `<span class="chip">${esc(t)} · ${n}</span>`).join('') : '<span class="small">none</span>';
-  h += `<div class="terms"><div><h3>Positive words used</h3>${list(p.top_positive_terms)}</div><div><h3>Negative words used</h3>${list(p.top_negative_terms)}</div></div>`;
-  h += `<p class="small">Tone is counted per answer: an answer counts as negative only when its negative words outnumber its positive ones, so a word like "overpriced" can appear while negative tone stays low.</p>`;
-  if (p.named_as_alternatives.length) {
-    h += `<h3>Named as alternatives to ${esc(T)}</h3>` + p.named_as_alternatives.slice(0, 6).map(a => `<span class="chip">${esc(a.brand)} · ${pct(a.rate)}</span>`).join('');
+  document.getElementById('percSub').textContent = `Tone of each AI's answer to "Is ${T} worth the money?" (${p.responses} answer${p.responses === 1 ? '' : 's'})`;
+  let h = '';
+  if (!p.responses) {
+    h += '<p class="small">No answers to the "worth the money" question yet.</p>';
+  } else {
+    const tot = p.responses;
+    h += `<div class="stack" role="img" aria-label="Tone breakdown">` + TONES.filter(t => p.tone[t[1]]).map(([n, k, c]) =>
+      `<div style="width:${(100 * p.tone[k] / tot).toFixed(1)}%;background:var(${c})" title="${n}: ${p.tone[k]}"></div>`).join('') + `</div>`;
+    h += `<div class="legend">` + TONES.map(([n, k, c]) => `<span><i class="sw" style="background:var(${c})"></i>${n} ${p.tone[k]}</span>`).join('') + `</div>`;
+    h += `<table style="margin-top:6px"><thead><tr><th>AI</th><th>Tone</th><th>Positive words</th><th>Negative words</th></tr></thead><tbody>` +
+      p.by_ai.map(r => `<tr><td class="nw">${esc(r.provider)}</td><td><i class="sw" style="background:var(${(TONES.find(t => t[1] === r.tone) || TONES[2])[2]})"></i> ${esc(r.tone)}</td>` +
+        `<td>${r.positive_terms.map(t => `<span class="chip">${esc(t)}</span>`).join('') || '<span class="small">none</span>'}</td>` +
+        `<td>${r.negative_terms.map(t => `<span class="chip">${esc(t)}</span>`).join('') || '<span class="small">none</span>'}</td></tr>`).join('') + `</tbody></table>`;
   }
+  if (p.named_as_alternatives.length) {
+    h += `<h3>Named as alternatives to ${esc(T)}</h3>` + p.named_as_alternatives.slice(0, 8).map(a => `<span class="chip">${esc(a.brand)} · ${pct(a.rate)}</span>`).join('');
+  }
+  h += `<div class="method"><b>How tone is measured</b>` +
+    `<p>1. The tool reads each AI's whole answer to "Is ${esc(T)} worth the money?". The whole answer is used because AIs often say "it" instead of the brand name.</p>` +
+    `<p>2. It counts the different words and phrases it finds from two fixed lists (each one counts once, however often it's repeated). Positive: e.g. timeless, classic, well made, quality, hold up well, worth it. Negative: e.g. overpriced, not worth, paying for the name, brand premium, can be beaten, poor value.</p>` +
+    `<p>3. <b>Positive</b> = at least twice as many positive as negative words. <b>Negative</b> = at least twice as many negative as positive. <b>Mixed</b> = both, with neither clearly ahead (typical "yes, but only on sale" answers). <b>Neutral</b> = no words from either list.</p>` +
+    `<p class="small">It's a transparent word count, not an AI sentiment model: it can miss sarcasm or unusual phrasing, so the words found are shown above for checking. The lists live in ai_shelf/extract.py and can be edited.</p></div>`;
+  el.innerHTML = h;
+}
+
+// ---------- share of voice by AI ----------
+function sovByAI() {
+  const d = R.sov_by_provider;
+  const el = document.getElementById('sovAI');
+  if (!d || !Object.keys(d.by_provider).length) { el.innerHTML = '<p class="small">No data yet.</p>'; return; }
+  const fills = ['--series-1', '--series-2', '--series-3', '--series-4', '--series-5', '--muted-bar'];
+  const inks = isDark() ? ['#0b0b0b', '#0b0b0b', '#0b0b0b', '#0b0b0b', '#0b0b0b', '#efefef'] : ['#ffffff', '#191919', '#191919', '#191919', '#191919', '#191919'];
+  legend(document.getElementById('sovLegend'), d.brands.map((b, i) => ({ name: b, color: cssv(fills[i]) })));
+  let h = '';
+  for (const [p, v] of Object.entries(d.by_provider)) {
+    h += `<div class="sovrow"><div class="sovlab">${esc(R.providers[p] || p)} <span class="small">· ${v.mentions} brand mentions</span></div><div class="stack">`;
+    d.brands.forEach((b, i) => {
+      const w = v.shares[b] || 0;
+      if (w > 0) h += `<div class="seg" data-p="${esc(p)}" data-b="${esc(b)}" style="width:${w}%;background:var(${fills[i]});color:${inks[i]}">${w >= 10 ? Math.round(w) + '%' : ''}</div>`;
+    });
+    h += `</div></div>`;
+  }
+  el.innerHTML = h;
+  el.querySelectorAll('.seg').forEach(sg => bindTip(sg, `<b>${esc(sg.dataset.b)}</b> in ${esc(R.providers[sg.dataset.p] || sg.dataset.p)}<br>${pct(d.by_provider[sg.dataset.p].shares[sg.dataset.b])} of brand mentions`));
+}
+
+// ---------- trend ----------
+function trend() {
+  const H = R.history || { dates: [] };
+  const el = document.getElementById('trend');
+  const lg = document.getElementById('trendLegend');
+  const brands = Object.keys(H.series || {});
+  const fills = ['--series-1', '--series-2', '--series-3', '--series-4'];
+  if (!H.dates || H.dates.length < 2) {
+    lg.innerHTML = '';
+    const d0 = H.dates && H.dates[0];
+    el.innerHTML = `<p class="small">The trend line appears once you have answers from two or more dates. ` +
+      (d0 ? `So far: one collection on ${esc(new Date(d0).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))} (${H.n[0]} unbranded answers).` : '') + `</p>` +
+      (d0 ? `<table><thead><tr><th>Brand</th><th class="num">Mention rate</th></tr></thead><tbody>` + brands.map(b => `<tr><td>${esc(b)}</td><td class="num">${pct(H.series[b][0])}</td></tr>`).join('') + `</tbody></table>` : '') +
+      `<p class="small">Ask the same questions again next month (python -m ai_shelf paste-sheet --force, then import-paste) to see whether ${esc(T)} is gaining or losing ground.</p>`;
+    return;
+  }
+  lg.innerHTML = brands.map((b, i) => `<span><i class="sw" style="background:var(${fills[i]})"></i>${esc(b)}</span>`).join('');
+  el.innerHTML = '';
+  const W = Math.max(320, el.clientWidth), Ht = 240, L = 36, Rm = 110, T0 = 10, B = 28;
+  const n = H.dates.length;
+  const x = i => L + (n === 1 ? 0 : i * (W - L - Rm) / (n - 1));
+  const y = v => T0 + (1 - v / 100) * (Ht - T0 - B);
+  const svg = svgEl('svg', { width: W, height: Ht, viewBox: `0 0 ${W} ${Ht}`, role: 'img', 'aria-label': 'Mention rate over time' }, el);
+  [0, 25, 50, 75, 100].forEach(t => {
+    svgEl('line', { x1: L, x2: W - Rm, y1: y(t), y2: y(t), stroke: t === 0 ? cssv('--axis') : cssv('--grid') }, svg);
+    svgEl('text', { x: L - 6, y: y(t) + 4, 'text-anchor': 'end', 'font-size': 11, fill: cssv('--text-secondary') }, svg).textContent = t + '%';
+  });
+  H.dates.forEach((d, i) => {
+    svgEl('text', { x: x(i), y: Ht - 8, 'text-anchor': 'middle', 'font-size': 11, fill: cssv('--text-secondary') }, svg)
+      .textContent = new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  });
+  const ends = [];
+  brands.forEach((b, j) => {
+    const vals = H.series[b];
+    const pts = vals.map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean);
+    svgEl('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: cssv(fills[j]), 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    pts.forEach(p => svgEl('circle', { cx: p[0], cy: p[1], r: 4, fill: cssv(fills[j]), stroke: cssv('--surface-1'), 'stroke-width': 2 }, svg));
+    const last = pts[pts.length - 1];
+    if (last) ends.push({ b, y: last[1], v: vals[vals.length - 1] });
+  });
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+  ends.forEach(e => svgEl('text', { x: W - Rm + 8, y: e.y + 4, 'font-size': 11.5, fill: cssv('--text-primary') }, svg).textContent = `${e.b.length > 13 ? e.b.slice(0, 12) + '…' : e.b} ${Math.round(e.v)}%`);
+  const cross = svgEl('line', { x1: 0, x2: 0, y1: T0, y2: Ht - B, stroke: cssv('--axis'), visibility: 'hidden' }, svg);
+  H.dates.forEach((d, i) => {
+    const w = n === 1 ? W : (W - L - Rm) / (n - 1);
+    const hit = svgEl('rect', { x: x(i) - w / 2, y: 0, width: w, height: Ht, fill: 'transparent' }, svg);
+    const tipH = `<b>${esc(new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))}</b> · ${H.n[i]} answers<br>` + brands.map(b => `${esc(b)}: ${pct(H.series[b][i])}`).join('<br>');
+    hit.addEventListener('mouseenter', e => { cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible'); showTip(e, tipH); });
+    hit.addEventListener('mousemove', moveTip);
+    hit.addEventListener('mouseleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+  });
+}
+
+// ---------- sources by AI ----------
+function sourcesByAI() {
+  const c = R.citations_by_provider;
+  const el = document.getElementById('srcAI');
+  if (!c || !c.top_domains.length) { el.innerHTML = '<p class="small">No sources recorded yet. When copying answers, include the source links.</p>'; return; }
+  const provs = Object.keys(c.providers);
+  const max = Math.max(1, ...c.top_domains.flatMap(d => provs.map(p => c.providers[p].domains[d] || 0)));
+  let h = `<table class="src heat"><thead><tr><th>Website</th>` + provs.map(p => `<th class="col">${esc(c.providers[p].name)}<br><span class="small">${c.providers[p].answers_with_sources}/${c.providers[p].answers} answers with links</span></th>`).join('') + `</tr></thead><tbody>`;
+  c.top_domains.forEach(d => {
+    h += `<tr><td>${esc(d)}</td>`;
+    provs.forEach(p => {
+      const v = c.providers[p].domains[d] || 0;
+      if (!v) { h += `<td class="cell" style="color:var(--text-secondary)">–</td>`; return; }
+      const [bg, ink] = heatColor(100 * v / max);
+      h += `<td class="cell" style="background:${bg};color:${ink}" title="${esc(c.providers[p].name)} linked to ${esc(d)} in ${v} answer${v === 1 ? '' : 's'}">${v}</td>`;
+    });
+    h += `</tr>`;
+  });
+  h += `</tbody></table>`;
+  const none = provs.filter(p => !c.providers[p].answers_with_sources).map(p => c.providers[p].name);
+  if (none.length) h += `<p class="small">No links recorded for ${none.map(esc).join(', ')}. Most AI apps show their sources as links or footnotes. Copy those too when pasting answers, and this table will fill in.</p>`;
   el.innerHTML = h;
 }
 
@@ -461,14 +603,15 @@ function renderCharts() {
   brandBars(); heat();
   vsBest(R.by_provider, R.providers, 'provBars', 'provLegend', 'provSub', 'AI assistant');
   vsBest(R.by_intent, R.intents, 'intentBars', 'intentLegend', 'intentSub', 'intent');
+  sovByAI(); trend();
 }
-header(); tiles(); renderCharts(); opps(); cites(); perception(); audit(); examples(); footer();
+header(); tiles(); renderCharts(); sourcesByAI(); opps(); cites(); perception(); audit(); examples(); footer();
 
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderCharts, 120); });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderCharts);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { renderCharts(); sourcesByAI(); });
 document.getElementById('themeBtn').addEventListener('click', () => {
   document.documentElement.dataset.theme = isDark() ? 'light' : 'dark';
-  renderCharts();
+  renderCharts(); sourcesByAI();
 });
 })();
 </script>

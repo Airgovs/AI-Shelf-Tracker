@@ -15,7 +15,7 @@ POSITIVE = {
     "en": ["timeless", "classic", "high quality", "high-quality", "quality", "iconic", "durable",
            "well-made", "well made", "excellent", "versatile", "elegant", "stylish", "reliable",
            "heritage", "craftsmanship", "luxurious", "sophisticated", "recommend", "worth it",
-           "good value", "great value", "best"],
+           "good value", "great value", "best", "hold up well", "solid", "well made", "worth it"],
     "fr": ["intemporel", "intemporelle", "qualité", "classique", "élégant", "élégante", "iconique",
            "savoir-faire", "raffiné", "polyvalent"],
     "es": ["atemporal", "calidad", "clásico", "clásica", "elegante", "icónico", "icónica",
@@ -30,7 +30,9 @@ POSITIVE = {
 NEGATIVE = {
     "en": ["overpriced", "not worth", "poor quality", "declined", "inconsistent", "disappointing",
            "quality issues", "counterfeit", "mixed reviews", "shrinks", "fades", "logo-heavy",
-           "too expensive", "dated"],
+           "too expensive", "dated", "paying for the name", "pay for the name", "paying for the brand",
+           "paying heavily", "brand premium", "can be beaten", "beaten on", "poor value",
+           "expensive for what", "lower quality", "markup", "often no"],
     "fr": ["trop cher", "décevant", "décevante", "qualité inégale", "surcoté", "contrefaçon"],
     "es": ["demasiado caro", "decepcionante", "sobrevalorado", "calidad irregular", "falsificaciones"],
     "de": ["überteuert", "enttäuschend", "schwankende qualität", "zu teuer", "fälschungen"],
@@ -76,12 +78,25 @@ def _contains(term: str, text_lower: str) -> bool:
     return re.search(r"(?<![\w])" + re.escape(term) + r"(?![\w])", text_lower) is not None
 
 
-def describe_brand(text: str, brand: Brand) -> dict:
-    """Tag the tone of the sentences that mention a brand."""
+def tone_label(pos: int, neg: int) -> str:
+    """positive / negative when one side clearly dominates (at least 2 to 1),
+    mixed when both appear without a clear winner, neutral when neither appears."""
+    if pos == 0 and neg == 0:
+        return "neutral"
+    if neg == 0 or pos >= 2 * neg:
+        return "positive"
+    if pos == 0 or neg >= 2 * pos:
+        return "negative"
+    return "mixed"
+
+
+def describe_brand(text: str, brand: Brand, whole_answer: bool = False) -> dict:
+    """Tag the tone of the sentences that mention a brand (or of the whole answer,
+    for questions that are about the brand, where answers often just say "it")."""
     sentences = [s for s in SENTENCE_RE.split(text) if s.strip()]
     pos_terms, neg_terms = [], []
     for s in sentences:
-        if not any(_alias_pattern(a.text, a.case_sensitive).search(s) for a in brand.aliases):
+        if not whole_answer and not any(_alias_pattern(a.text, a.case_sensitive).search(s) for a in brand.aliases):
             continue
         low = s.lower()
         for t in ALL_NEG:
@@ -92,12 +107,7 @@ def describe_brand(text: str, brand: Brand) -> dict:
             if _contains(t, low):
                 pos_terms.append(t)
                 low = low.replace(t, " ")
-    if len(pos_terms) > len(neg_terms):
-        tone = "positive"
-    elif len(neg_terms) > len(pos_terms):
-        tone = "negative"
-    else:
-        tone = "neutral"
+    tone = tone_label(len(set(pos_terms)), len(set(neg_terms)))  # each distinct word counts once
     return {"tone": tone, "positive_terms": pos_terms, "negative_terms": neg_terms}
 
 
@@ -107,6 +117,8 @@ def domain_of(url: str, title: str = "") -> str:
         host = host[4:]
     if host in REDIRECT_HOSTS and title and "." in title and " " not in title.strip():
         host = title.strip().lower().removeprefix("www.")
+    if host in ("google.com", "google.co.uk") and "ibp=oshop" in url:
+        host = "google shopping"
     return host
 
 
@@ -140,6 +152,10 @@ def extract_record(record: dict, brands: list[Brand]) -> dict:
     for m in mentions:
         m.update(describe_brand(text, by_name[m["brand"]]))
     domains = extract_citations(record)
+    target = next((b for b in brands if b.is_target), None)
+    perception_tone = None
+    if record.get("intent") == "perception" and target is not None:
+        perception_tone = describe_brand(text, target, whole_answer=True)
     return {
         **{k: record.get(k) for k in (
             "run_id", "provider", "model", "prompt_id", "market", "language", "region",
@@ -150,4 +166,5 @@ def extract_record(record: dict, brands: list[Brand]) -> dict:
             d: own_domain_brand(d, brands) for d in domains if own_domain_brand(d, brands)
         },
         "answer_length": len(text),
+        "perception_tone": perception_tone,
     }

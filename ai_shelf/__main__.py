@@ -20,7 +20,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from .analyse import build_report, load_jsonl, save_report
+from .analyse import build_history, build_report, load_jsonl, save_report
 from .audit import audit_pages
 from .collect import collect
 from .config import CONFIG_DIR, ROOT, _load_yaml, load_config
@@ -99,7 +99,9 @@ def cmd_analyse(args) -> Path:
         first = next((r["error"] for r in raw if r.get("error")), "no answers")
         sys.exit("Every API call in this run failed, so there is nothing to analyse.\n"
                  f"First error: {first[:300]}")
-    report = build_report(raw, cfg, _load_audit())
+    all_files = sorted(RAW.glob("responses_*.jsonl"))
+    history = build_history(load_jsonl(all_files), cfg) if all_files else None
+    report = build_report(raw, cfg, _load_audit(), history)
     out = save_report(report, PROCESSED / "report.json")
     print(f"Report saved to {out}")
     return out
@@ -187,7 +189,7 @@ def main(argv: list[str] | None = None) -> None:
 
     p = sub.add_parser("paste-sheet", help="Free mode: create fill-in sheets to paste answers from the AI apps")
     p.add_argument("--markets", help="Comma-separated market codes, or 'all' (default: UK)")
-    p.add_argument("--apps", help="Comma-separated: claude,chatgpt,gemini,perplexity (default: all four)")
+    p.add_argument("--apps", help="Comma-separated: claude,chatgpt,gemini,perplexity,google (default: all)")
     p.add_argument("--force", action="store_true", help="Replace sheets that already contain answers")
     p.set_defaults(func=cmd_paste_sheet)
 

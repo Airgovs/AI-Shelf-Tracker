@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -21,9 +22,44 @@ def load_jsonl(paths: list[Path]) -> list[dict]:
     return rows
 
 
-def build_report(raw: list[dict], cfg: Config, schema_audit: list[dict] | None = None) -> dict:
+def build_history(all_raw: list[dict], cfg: Config, k: int = 3) -> dict:
+    """Mention rate per collection date across every saved run, for the trend chart.
+
+    Identical answers saved more than once (e.g. re-importing the same paste sheets)
+    are counted once, on the date they were first saved.
+    """
+    import hashlib
+
+    seen, rows = set(), []
+    for r in sorted(all_raw, key=lambda x: x.get("timestamp") or ""):
+        if r.get("error") or r.get("is_sample") or r.get("branded"):
+            continue
+        key = (r["provider"], r["prompt_id"],
+               hashlib.sha1((r.get("response_text") or "").encode()).hexdigest())
+        if key in seen:
+            continue
+        seen.add(key)
+        rows.append(r)
+    by_date: dict[str, list[dict]] = {}
+    for r in rows:
+        by_date.setdefault((r.get("timestamp") or "")[:10], []).append(r)
+    dates = sorted(d for d in by_date if d)
+    extracted = {d: [extract_record(r, cfg.brands) for r in by_date[d]] for d in dates}
+    overall = Counter(m["brand"] for d in dates for e in extracted[d] for m in e["mentions"])
+    brands = [cfg.target.name] + [b for b, _ in overall.most_common() if b != cfg.target.name][:k]
+    series = {b: [] for b in brands}
+    for d in dates:
+        recs = extracted[d]
+        for b in brands:
+            hit = sum(1 for e in recs if any(m["brand"] == b for m in e["mentions"]))
+            series[b].append(round(100.0 * hit / len(recs), 1) if recs else None)
+    return {"dates": dates, "n": [len(extracted[d]) for d in dates], "series": series}
+
+
+def build_report(raw: list[dict], cfg: Config, schema_audit: list[dict] | None = None,
+                 history: dict | None = None) -> dict:
     extracted = [extract_record(r, cfg.brands) for r in raw]
-    metrics = compute_metrics(extracted, cfg)
+    metrics = compute_metrics(extracted, cfg, DISPLAY_NAMES)
     opportunities = score_opportunities(extracted, cfg, schema_audit)
     providers = sorted({r["provider"] for r in raw})
     models = sorted({f"{r['provider']}: {r['model']}" for r in raw})
@@ -53,12 +89,13 @@ def build_report(raw: list[dict], cfg: Config, schema_audit: list[dict] | None =
         "cross_cutting": cross_cutting(opportunities, cfg, schema_audit),
         "schema_audit": schema_audit or [],
         "examples": _examples(raw, extracted, cfg),
+        "history": history or build_history(raw, cfg),
     }
 
 
 def _examples(raw: list[dict], extracted: list[dict], cfg: Config, k: int = 6) -> list[dict]:
     """A few answers where competitors appeared but the target did not, spread across markets."""
-    out, used_markets, used_intents = [], set(), set()
+    out, used = [], set()
     candidates = []
     for r, e in zip(raw, extracted):
         if r.get("error") or r["branded"]:
@@ -67,10 +104,10 @@ def _examples(raw: list[dict], extracted: list[dict], cfg: Config, k: int = 6) -
         if cfg.target.name not in names and names:
             candidates.append((r, e, names))
     for r, e, names in candidates:
-        if r["market"] in used_markets or r["intent"] in used_intents:
+        key = (r["market"], r["intent"])
+        if key in used:
             continue
-        used_markets.add(r["market"])
-        used_intents.add(r["intent"])
+        used.add(key)
         out.append({
             "provider": DISPLAY_NAMES.get(r["provider"], r["provider"]),
             "market": r["market"], "intent": r["intent"], "prompt": r["prompt"],

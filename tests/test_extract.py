@@ -47,3 +47,16 @@ def test_domains():
     rec = {"citations": [{"url": "https://www.esquire.com/x", "title": ""}],
            "response_text": "See https://www.esquire.com/y and https://reddit.com/r/malefashion."}
     assert extract_citations(rec) == ["esquire.com", "reddit.com"]
+
+
+def test_tone_label_rules():
+    from ai_shelf.extract import tone_label
+    assert tone_label(0, 0) == "neutral"
+    assert tone_label(4, 2) == "positive"
+    assert tone_label(1, 2) == "negative"
+    assert tone_label(3, 3) == "mixed"
+
+
+def test_google_shopping_links():
+    assert domain_of("https://www.google.com/search?ibp=oshop&prds=x&q=product") == "google shopping"
+    assert domain_of("https://www.google.com/search?q=polo") == "google.com"
