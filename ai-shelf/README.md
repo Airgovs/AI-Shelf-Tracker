@@ -142,11 +142,3 @@ ai-shelf/
 pytest     # run the tests
 ```
 
-## About
-
-Built by **YOUR NAME**: AI program manager with a background in customer acquisition, credit strategy and product strategy, focused on how AI is changing the way customers discover brands.
-[LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE)
-
-This is an independent project. It is not affiliated with, or endorsed by, any brand or AI provider named in the configuration.
-
-MIT licensed.
