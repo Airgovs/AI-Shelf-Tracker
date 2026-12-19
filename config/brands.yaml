@@ -51,3 +51,22 @@ competitors:
   - name: Fred Perry
     aliases: [Fred Perry]
     domains: [fredperry.com]
+  # Added after the first Claude run: brands AI assistants recommend most often in this category
+  - name: Sunspel
+    aliases: [Sunspel]
+    domains: [sunspel.com]
+  - name: John Smedley
+    aliases: [John Smedley]
+    domains: [johnsmedley.com]
+  - name: Drake's
+    aliases: ["Drake's", "Drakes"]
+    domains: [drakes.com]
+  - name: Asket
+    aliases: [Asket, ASKET]
+    domains: [asket.com]
+  - name: Uniqlo
+    aliases: [Uniqlo, UNIQLO]
+    domains: [uniqlo.com]
+  - name: Suitsupply
+    aliases: [Suitsupply, SuitSupply]
+    domains: [suitsupply.com]

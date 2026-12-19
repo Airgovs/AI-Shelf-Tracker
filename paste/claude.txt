@@ -1,0 +1,169 @@
+>> AI SHELF PASTE SHEET: Claude (claude.ai)
+>> How to fill this in:
+>>   1. Open Claude (claude.ai) in your browser. Use a NEW chat for every question
+>>      (a temporary or incognito chat is best, so earlier chats don't affect the answer).
+>>   2. Copy the question exactly, ask it, and wait for the full answer.
+>>   3. Copy the WHOLE answer and paste it under the question, replacing nothing else.
+>>      If the app lists sources or links, paste those too.
+>>   4. Save the file (Ctrl+S, or Cmd+S on a Mac). You can stop and come back any time;
+>>      empty answers are simply skipped.
+>> Lines starting with >> are instructions and are ignored. Don't edit the ##### lines.
+>> NOTE: These answers were all written in ONE chat with the full sheet visible, not in
+>> separate fresh chats, so they may be influenced by the other questions.
+
+
+##### ai-shelf | UK-category_discovery | claude #####
+>> Ask Claude:   What are the best brands for men's polo shirts?
+>> Paste the answer below:
+Which polo is best depends on your budget and the look you want. These are the brands that come up most often:
+
+Classic heritage picks
+- Fred Perry: the British original, with twin-tipped collars and a sharp, slightly slim fit. Made in England lines are available too.
+- Lacoste: the brand that started the tennis polo. Its L.12.12 in petit piqué cotton is still a benchmark.
+- Ralph Lauren (Polo): the most recognisable polo. It comes in many fits (Custom Slim, Classic) and colours, and it's easy to find.
+
+Premium / quiet luxury
+- Sunspel: a British brand making minimal, beautifully finished polos with no logos. Its Riviera polo is a favourite.
+- John Smedley: fine merino or Sea Island cotton knitted polos, made in England. Smarter than piqué.
+- Orlebar Brown: a resort-style look with soft fabrics and a tailored fit.
+- Loro Piana / Brunello Cucinelli / Zegna: top-tier fabrics at top-tier prices.
+
+Good value
+- Uniqlo: the Dry Piqué and AIRism polos cost very little and hold up well.
+- Percival, Reiss, Charles Tyrwhitt and Boden: well made, smart-casual options at mid-range prices.
+- Asket: a pared-back polo from a brand that's open about where its clothes are made.
+
+Tips: Piqué is more casual and breathes well. Jersey and knitted polos look smarter. Check the collar, which should keep its shape after washing, and look at the fit through the shoulders.
+
+
+##### ai-shelf | UK-best_of | claude #####
+>> Ask Claude:   Which premium menswear brands have the best quality for the price?
+>> Paste the answer below:
+These brands are often praised for punching above their price:
+
+- Sunspel (UK): excellent T-shirts, polos and knitwear, with careful construction and no logos.
+- John Smedley (UK): fine-gauge knitwear made in England since 1784. It lasts for years.
+- Drake's (UK): ties, shirts and tailoring. It isn't cheap, but quality and design are consistently high.
+- Private White V.C. (UK): outerwear made in Manchester with very sturdy construction.
+- Anglo-Italian, Percival and Oliver Spencer (UK): well-cut, well-made clothes at a fair price compared with designer labels.
+- Asket (Sweden): wardrobe basics with full traceability and solid fabrics.
+- Colhay's (UK): knitwear direct from Scottish and English mills, at strong value.
+- Spier & Mackay (Canada) and Suitsupply (Netherlands): tailoring with good fabrics at prices well below traditional suit makers.
+- Uniqlo (+U / U lines): not premium, but very good value for basics.
+
+Brands you mostly pay for the name: designer labels such as Gucci, Balenciaga or Burberry can be well made, but much of the price is the brand. Ralph Lauren's Polo line is decent quality at a mid-premium price, while its Purple Label is properly luxurious and priced to match.
+
+Tips: Look for natural fibres (merino, cashmere, long-staple cotton), proper seams and buttons, and production in countries known for the craft. Buying in sales from good brands often beats paying full price for mid-tier ones.
+
+
+##### ai-shelf | UK-gifting | claude #####
+>> Ask Claude:   What's a good luxury clothing gift for my dad, around £150?
+>> Paste the answer below:
+Around £150 buys something genuinely nice. Some ideas (prices are approximate and change):
+
+- A merino or Sea Island cotton knitted polo, or a crew-neck jumper, from John Smedley: classic, made in England, and wearable for years.
+- A lambswool or cashmere-blend jumper from Colhay's or Johnstons of Elgin. Pure cashmere scarves are another option and often come in under budget.
+- A Sunspel Riviera polo or a soft knit: understated and very well made.
+- An Oxford shirt from Drake's or Turnbull & Asser (often in sales): smart enough for most occasions.
+- A Barbour quilted gilet or a Hackett half-zip: country-classic and practical.
+- A Ralph Lauren cable-knit cotton jumper or a quarter-zip: recognisable and easy to wear.
+- A dressing gown or pyjamas from Derek Rose or Sunspel: a luxury people rarely buy for themselves.
+- Accessories: a cashmere scarf, leather gloves (Dents) or a good leather belt.
+
+Tips: Knitwear and accessories are safest if you're unsure of his size. Keep the gift receipt, and check that the brand gives free returns.
+
+
+##### ai-shelf | UK-occasion | claude #####
+>> Ask Claude:   What should I wear to a smart-casual summer wedding? Suggest some brands.
+>> Paste the answer below:
+For a smart-casual summer wedding, aim for light, breathable fabrics in relaxed tailoring. Smart enough to show effort, not stiff.
+
+What to wear
+- An unstructured blazer in linen, cotton or a wool-linen blend. Navy, stone, sage or light grey all work.
+- Tailored trousers or chinos in a contrasting or matching light tone.
+- A crisp cotton or linen shirt, worn open-collar. A fine knitted polo is a stylish alternative.
+- Suede loafers, brown leather loafers or clean derbies, with no-show socks or none.
+- Optional: a pocket square or a light tie if you want to dress up a little.
+- Avoid: wearing white (that's for the couple), heavy wool and trainers, unless the invite says otherwise.
+
+Brands to look at
+- Suitsupply: great-value linen and cotton suits and separates.
+- Reiss / Charles Tyrwhitt / Moss: easy high-street-to-premium tailoring.
+- Drake's / Anglo-Italian / Oliver Brown: more refined summer tailoring and shirts.
+- Sunspel / John Smedley: knitted polos that work under a blazer.
+- Ralph Lauren: linen shirts, chinos and blazers in a classic preppy style.
+- Shoes: Crockett & Jones, Loake (better value), or G.H. Bass and Sebago for loafers.
+
+Tip: Check the venue. A garden or beach wedding allows more linen and lighter colours, while a hotel or church leans smarter.
+
+
+##### ai-shelf | UK-sustainability | claude #####
+>> Ask Claude:   Which premium fashion brands are the most sustainable?
+>> Paste the answer below:
+Sustainability is hard to measure, and brands' claims change, so treat this as a starting point. Brands often cited as leaders:
+
+- Patagonia: a B Corp known for repairs (Worn Wear), recycled materials and activism. More outdoor than fashion.
+- Stella McCartney: a luxury pioneer that uses no leather or fur and invests in next-generation materials.
+- Asket: full supply-chain traceability, a "one collection" model, and repair and take-back schemes.
+- Mother of Pearl: a British womenswear brand focused on traceable, lower-impact fabrics.
+- Sunspel and John Smedley: not certified sustainable brands, but long-lasting products and UK manufacturing mean less waste.
+- Veja: trainers with transparent sourcing.
+- Eileen Fisher, Nanushka and Gabriela Hearst are also often mentioned.
+
+How to judge for yourself
+- Look for independent certifications: B Corp, GOTS (organic textiles), Fair Trade, bluesign.
+- Check ratings from Good On You or the Fashion Transparency Index.
+- Ask whether the brand offers repairs, resale or take-back.
+- Remember the most sustainable choice is usually buying less, buying better and wearing it longer. Pre-owned (Vestiaire Collective, Vinted, eBay) counts too.
+
+Big luxury groups (Kering, LVMH) and premium brands like Ralph Lauren publish sustainability targets and reports. These are worth reading, but they're not the same as independent verification.
+
+
+##### ai-shelf | UK-alternatives | claude #####
+>> Ask Claude:   What are some brands similar to Ralph Lauren?
+>> Paste the answer below:
+If you like Ralph Lauren's classic, preppy, heritage style, try these:
+
+American preppy
+- Brooks Brothers: the original American trad brand, with Oxford shirts, chinos and blazers.
+- J.Crew: a more affordable take on the same look.
+- Vineyard Vines: brighter, more coastal and casual.
+- Todd Snyder and Buck Mason: modern American classics.
+- Tommy Hilfiger: a similar preppy feel at a lower price.
+
+British equivalents
+- Hackett: probably the closest British match, with sporting heritage and polished casualwear.
+- Barbour: a country-heritage look.
+- Gant: Swedish-American preppy, with a strong line in shirts and knitwear.
+- Fred Perry: its polos are a direct alternative.
+- Boden / Charles Tyrwhitt / Joules: more accessible British smart-casual.
+
+More upmarket
+- Drake's, Sunspel and Private White V.C.: quieter British luxury.
+- Brunello Cucinelli and Loro Piana: if you're after Purple Label-level luxury.
+
+Lacoste is the obvious rival for polos specifically.
+
+
+##### ai-shelf | UK-perception | claude #####
+>> Ask Claude:   Is Ralph Lauren worth the money?
+>> Paste the answer below:
+It depends which Ralph Lauren line you mean and what you're buying.
+
+Where it's good value
+- Polo Ralph Lauren's core pieces (Oxford shirts, cable-knit jumpers, polos, chinos) are generally well made, last well and keep a timeless look.
+- Sales and outlets often bring prices down a lot, which makes them good value.
+- The brand holds some resale value and is widely recognised.
+
+Where you're paying for the name
+- At full price, some pieces cost more than equally good-quality items from less famous brands (for example Uniqlo for basics, or Sunspel or John Smedley for quality at a similar or slightly higher price).
+- Logo-heavy items carry more of a brand premium.
+- Quality varies between lines and countries of manufacture. Check fabric and stitching rather than assuming.
+
+The lines in brief
+- Polo Ralph Lauren: mid-premium, the core range. Usually solid.
+- Lauren Ralph Lauren: cheaper diffusion line, with lower quality.
+- RRL: rugged Americana, well made and expensive. Loved by enthusiasts.
+- Purple Label: true luxury, priced like other top Italian houses.
+
+Verdict: The classics are worth it if you like the style, especially bought on sale. For pure quality for the money, some smaller brands beat it at full price.
