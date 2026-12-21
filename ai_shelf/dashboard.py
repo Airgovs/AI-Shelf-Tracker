@@ -595,7 +595,7 @@ function footer() {
   const date = m.last_answer ? new Date(m.last_answer).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '';
   document.getElementById('footer').innerHTML =
     `<p><b>Method.</b> ${m.capture === 'manual' ? 'Answers copied from the consumer apps' : 'Answers collected via the AI providers’ APIs'} (${esc(ais)}${date ? '; ' + esc(date) : ''}). ` +
-    `Figures use questions that don’t name ${esc(T)}. Results are directional: AI answers vary between runs.</p>`;
+    `Figures use questions that don’t name ${esc(T)}.</p>`;
 }
 
 function renderCharts() {
