@@ -464,7 +464,7 @@ function perception() {
     `<p>1. The tool reads each AI's whole answer to "Is ${esc(T)} worth the money?". The whole answer is used because AIs often say "it" instead of the brand name.</p>` +
     `<p>2. It counts the different words and phrases it finds from two fixed lists (each one counts once, however often it's repeated). Positive: e.g. timeless, classic, well made, quality, hold up well, worth it. Negative: e.g. overpriced, not worth, paying for the name, brand premium, can be beaten, poor value.</p>` +
     `<p>3. <b>Positive</b> = at least twice as many positive as negative words. <b>Negative</b> = at least twice as many negative as positive. <b>Mixed</b> = both, with neither clearly ahead (typical "yes, but only on sale" answers). <b>Neutral</b> = no words from either list.</p>` +
-    `<p class="small">It's a transparent word count, not an AI sentiment model: it can miss sarcasm or unusual phrasing, so the words found are shown above for checking. The lists live in ai_shelf/extract.py and can be edited.</p></div>`;
+    `</div>`;
   el.innerHTML = h;
 }
 
@@ -501,8 +501,7 @@ function trend() {
     const d0 = H.dates && H.dates[0];
     el.innerHTML = `<p class="small">The trend line appears once you have answers from two or more dates. ` +
       (d0 ? `So far: one collection on ${esc(new Date(d0).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))} (${H.n[0]} unbranded answers).` : '') + `</p>` +
-      (d0 ? `<table><thead><tr><th>Brand</th><th class="num">Mention rate</th></tr></thead><tbody>` + brands.map(b => `<tr><td>${esc(b)}</td><td class="num">${pct(H.series[b][0])}</td></tr>`).join('') + `</tbody></table>` : '') +
-      `<p class="small">Ask the same questions again next month (python -m ai_shelf paste-sheet --force, then import-paste) to see whether ${esc(T)} is gaining or losing ground.</p>`;
+      (d0 ? `<table><thead><tr><th>Brand</th><th class="num">Mention rate</th></tr></thead><tbody>` + brands.map(b => `<tr><td>${esc(b)}</td><td class="num">${pct(H.series[b][0])}</td></tr>`).join('') + `</tbody></table>` : '');
     return;
   }
   lg.innerHTML = brands.map((b, i) => `<span><i class="sw" style="background:var(${fills[i]})"></i>${esc(b)}</span>`).join('');
@@ -592,11 +591,11 @@ function examples() {
 
 function footer() {
   const m = R.meta;
+  const ais = Object.values(R.providers).map(n => n.split(' (')[0]).join(', ');
+  const date = m.last_answer ? new Date(m.last_answer).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '';
   document.getElementById('footer').innerHTML =
-    `<p><b>Method.</b> ${m.capture === 'manual' ? 'Answers were copied by hand from the consumer apps (UK, December 2026); some were collected several to a chat rather than one per new chat, which may favour the brand being asked about. ' : ''}Each prompt was sent ${m.headline_on_unbranded_only ? 'to every AI assistant; headline figures use only unbranded prompts (questions that do not name ' + esc(T) + '), because naming the brand guarantees a mention' : 'to every AI assistant'}. ` +
-    `A brand counts as mentioned if any of its configured names appears in the answer. "Named first" and "in top 3" are the share of answers where the brand is the first, or among the first three, brands mentioned. Tone tagging uses a small, visible word list, not a sentiment model. ` +
-    `AI answers vary between runs, so treat differences of a few points as noise.</p>` +
-    `<p>Models: ${m.models.map(esc).join(' · ')}<br>Generated ${new Date(m.generated_at).toLocaleString('en-GB')} by AI Shelf.</p>`;
+    `<p><b>Method.</b> ${m.capture === 'manual' ? 'Answers copied from the consumer apps' : 'Answers collected via the AI providers’ APIs'} (${esc(ais)}${date ? '; ' + esc(date) : ''}). ` +
+    `Figures use questions that don’t name ${esc(T)}. Results are directional: AI answers vary between runs.</p>`;
 }
 
 function renderCharts() {
